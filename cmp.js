@@ -170,7 +170,29 @@ function render() {
    인기 포켓몬 한꺼번에 비교 — 내 빌드 하나를 상위 N마리와 전부 맞붙인다
 ------------------------------------------------------------------ */
 
-const M = { n: 20, sort: 'rank', foe: 'rank1', only: false };
+const M = { n: 20, sort: 'rank', foe: 'rank1', band: 'top', range: 100 };
+/* 경합 구간: 상대 개체 범위 안에서 내가 이기는 비율 */
+const BAND = {
+  any: s => s > 0 && s < 1,
+  close: s => s >= 0.3 && s <= 0.7,
+  win: s => s > 0.7 && s < 1,
+  lose: s => s > 0 && s < 0.3,
+};
+
+/* 상대 개체를 스탯곱 상위 K등으로 줄여 비교 (K=0이면 전부). 실제로 쓰는 개체만 본다 */
+function spreadTop(myAtk, foe, K) {
+  const all = buildsFor(foe);
+  const use = K ? all.slice(0, K) : all;
+  let win = 0, tie = 0;
+  const perAtkIV = Array.from({ length: 16 }, () => ({ win: 0, total: 0 }));
+  for (const b of use) {
+    const slot = perAtkIV[b.ivs[0]];
+    slot.total++;
+    if (myAtk > b.atk) { win++; slot.win++; }
+    else if (Math.abs(myAtk - b.atk) < 1e-9) tie++;
+  }
+  return { total: use.length, win, tie, lose: use.length - win - tie, perAtkIV };
+}
 
 /* 정수 목록을 '0~6, 9' 꼴로 */
 function spanText(ivs) {
@@ -206,14 +228,19 @@ function canContest(mon, myAtk) {
 function renderMulti() {
   const body = document.getElementById('multi-body');
   const sec = document.getElementById('cmp-multi');
-  sec.querySelector('.multi-foeiv').hidden = S.mode !== 'head';
+  sec.querySelectorAll('[data-for]').forEach(el => { el.hidden = el.dataset.for !== (S.mode === 'head' ? 'head' : 'spread'); });
+  // 알아요 모드는 결과가 이김/짐뿐이라 비율 구간(팽팽·유리·불리)이 없다
+  sec.querySelectorAll('[data-spread-only]').forEach(el => { el.hidden = S.mode === 'head'; el.disabled = S.mode === 'head'; });
+  if (S.mode === 'head' && ['close', 'win', 'lose'].includes(M.band)) M.band = 'any';
+  sec.querySelectorAll('select[data-key]').forEach(sel => { sel.value = String(M[sel.dataset.key]); });
   if (!S.me.mon) { body.innerHTML = '<p class="placeholder">내 포켓몬을 고르면 비교가 나옵니다.</p>'; return; }
 
   const mb = buildOf('me');
   const all = [];
-  // 경합만 볼 때는 상위 N에 묶지 않고 순위가 있는 전체에서 찾는다
+  // 경합 구간을 고르면 상위 N에 묶지 않고 순위가 있는 전체에서 찾는다
+  const scanAll = M.band !== 'top';
   let pool;
-  if (M.only) pool = DATA.filter(m => m.rank && m !== S.me.mon && canContest(m, mb.atk));
+  if (scanAll) pool = DATA.filter(m => m.rank && m !== S.me.mon && canContest(m, mb.atk));
   else { pool = []; for (let r = 1; r <= M.n; r++) { const m = byRank(r); if (m && m !== S.me.mon && !pool.includes(m)) pool.push(m); } }
   for (const mon of pool) {
     if (S.mode === 'head') {
@@ -226,16 +253,16 @@ function renderMulti() {
       const contested = new Set(outs).size > 1;
       all.push({ mon, share, b, tie: Math.abs(d) < 1e-9, contested, closeness: contested ? 0 : 1 });
     } else {
-      const sp = spread(mb.atk, mon);
+      const sp = spreadTop(mb.atk, mon, M.range);
       const share = sp.win / sp.total;
-      all.push({ mon, share, sp, contested: sp.win > 0 && sp.win < sp.total, closeness: Math.abs(share - 0.5) });
+      all.push({ mon, share, sp, contested: BAND.any(share), closeness: Math.abs(share - 0.5) });
     }
   }
-  let rows = M.only ? all.filter(x => x.contested) : all;   // 거름망을 지난 것 중 실제로 갈리는 것만
+  let rows = scanAll ? all.filter(x => S.mode === 'head' ? x.contested : BAND[M.band](x.share)) : all;
   if (M.sort === 'win') rows.sort((a, b) => a.share - b.share || a.mon.rank - b.mon.rank);
   if (M.sort === 'close') rows.sort((a, b) => a.closeness - b.closeness || a.mon.rank - b.mon.rank);
   const total = rows.length;
-  if (M.only) rows = rows.slice(0, M.n);   // 경합만 볼 때 칩은 '표시 개수'
+  if (scanAll) rows = rows.slice(0, M.n);
 
   const cell = x => {
     const pct = (x.share * 100).toFixed(x.share === 0 || x.share === 1 ? 0 : 1);
@@ -249,8 +276,8 @@ function renderMulti() {
     // 갈림길: 상대 공격 개체값이 어디까지면 내가 이기는지
     let edge = '';
     if (S.mode !== 'head' && x.contested) {
-      const win = x.sp.perAtkIV.map((p, iv) => [p, iv]).filter(([p]) => p.win === p.total).map(([, iv]) => iv);
-      const lose = x.sp.perAtkIV.map((p, iv) => [p, iv]).filter(([p]) => p.win === 0).map(([, iv]) => iv);
+      const win = x.sp.perAtkIV.map((p, iv) => [p, iv]).filter(([p]) => p.total && p.win === p.total).map(([, iv]) => iv);
+      const lose = x.sp.perAtkIV.map((p, iv) => [p, iv]).filter(([p]) => p.total && p.win === 0).map(([, iv]) => iv);
       edge = win.length ? `상대 공격 ${spanText(win)}이면 전부 이김` : `상대 공격 ${spanText(lose)}이면 전부 짐`;
     } else if (S.mode === 'head' && x.contested) edge = '상대 개체에 따라 갈림';
     return `<button type="button" class="multi-row ${cls}${S.foe.mon === x.mon ? ' picked' : ''}" data-id="${esc(String(x.mon.id))}">
@@ -264,9 +291,17 @@ function renderMulti() {
   const wins = rows.filter(x => x.share >= 1).length, loses = rows.filter(x => x.share <= 0).length;
   body.innerHTML =
     `<p class="multi-sum">내 <b>${esc(S.me.mon.ko)}</b> 공격 <b>${mb.atk.toFixed(1)}</b> · ` +
-    (M.only ? `전체 순위에서 경합인 <b>${total}</b>마리 중 <b>${rows.length}</b>마리를 보여 줍니다 (위 칩이 표시 개수)</p>` : `${rows.length}마리 중 전부 이김 <b>${wins}</b> · 전부 짐 <b>${loses}</b> · 그 사이 <b>${rows.length - wins - loses}</b></p>`) +
+    (scanAll ? `전체 순위에서 조건에 맞는 <b>${total}</b>마리 중 <b>${rows.length}</b>마리를 보여 줍니다${S.mode === 'head' ? '' : ` · 상대 개체 ${M.range ? '스탯곱 상위 ' + M.range + '등' : '전체'} 기준`}</p>` : `${rows.length}마리 중 전부 이김 <b>${wins}</b> · 전부 짐 <b>${loses}</b> · 그 사이 <b>${rows.length - wins - loses}</b></p>`) +
     `<div class="multi-list">${rows.map(cell).join('')}</div>`;
 }
+
+document.getElementById('cmp-multi').addEventListener('change', e => {
+  const sel = e.target.closest('select[data-key]');
+  if (!sel) return;
+  const k = sel.dataset.key;
+  M[k] = ['n', 'range'].includes(k) ? +sel.value : sel.value;
+  renderMulti();
+});
 
 document.getElementById('cmp-multi').addEventListener('click', e => {
   const row = e.target.closest('.multi-row');
@@ -280,18 +315,6 @@ document.getElementById('cmp-multi').addEventListener('click', e => {
     document.querySelector('.bench').scrollIntoView({ behavior: 'smooth', block: 'start' });   // 결과가 화면 위에 있어서 눌러도 안 바뀐 것처럼 보이지 않게
     return;
   }
-  const b = e.target.closest('.chip');
-  if (!b) return;
-  if (b.dataset.n) M.n = +b.dataset.n;
-  if (b.dataset.sort) M.sort = b.dataset.sort;
-  if (b.dataset.foe) M.foe = b.dataset.foe;
-  if (b.dataset.only) M.only = !M.only;
-  e.currentTarget.querySelectorAll('.chip').forEach(c => {
-    if (c.dataset.only) { c.setAttribute('aria-pressed', String(M.only)); return; }
-    const k = c.dataset.n ? 'n' : c.dataset.sort ? 'sort' : 'foe';
-    c.setAttribute('aria-pressed', String(String(M[k]) === (c.dataset.n || c.dataset.sort || c.dataset.foe)));
-  });
-  renderMulti();
 });
 
 function verdict(mine, theirs) {
