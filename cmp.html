@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=870fda80">
+<link rel="stylesheet" href="style.css?v=4bad189a">
 <script src="theme.js?v=b16957fd"></script>
 </head>
 <body>
@@ -162,6 +162,28 @@
   </section>
   </div>
 
+  <section class="panel multi" id="cmp-multi">
+    <h2>인기 포켓몬 한꺼번에 비교</h2>
+    <p class="multi-sub">위에서 고른 내 포켓몬이 순위 상위 포켓몬들과 붙으면 누가 먼저 나가는지 한 번에 봅니다. 줄을 누르면 위 상대 칸에 들어갑니다.</p>
+    <div class="multi-ctl">
+      <div class="seg" role="group" aria-label="비교할 포켓몬 수">
+        <button type="button" class="chip" data-n="10" aria-pressed="false">상위 10</button>
+        <button type="button" class="chip" data-n="20" aria-pressed="true">상위 20</button>
+        <button type="button" class="chip" data-n="40" aria-pressed="false">상위 40</button>
+      </div>
+      <div class="seg" role="group" aria-label="정렬">
+        <button type="button" class="chip" data-sort="rank" aria-pressed="true">순위순</button>
+        <button type="button" class="chip" data-sort="win" aria-pressed="false">불리한 순</button>
+      </div>
+      <div class="seg multi-foeiv" role="group" aria-label="상대 개체" hidden>
+        <button type="button" class="chip" data-foe="rank1" aria-pressed="true">상대 1등 개체</button>
+        <button type="button" class="chip" data-foe="maxAtk" aria-pressed="false">상대 공격 최대</button>
+        <button type="button" class="chip" data-foe="hundo" aria-pressed="false">상대 15·15·15</button>
+      </div>
+    </div>
+    <div id="multi-body"></div>
+  </section>
+
   <section class="panel">
     <h2>CMP는 이렇게 정해진다</h2>
     <ul class="tips">
@@ -195,6 +217,6 @@
 <script src="format.js?v=6209904f"></script>
 <script src="common.js?v=e6d5e591"></script>
 <script src="battle-core.js?v=8b8ea836"></script>
-<script src="cmp.js?v=24e33956"></script>
+<script src="cmp.js?v=c6a7bfcc"></script>
 </body>
 </html>

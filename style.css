@@ -1682,3 +1682,33 @@ main { gap: 18px; }
 .pt-mons figure { margin: 0; width: 64px; text-align: center; }
 .pt-mons img { width: 56px; height: 56px; object-fit: contain; display: block; margin: 0 auto; }
 .pt-mons figcaption { font-size: 11px; line-height: 1.25; word-break: keep-all; }
+
+/* ---------- CMP: 인기 포켓몬 한꺼번에 비교 ---------- */
+.multi-sub { margin: 4px 0 12px; font-size: 13px; color: var(--ink-dim); }
+.multi-ctl { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.multi-ctl .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.multi-ctl .seg[hidden] { display: none; }
+.multi-sum { margin: 0 0 10px; font-size: 13px; color: var(--ink-dim); }
+.multi-sum b { color: var(--ink); font-family: var(--font-num); }
+.multi-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+.multi-row {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) 64px 84px; align-items: center; gap: 10px;
+  padding: 8px 10px; text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: calc(10px * var(--rk));
+}
+.multi-row:hover { border-color: var(--accent); }
+.multi-row img { width: 40px; height: 40px; object-fit: contain; }
+.multi-name { display: flex; flex-direction: column; min-width: 0; }
+.multi-name b { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.multi-name small, .multi-val small { font-size: 11px; color: var(--ink-dim); }
+.multi-bar { display: block; position: relative; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--t5) 55%, transparent); overflow: hidden; }
+.multi-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--good); }
+.multi-val { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.multi-val b { font-family: var(--font-num); font-size: 14px; }
+.multi-row.all .multi-val b { color: var(--good); }
+.multi-row.none .multi-val b { color: var(--t5); }
+.multi-row.some .multi-val b { color: var(--accent); }
+@media (max-width: 520px) {
+  .multi-list { grid-template-columns: 1fr; }
+  .multi-row { grid-template-columns: 36px minmax(0, 1fr) 48px 78px; gap: 8px; }
+}
