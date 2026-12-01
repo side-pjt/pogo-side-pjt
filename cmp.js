@@ -184,6 +184,25 @@ function spanText(ivs) {
   return parts.join(', ');
 }
 
+/* 이 종의 공격 실수치 범위 안에 내 공격이 들어오나 — 빠른 거름망 (정확한 판정은 뒤에서).
+   같은 공격 개체값에서는 방어·HP가 낮을수록 레벨이 올라가 공격이 커진다 */
+const atkRange = new Map();
+function canContest(mon, myAtk) {
+  const key = mon.id + ':' + FORMAT.cp;
+  let r = atkRange.get(key);
+  if (!r) {
+    const lo = mon.ivFloor || 0;
+    let min = Infinity, max = -Infinity;
+    for (let a = lo; a < 16; a++) {
+      min = Math.min(min, BattleCore.bestBuild(mon.base, [a, 15, 15], FORMAT.cp).atk);
+      max = Math.max(max, BattleCore.bestBuild(mon.base, [a, lo, lo], FORMAT.cp).atk);
+    }
+    r = { min, max };
+    atkRange.set(key, r);
+  }
+  return myAtk > r.min - 1e-9 && myAtk < r.max + 1e-9;
+}
+
 function renderMulti() {
   const body = document.getElementById('multi-body');
   const sec = document.getElementById('cmp-multi');
@@ -191,11 +210,12 @@ function renderMulti() {
   if (!S.me.mon) { body.innerHTML = '<p class="placeholder">내 포켓몬을 고르면 비교가 나옵니다.</p>'; return; }
 
   const mb = buildOf('me');
-  const rows = [];
-  for (let r = 1; r <= M.n; r++) {
-    const mon = byRank(r);
-    if (mon === S.me.mon) continue;
-    if (!mon || (mon.rank && mon.rank !== r && rows.some(x => x.mon === mon))) continue;
+  const all = [];
+  // 경합만 볼 때는 상위 N에 묶지 않고 순위가 있는 전체에서 찾는다
+  let pool;
+  if (M.only) pool = DATA.filter(m => m.rank && m !== S.me.mon && canContest(m, mb.atk));
+  else { pool = []; for (let r = 1; r <= M.n; r++) { const m = byRank(r); if (m && m !== S.me.mon && !pool.includes(m)) pool.push(m); } }
+  for (const mon of pool) {
     if (S.mode === 'head') {
       const b = presets(mon)[M.foe] || presets(mon).rank1;
       const mine = mb.atk, d = mine - b.atk;
@@ -204,17 +224,18 @@ function renderMulti() {
       const ps = presets(mon);
       const outs = ['rank1', 'maxAtk', 'hundo'].filter(k => ps[k]).map(k => Math.sign(mine - ps[k].atk));
       const contested = new Set(outs).size > 1;
-      rows.push({ mon, share, b, tie: Math.abs(d) < 1e-9, contested, closeness: contested ? 0 : 1 });
+      all.push({ mon, share, b, tie: Math.abs(d) < 1e-9, contested, closeness: contested ? 0 : 1 });
     } else {
       const sp = spread(mb.atk, mon);
       const share = sp.win / sp.total;
-      rows.push({ mon, share, sp, contested: sp.win > 0 && sp.win < sp.total, closeness: Math.abs(share - 0.5) });
+      all.push({ mon, share, sp, contested: sp.win > 0 && sp.win < sp.total, closeness: Math.abs(share - 0.5) });
     }
   }
-  const shown = M.only ? rows.filter(x => x.contested) : rows;
-  rows.length = 0; rows.push(...shown);
+  let rows = M.only ? all.filter(x => x.contested) : all;   // 거름망을 지난 것 중 실제로 갈리는 것만
   if (M.sort === 'win') rows.sort((a, b) => a.share - b.share || a.mon.rank - b.mon.rank);
   if (M.sort === 'close') rows.sort((a, b) => a.closeness - b.closeness || a.mon.rank - b.mon.rank);
+  const total = rows.length;
+  if (M.only) rows = rows.slice(0, M.n);   // 경합만 볼 때 칩은 '표시 개수'
 
   const cell = x => {
     const pct = (x.share * 100).toFixed(x.share === 0 || x.share === 1 ? 0 : 1);
@@ -243,7 +264,7 @@ function renderMulti() {
   const wins = rows.filter(x => x.share >= 1).length, loses = rows.filter(x => x.share <= 0).length;
   body.innerHTML =
     `<p class="multi-sum">내 <b>${esc(S.me.mon.ko)}</b> 공격 <b>${mb.atk.toFixed(1)}</b> · ` +
-    `${rows.length}마리 중 전부 이김 <b>${wins}</b> · 전부 짐 <b>${loses}</b> · 그 사이 <b>${rows.length - wins - loses}</b></p>` +
+    (M.only ? `전체 순위에서 경합인 <b>${total}</b>마리 중 <b>${rows.length}</b>마리를 보여 줍니다 (위 칩이 표시 개수)</p>` : `${rows.length}마리 중 전부 이김 <b>${wins}</b> · 전부 짐 <b>${loses}</b> · 그 사이 <b>${rows.length - wins - loses}</b></p>`) +
     `<div class="multi-list">${rows.map(cell).join('')}</div>`;
 }
 
