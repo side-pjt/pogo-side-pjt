@@ -18,10 +18,10 @@
     },
     "expected": {
       "winner": "right",
-      "turns": 44,
-      "rating": 403,
+      "turns": 40,
+      "rating": 303,
       "leftHp": 0,
-      "rightHp": 34
+      "rightHp": 69
     }
   }
 ]

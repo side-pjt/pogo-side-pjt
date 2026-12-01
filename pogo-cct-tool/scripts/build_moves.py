@@ -35,6 +35,41 @@ PROVISIONAL_MOVES = {
     'NIGHT_SHADE_PLUS': {'moveId': 'NIGHT_SHADE_PLUS', 'name': 'Night Shade+', 'type': 'ghost', 'power': 55,
                          'energy': 45, 'energyGain': 0, 'cooldown': 500, 'turns': 1, 'nameKo': '나이트헤드+'},
 }
+# 꿈꾸던 길 시즌(2026-12-02)에 바뀐 기술 수치. PvPoke 게임마스터가 아직 옛 값일 때만 덮어쓴다.
+# (옛 값, 새 값) 쌍이고, PvPoke 가 옛 값과 다르면 이미 갱신된 것으로 보고 건드리지 않는다.
+# 출처: 위력은 공식 공지, 에너지 숫자는 Pokémon GO Hub(X 2026-12-02)가 인게임 값으로 올린 것.
+# PvPoke 가 이 수치로 갱신된 걸 확인하면 이 표는 지워도 된다.
+MOVE_OVERRIDES = {
+    'CROSS_CHOP':      {'power': (55, 60)},
+    'BRUTAL_SWING':    {'power': (55, 60)},
+    'BLEAKWIND_STORM': {'power': (60, 70)},
+    'SANDSEAR_STORM':  {'power': (60, 70)},
+    'WILDBOLT_STORM':  {'power': (60, 70)},
+    'HEAT_WAVE':       {'power': (75, 85)},
+    'MUD_BOMB':        {'power': (65, 75), 'energy': (45, 50)},
+    'ROCK_SLIDE':      {'power': (75, 70), 'energy': (45, 40)},
+    'SYNCHRONOISE':    {'power': (80, 65), 'energy': (50, 35)},
+    'DIG':             {'energy': (50, 45)},
+    'TRIPLE_AXEL':     {'energy': (45, 40)},
+    'PSYSTRIKE':       {'energy': (45, 50)},
+    'ROCK_THROW':      {'energyGain': (5, 4)},
+}
+
+
+def apply_overrides(moves):
+    by_id = {m['moveId']: m for m in moves}
+    for k, fields in MOVE_OVERRIDES.items():
+        m = by_id.get(k)
+        if not m:
+            continue
+        for f, (old, new) in fields.items():
+            if m.get(f) == old:
+                m[f] = new
+                print('    [시즌 수치] %s %s %s → %s' % (k, f, old, new))
+            elif m.get(f) != new:
+                print('    [경고] %s %s 가 PvPoke 에서 %s (예상 %s → %s) — MOVE_OVERRIDES 확인' % (k, f, m.get(f), old, new))
+
+
 # 임시 기술을 쓸 수 있는 종 {종 id: [기술 id]}
 PROVISIONAL_LEARNERS = {'sableye_mega': ['NIGHT_SHADE_PLUS'], 'clefable_mega': ['MOONBLAST_PLUS']}
 
@@ -63,6 +98,7 @@ def main():
         if not any(x['moveId'] == k for x in gm['moves']):
             gm['moves'].append(m)
             print('    [임시] 게임마스터에 없는 기술 사용: %s' % k)
+    apply_overrides(gm['moves'])
     ko = {m['moveId']: m.get('nameKo') or KO_FALLBACK.get(m['moveId']) or m['name']
           for m in json.load(open(KO, encoding='utf-8'))['moves']}
     for k, m in PROVISIONAL_MOVES.items():
