@@ -1709,8 +1709,19 @@ main { gap: 18px; }
 .multi-row.none .multi-val b { color: var(--t5); }
 .multi-row.some .multi-val b { color: var(--accent); }
 @media (max-width: 520px) {
-  .multi-list { grid-template-columns: 1fr; }
-  .multi-row { grid-template-columns: 36px minmax(0, 1fr) 48px 78px; gap: 8px; }
+  /* 폰: 한 줄에 둘 — 위에 사진·이름, 아래에 막대와 수치 */
+  .multi-list { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .multi-row {
+    grid-template-columns: 32px minmax(0, 1fr); grid-template-areas: "img name" "bar bar" "val val";
+    gap: 4px 6px; padding: 7px 8px;
+  }
+  .multi-row img { grid-area: img; width: 32px; height: 32px; }
+  .multi-name { grid-area: name; }
+  .multi-name b { font-size: 13px; }
+  .multi-name small { font-size: 10.5px; line-height: 1.3; }
+  .multi-bar { grid-area: bar; }
+  .multi-val { grid-area: val; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 6px; }
+  .multi-val b { font-size: 14px; }
 }
 
 .multi-name small.edge { color: var(--accent); white-space: normal; }
@@ -1718,3 +1729,40 @@ main { gap: 18px; }
 
 .multi-row.picked { outline: 2px solid var(--accent); outline-offset: -1px; }
 .multi-name small { white-space: normal; }
+
+/* 필터는 드롭다운 2×2 — 칩이 화면을 다 차지하지 않게 */
+.multi-ctl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (min-width: 900px) { .multi-ctl { grid-template-columns: repeat(4, 1fr); } }
+.multi-ctl .ctl { display: flex; flex-direction: column; gap: 4px; font-size: 11px; font-weight: 700; color: var(--ink-dim); }
+.multi-ctl .ctl[hidden] { display: none; }
+.multi-ctl select {
+  font: inherit; font-size: 13px; font-weight: 500; color: var(--ink); width: 100%; min-width: 0;
+  padding: 8px 10px; background: var(--panel-2); border: 1px solid var(--line); border-radius: calc(10px * var(--rk));
+}
+
+/* ---------- CMP: PC에서 위쪽 입력부·결과를 납작하게 (비교 패널이 첫 화면에 걸치도록) ---------- */
+@media (min-width: 1100px) {
+  .bench:has(.cmp-picker) .picker { padding: 10px 14px; }
+  .bench:has(.cmp-picker) .picker-label { margin-bottom: 6px; font-size: 12px; }
+  .bench:has(.cmp-picker) .search { padding: 7px 11px; font-size: 14px; }
+  .bench:has(.cmp-picker) .chosen { margin-top: 8px; gap: 10px; }
+  .bench:has(.cmp-picker) .chosen-img { width: 34px; height: 34px; }
+  .bench:has(.cmp-picker) .chosen-name { font-size: 15px; }
+  .bench:has(.cmp-picker) .ivs { margin-top: 8px; }
+  .bench:has(.cmp-picker) .preset-row .chip { padding: 4px 10px; font-size: 12px; }
+  .bench:has(.cmp-picker) .iv-row { flex-wrap: nowrap; gap: 6px; margin-top: 8px; }
+  .bench:has(.cmp-picker) .iv-row label { flex: 1 1 0; display: flex; align-items: center; gap: 6px; white-space: nowrap; min-width: 0; }
+  .bench:has(.cmp-picker) .iv-row .iv-input { flex: 1; width: 100%; }
+  .bench:has(.cmp-picker) .iv-input, .bench:has(.cmp-picker) .iv-rank-input { padding: 4px 6px; font-size: 14px; min-width: 0; }
+  .bench:has(.cmp-picker) .iv-rank { margin-top: 6px; gap: 6px; flex-wrap: nowrap; }
+  .bench:has(.cmp-picker) .iv-rank-input { width: 72px; }
+  .bench:has(.cmp-picker) .iv-summary { margin-top: 4px; }
+  .bench:has(.cmp-picker) .side-hint { display: block; padding: 6px 10px; font-size: 12px; margin-top: 8px; }
+  .bench:has(.cmp-picker) { gap: 12px; }
+  .bench .pickers { gap: 10px; }
+  #cmp-result.result { padding: 14px 18px; }
+  #cmp-result .answer { font-size: 32px; }
+  #cmp-result .matchup { margin-bottom: 8px; font-size: 13px; }
+  #cmp-result table.cmp-table { margin-top: 10px; }
+  #cmp-result .iv-strip-wrap { margin-top: 10px; }
+}
