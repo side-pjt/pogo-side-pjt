@@ -156,6 +156,7 @@ function render() {
   const box = document.getElementById('cmp-result');
   const me = S.me.mon, foe = S.foe.mon;
 
+  renderMulti();
   if (!me || !foe) {
     box.innerHTML = '<p class="placeholder">양쪽 포켓몬을 고르면 CMP 결과가 나옵니다.</p>';
     return;
@@ -164,6 +165,84 @@ function render() {
   const mb = buildOf('me');
   box.innerHTML = S.mode === 'head' ? renderHead(me, foe, mb) : renderSpread(me, foe, mb);
 }
+
+/* ------------------------------------------------------------------
+   인기 포켓몬 한꺼번에 비교 — 내 빌드 하나를 상위 N마리와 전부 맞붙인다
+------------------------------------------------------------------ */
+
+const M = { n: 20, sort: 'rank', foe: 'rank1' };
+
+function renderMulti() {
+  const body = document.getElementById('multi-body');
+  const sec = document.getElementById('cmp-multi');
+  sec.querySelector('.multi-foeiv').hidden = S.mode !== 'head';
+  if (!S.me.mon) { body.innerHTML = '<p class="placeholder">내 포켓몬을 고르면 비교가 나옵니다.</p>'; return; }
+
+  const mb = buildOf('me');
+  const rows = [];
+  for (let r = 1; r <= M.n; r++) {
+    const mon = byRank(r);
+    if (mon === S.me.mon) continue;
+    if (!mon || (mon.rank && mon.rank !== r && rows.some(x => x.mon === mon))) continue;
+    if (S.mode === 'head') {
+      const b = presets(mon)[M.foe] || presets(mon).rank1;
+      const mine = mb.atk, d = mine - b.atk;
+      const share = Math.abs(d) < 1e-9 ? 0.5 : d > 0 ? 1 : 0;
+      rows.push({ mon, share, b, tie: Math.abs(d) < 1e-9 });
+    } else {
+      const sp = spread(mb.atk, mon);
+      rows.push({ mon, share: sp.win / sp.total, sp });
+    }
+  }
+  if (M.sort === 'win') rows.sort((a, b) => a.share - b.share || a.mon.rank - b.mon.rank);
+
+  const cell = x => {
+    const pct = (x.share * 100).toFixed(x.share === 0 || x.share === 1 ? 0 : 1);
+    const cls = x.share >= 1 ? 'all' : x.share <= 0 ? 'none' : 'some';
+    const label = S.mode === 'head'
+      ? (x.tie ? '동점' : x.share ? '내가 먼저' : '상대가 먼저')
+      : `${pct}%`;
+    const sub = S.mode === 'head'
+      ? `${x.b.ivs.join('/')} · 공격 ${x.b.atk.toFixed(1)}`
+      : (x.share >= 1 ? '전부 이김' : x.share <= 0 ? '전부 짐' : `${x.sp.win}/${x.sp.total}`);
+    return `<button type="button" class="multi-row ${cls}" data-id="${esc(String(x.mon.id))}">
+      <img src="images/${encodeURIComponent(x.mon.img)}" alt="" loading="lazy">
+      <span class="multi-name"><b>${esc(x.mon.ko)}</b><small>${x.mon.rank ? x.mon.rank + '위' : '순위 외'} · ${esc(x.mon.types.join('/'))}</small></span>
+      <span class="multi-bar"><i style="width:${(x.share * 100).toFixed(1)}%"></i></span>
+      <span class="multi-val"><b>${label}</b><small>${sub}</small></span>
+    </button>`;
+  };
+
+  const wins = rows.filter(x => x.share >= 1).length, loses = rows.filter(x => x.share <= 0).length;
+  body.innerHTML =
+    `<p class="multi-sum">내 <b>${esc(S.me.mon.ko)}</b> 공격 <b>${mb.atk.toFixed(1)}</b> · ` +
+    `${rows.length}마리 중 전부 이김 <b>${wins}</b> · 전부 짐 <b>${loses}</b> · 그 사이 <b>${rows.length - wins - loses}</b></p>` +
+    `<div class="multi-list">${rows.map(cell).join('')}</div>`;
+}
+
+document.getElementById('cmp-multi').addEventListener('click', e => {
+  const row = e.target.closest('.multi-row');
+  if (row) {
+    const mon = DATA.find(m => String(m.id) === row.dataset.id);
+    if (!mon) return;
+    S.foe.mon = mon;
+    paintSide(document.querySelector('.cmp-picker[data-side="foe"]'), 'foe');
+    urlSet('foe', mon.id);
+    render();
+    document.getElementById('cmp-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    return;
+  }
+  const b = e.target.closest('.chip');
+  if (!b) return;
+  if (b.dataset.n) M.n = +b.dataset.n;
+  if (b.dataset.sort) M.sort = b.dataset.sort;
+  if (b.dataset.foe) M.foe = b.dataset.foe;
+  e.currentTarget.querySelectorAll('.chip').forEach(c => {
+    const k = c.dataset.n ? 'n' : c.dataset.sort ? 'sort' : 'foe';
+    c.setAttribute('aria-pressed', String(String(M[k]) === (c.dataset.n || c.dataset.sort || c.dataset.foe)));
+  });
+  renderMulti();
+});
 
 function verdict(mine, theirs) {
   if (Math.abs(mine - theirs) < 1e-9)
