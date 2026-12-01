@@ -1715,3 +1715,6 @@ main { gap: 18px; }
 
 .multi-name small.edge { color: var(--accent); white-space: normal; }
 .multi-row.some { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+
+.multi-row.picked { outline: 2px solid var(--accent); outline-offset: -1px; }
+.multi-name small { white-space: normal; }

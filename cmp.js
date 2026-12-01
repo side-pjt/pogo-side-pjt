@@ -253,7 +253,7 @@ function renderMulti() {
       const lose = x.sp.perAtkIV.map((p, iv) => [p, iv]).filter(([p]) => p.win === 0).map(([, iv]) => iv);
       edge = win.length ? `상대 공격 ${spanText(win)}이면 전부 이김` : `상대 공격 ${spanText(lose)}이면 전부 짐`;
     } else if (S.mode === 'head' && x.contested) edge = '상대 개체에 따라 갈림';
-    return `<button type="button" class="multi-row ${cls}" data-id="${esc(String(x.mon.id))}">
+    return `<button type="button" class="multi-row ${cls}${S.foe.mon === x.mon ? ' picked' : ''}" data-id="${esc(String(x.mon.id))}">
       <img src="images/${encodeURIComponent(x.mon.img)}" alt="" loading="lazy">
       <span class="multi-name"><b>${esc(x.mon.ko)}</b><small>${x.mon.rank ? x.mon.rank + '위' : '순위 외'} · ${esc(x.mon.types.join('/'))}</small>${edge ? `<small class="edge">${edge}</small>` : ''}</span>
       <span class="multi-bar"><i style="width:${(x.share * 100).toFixed(1)}%"></i></span>
@@ -277,7 +277,7 @@ document.getElementById('cmp-multi').addEventListener('click', e => {
     paintSide(document.querySelector('.cmp-picker[data-side="foe"]'), 'foe');
     urlSet('foe', mon.id);
     render();
-    document.getElementById('cmp-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    document.querySelector('.bench').scrollIntoView({ behavior: 'smooth', block: 'start' });   // 결과가 화면 위에 있어서 눌러도 안 바뀐 것처럼 보이지 않게
     return;
   }
   const b = e.target.closest('.chip');
