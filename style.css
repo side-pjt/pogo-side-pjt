@@ -1741,7 +1741,7 @@ main { gap: 18px; }
 }
 
 /* ---------- CMP: PC에서 위쪽 입력부·결과를 납작하게 (비교 패널이 첫 화면에 걸치도록) ---------- */
-@media (min-width: 1100px) {
+@media (min-width: 0px) {
   .bench:has(.cmp-picker) .picker { padding: 10px 14px; }
   .bench:has(.cmp-picker) .picker-label { margin-bottom: 6px; font-size: 12px; }
   .bench:has(.cmp-picker) .search { padding: 7px 11px; font-size: 14px; }
@@ -1765,4 +1765,17 @@ main { gap: 18px; }
   #cmp-result .matchup { margin-bottom: 8px; font-size: 13px; }
   #cmp-result table.cmp-table { margin-top: 10px; }
   #cmp-result .iv-strip-wrap { margin-top: 10px; }
+}
+
+/* 폰: 설명 문구를 걷어 내고 위쪽을 더 납작하게 */
+@media (max-width: 700px) {
+  .mode-ask .mode-q span { display: none; }
+  .mode-q b { font-size: 14px; }
+  .bench:has(.cmp-picker) .side-hint { display: none; }
+  .bench:has(.cmp-picker) .iv-rank small { display: none; }
+  .bench:has(.cmp-picker) .iv-row label { font-size: 11px; gap: 4px; }
+  .bench:has(.cmp-picker) .chosen-rank { font-size: 11px; }
+  .bench:has(.cmp-picker) .ivs .preset-row { gap: 4px; }
+  #cmp-result .answer { font-size: 26px; }
+  .top .wrap { padding-block: 10px; }
 }
