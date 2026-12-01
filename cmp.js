@@ -170,7 +170,7 @@ function render() {
    인기 포켓몬 한꺼번에 비교 — 내 빌드 하나를 상위 N마리와 전부 맞붙인다
 ------------------------------------------------------------------ */
 
-const M = { n: 20, sort: 'rank', foe: 'rank1', band: 'top', range: 100 };
+const M = { token: 0, n: 20, sort: 'rank', foe: 'rank1', band: 'top', range: 100 };
 /* 경합 구간: 상대 개체 범위 안에서 내가 이기는 비율 */
 const BAND = {
   any: s => s > 0 && s < 1,
@@ -237,12 +237,15 @@ function renderMulti() {
 
   const mb = buildOf('me');
   const all = [];
-  // 경합 구간을 고르면 상위 N에 묶지 않고 순위가 있는 전체에서 찾는다
+  const q = (document.getElementById('multi-q').value || '').trim().toLowerCase();
+  // 경합 구간을 고르면 상위 N에 묶지 않고 순위가 있는 전체에서 찾는다. 이름을 적으면 순위 밖까지 전체에서 찾는다
   const scanAll = M.band !== 'top';
   let pool;
-  if (scanAll) pool = DATA.filter(m => m.rank && m !== S.me.mon && canContest(m, mb.atk));
+  if (q) pool = DATA.filter(m => m !== S.me.mon && (m.ko.toLowerCase().includes(q) || (m.en || '').toLowerCase().includes(q))).slice(0, 150);
+  else if (scanAll) pool = DATA.filter(m => m.rank && m !== S.me.mon && canContest(m, mb.atk));
   else { pool = []; for (let r = 1; r <= M.n; r++) { const m = byRank(r); if (m && m !== S.me.mon && !pool.includes(m)) pool.push(m); } }
-  for (const mon of pool) {
+  const token = ++M.token;
+  const rowOf = mon => {
     if (S.mode === 'head') {
       const b = presets(mon)[M.foe] || presets(mon).rank1;
       const mine = mb.atk, d = mine - b.atk;
@@ -251,18 +254,30 @@ function renderMulti() {
       const ps = presets(mon);
       const outs = ['rank1', 'maxAtk', 'hundo'].filter(k => ps[k]).map(k => Math.sign(mine - ps[k].atk));
       const contested = new Set(outs).size > 1;
-      all.push({ mon, share, b, tie: Math.abs(d) < 1e-9, contested, closeness: contested ? 0 : 1 });
-    } else {
-      const sp = spreadTop(mb.atk, mon, M.range);
-      const share = sp.win / sp.total;
-      all.push({ mon, share, sp, contested: BAND.any(share), closeness: Math.abs(share - 0.5) });
+      return { mon, share, b, tie: Math.abs(d) < 1e-9, contested, closeness: contested ? 0 : 1 };
     }
-  }
+    const sp = spreadTop(mb.atk, mon, M.range);
+    const share = sp.win / sp.total;
+    return { mon, share, sp, contested: BAND.any(share), closeness: Math.abs(share - 0.5) };
+  };
+  // 수백 마리도 화면이 멈추지 않게 조금씩 계산한다
+  let i = 0;
+  const step = () => {
+    if (token !== M.token) return;           // 그 사이 조건이 바뀌었으면 버린다
+    const end = Math.min(i + 20, pool.length);
+    for (; i < end; i++) all.push(rowOf(pool[i]));
+    if (i < pool.length) {
+      body.innerHTML = `<p class="multi-sum">계산 중… ${i} / ${pool.length}</p>`;
+      setTimeout(step, 0);
+    } else finish();
+  };
+  const finish = () => {
   let rows = scanAll ? all.filter(x => S.mode === 'head' ? x.contested : BAND[M.band](x.share)) : all;
   if (M.sort === 'win') rows.sort((a, b) => a.share - b.share || a.mon.rank - b.mon.rank);
   if (M.sort === 'close') rows.sort((a, b) => a.closeness - b.closeness || a.mon.rank - b.mon.rank);
   const total = rows.length;
-  if (scanAll) rows = rows.slice(0, M.n);
+  if (scanAll && !q) rows = rows.slice(0, M.n);
+  if (q) rows = rows.slice(0, 120);
 
   const cell = x => {
     const pct = (x.share * 100).toFixed(x.share === 0 || x.share === 1 ? 0 : 1);
@@ -291,9 +306,16 @@ function renderMulti() {
   const wins = rows.filter(x => x.share >= 1).length, loses = rows.filter(x => x.share <= 0).length;
   body.innerHTML =
     `<p class="multi-sum">내 <b>${esc(S.me.mon.ko)}</b> 공격 <b>${mb.atk.toFixed(1)}</b> · ` +
-    (scanAll ? `전체 순위에서 조건에 맞는 <b>${total}</b>마리 중 <b>${rows.length}</b>마리를 보여 줍니다${S.mode === 'head' ? '' : ` · 상대 개체 ${M.range ? '스탯곱 상위 ' + M.range + '등' : '전체'} 기준`}</p>` : `${rows.length}마리 중 전부 이김 <b>${wins}</b> · 전부 짐 <b>${loses}</b> · 그 사이 <b>${rows.length - wins - loses}</b></p>`) +
+    (q ? `‘${esc(q)}’ 검색 결과 <b>${rows.length}</b>마리${rows.length ? '' : ' — 조건(어떤 상대)에 맞는 상대가 없습니다'}</p>` : scanAll ? `전체 순위에서 조건에 맞는 <b>${total}</b>마리 중 <b>${rows.length}</b>마리를 보여 줍니다${S.mode === 'head' ? '' : ` · 상대 개체 ${M.range ? '스탯곱 상위 ' + M.range + '등' : '전체'} 기준`}</p>` : `${rows.length}마리 중 전부 이김 <b>${wins}</b> · 전부 짐 <b>${loses}</b> · 그 사이 <b>${rows.length - wins - loses}</b></p>`) +
     `<div class="multi-list">${rows.map(cell).join('')}</div>`;
+  };
+  step();
 }
+
+document.getElementById('multi-q').addEventListener('input', () => {
+  clearTimeout(M.qt);
+  M.qt = setTimeout(renderMulti, 200);
+});
 
 document.getElementById('cmp-multi').addEventListener('change', e => {
   const sel = e.target.closest('select[data-key]');

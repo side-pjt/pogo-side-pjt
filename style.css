@@ -1779,3 +1779,5 @@ main { gap: 18px; }
   #cmp-result .answer { font-size: 26px; }
   .top .wrap { padding-block: 10px; }
 }
+
+.multi-q { margin: 10px 0 8px; padding: 8px 12px; font-size: 14px; }
