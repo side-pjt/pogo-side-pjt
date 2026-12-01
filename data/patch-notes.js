@@ -5,22 +5,22 @@ window.PATCHES = [
   {
     id: 'daydream-destinations',
     title: '배틀 밸런스 패치',
-    note: '꿈꾸던 길 시즌 시작(한국시간 2026-12-02 06:00)에 적용됩니다. 공식 공지 기준입니다.',
+    note: '꿈꾸던 길 시즌 시작(한국시간 2026-12-02 06:00)에 적용됩니다. 위력은 공식 공지, 에너지 숫자는 Pokémon GO Hub(인게임 값) 기준입니다.',
     // 기술 변경 — fast: 노말어택, 나머지는 스페셜어택
     moveChanges: [
-      { ko: '돌떨구기', en: 'Rock Throw', type: 'rock', kind: 'fast', changes: ['에너지 획득량 감소'] },
-      { ko: '사이코브레이크', en: 'Psystrike', type: 'psychic', changes: ['에너지 소모 증가'] },
-      { ko: '스톤샤워', en: 'Rock Slide', type: 'rock', changes: ['위력 75 → 70', '에너지 소모 감소'] },
-      { ko: '진흙폭탄', en: 'Mud Bomb', type: 'ground', changes: ['위력 65 → 75', '에너지 소모 증가'] },
+      { ko: '돌떨구기', en: 'Rock Throw', type: 'rock', kind: 'fast', changes: ['에너지 획득량 5 → 4'] },
+      { ko: '사이코브레이크', en: 'Psystrike', type: 'psychic', changes: ['에너지 소모 45 → 50'] },
+      { ko: '스톤샤워', en: 'Rock Slide', type: 'rock', changes: ['위력 75 → 70', '에너지 소모 45 → 40'] },
+      { ko: '진흙폭탄', en: 'Mud Bomb', type: 'ground', changes: ['위력 65 → 75', '에너지 소모 45 → 50'] },
       { ko: '열사의폭풍', en: 'Sandsear Storm', type: 'ground', changes: ['위력 60 → 70'] },
       { ko: '번개폭풍', en: 'Wildbolt Storm', type: 'electric', changes: ['위력 60 → 70'] },
       { ko: '찬바람폭풍', en: 'Bleakwind Storm', type: 'flying', changes: ['위력 60 → 70'] },
       { ko: '열풍', en: 'Heat Wave', type: 'fire', changes: ['위력 75 → 85'] },
       { ko: '세차게휘두르기', en: 'Brutal Swing', type: 'dark', changes: ['위력 55 → 60'] },
-      { ko: '구멍파기', en: 'Dig', type: 'ground', changes: ['에너지 소모 감소'] },
-      { ko: '트리플악셀', en: 'Triple Axel', type: 'ice', changes: ['에너지 소모 감소'] },
+      { ko: '구멍파기', en: 'Dig', type: 'ground', changes: ['에너지 소모 50 → 45'] },
+      { ko: '트리플악셀', en: 'Triple Axel', type: 'ice', changes: ['에너지 소모 45 → 40'] },
       { ko: '크로스촙', en: 'Cross Chop', type: 'fighting', changes: ['위력 55 → 60'] },
-      { ko: '싱크로노이즈', en: 'Synchronoise', type: 'psychic', changes: ['위력 80 → 65', '에너지 소모 감소'] },
+      { ko: '싱크로노이즈', en: 'Synchronoise', type: 'psychic', changes: ['위력 80 → 65', '에너지 소모 50 → 35'] },
     ],
     // 새로 배우는 기술 — [포켓몬 id, 포켓몬 한글, 기술 한글, 노말/스페셜, 타입]
     learnsets: [
