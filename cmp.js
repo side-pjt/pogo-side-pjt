@@ -170,7 +170,19 @@ function render() {
    인기 포켓몬 한꺼번에 비교 — 내 빌드 하나를 상위 N마리와 전부 맞붙인다
 ------------------------------------------------------------------ */
 
-const M = { n: 20, sort: 'rank', foe: 'rank1' };
+const M = { n: 20, sort: 'rank', foe: 'rank1', only: false };
+
+/* 정수 목록을 '0~6, 9' 꼴로 */
+function spanText(ivs) {
+  const parts = [];
+  for (let i = 0; i < ivs.length; i++) {
+    let j = i;
+    while (j + 1 < ivs.length && ivs[j + 1] === ivs[j] + 1) j++;
+    parts.push(j > i ? `${ivs[i]}~${ivs[j]}` : `${ivs[i]}`);
+    i = j;
+  }
+  return parts.join(', ');
+}
 
 function renderMulti() {
   const body = document.getElementById('multi-body');
@@ -188,13 +200,21 @@ function renderMulti() {
       const b = presets(mon)[M.foe] || presets(mon).rank1;
       const mine = mb.atk, d = mine - b.atk;
       const share = Math.abs(d) < 1e-9 ? 0.5 : d > 0 ? 1 : 0;
-      rows.push({ mon, share, b, tie: Math.abs(d) < 1e-9 });
+      // 경합: 상대 개체 프리셋마다 결과가 갈리면 (1등 개체는 지는데 공격 최대는 이기는 식)
+      const ps = presets(mon);
+      const outs = ['rank1', 'maxAtk', 'hundo'].filter(k => ps[k]).map(k => Math.sign(mine - ps[k].atk));
+      const contested = new Set(outs).size > 1;
+      rows.push({ mon, share, b, tie: Math.abs(d) < 1e-9, contested, closeness: contested ? 0 : 1 });
     } else {
       const sp = spread(mb.atk, mon);
-      rows.push({ mon, share: sp.win / sp.total, sp });
+      const share = sp.win / sp.total;
+      rows.push({ mon, share, sp, contested: sp.win > 0 && sp.win < sp.total, closeness: Math.abs(share - 0.5) });
     }
   }
+  const shown = M.only ? rows.filter(x => x.contested) : rows;
+  rows.length = 0; rows.push(...shown);
   if (M.sort === 'win') rows.sort((a, b) => a.share - b.share || a.mon.rank - b.mon.rank);
+  if (M.sort === 'close') rows.sort((a, b) => a.closeness - b.closeness || a.mon.rank - b.mon.rank);
 
   const cell = x => {
     const pct = (x.share * 100).toFixed(x.share === 0 || x.share === 1 ? 0 : 1);
@@ -205,9 +225,16 @@ function renderMulti() {
     const sub = S.mode === 'head'
       ? `${x.b.ivs.join('/')} · 공격 ${x.b.atk.toFixed(1)}`
       : (x.share >= 1 ? '전부 이김' : x.share <= 0 ? '전부 짐' : `${x.sp.win}/${x.sp.total}`);
+    // 갈림길: 상대 공격 개체값이 어디까지면 내가 이기는지
+    let edge = '';
+    if (S.mode !== 'head' && x.contested) {
+      const win = x.sp.perAtkIV.map((p, iv) => [p, iv]).filter(([p]) => p.win === p.total).map(([, iv]) => iv);
+      const lose = x.sp.perAtkIV.map((p, iv) => [p, iv]).filter(([p]) => p.win === 0).map(([, iv]) => iv);
+      edge = win.length ? `상대 공격 ${spanText(win)}이면 전부 이김` : `상대 공격 ${spanText(lose)}이면 전부 짐`;
+    } else if (S.mode === 'head' && x.contested) edge = '상대 개체에 따라 갈림';
     return `<button type="button" class="multi-row ${cls}" data-id="${esc(String(x.mon.id))}">
       <img src="images/${encodeURIComponent(x.mon.img)}" alt="" loading="lazy">
-      <span class="multi-name"><b>${esc(x.mon.ko)}</b><small>${x.mon.rank ? x.mon.rank + '위' : '순위 외'} · ${esc(x.mon.types.join('/'))}</small></span>
+      <span class="multi-name"><b>${esc(x.mon.ko)}</b><small>${x.mon.rank ? x.mon.rank + '위' : '순위 외'} · ${esc(x.mon.types.join('/'))}</small>${edge ? `<small class="edge">${edge}</small>` : ''}</span>
       <span class="multi-bar"><i style="width:${(x.share * 100).toFixed(1)}%"></i></span>
       <span class="multi-val"><b>${label}</b><small>${sub}</small></span>
     </button>`;
@@ -237,7 +264,9 @@ document.getElementById('cmp-multi').addEventListener('click', e => {
   if (b.dataset.n) M.n = +b.dataset.n;
   if (b.dataset.sort) M.sort = b.dataset.sort;
   if (b.dataset.foe) M.foe = b.dataset.foe;
+  if (b.dataset.only) M.only = !M.only;
   e.currentTarget.querySelectorAll('.chip').forEach(c => {
+    if (c.dataset.only) { c.setAttribute('aria-pressed', String(M.only)); return; }
     const k = c.dataset.n ? 'n' : c.dataset.sort ? 'sort' : 'foe';
     c.setAttribute('aria-pressed', String(String(M[k]) === (c.dataset.n || c.dataset.sort || c.dataset.foe)));
   });
