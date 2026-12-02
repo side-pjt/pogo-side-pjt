@@ -1781,3 +1781,14 @@ main { gap: 18px; }
 }
 
 .multi-q { margin: 10px 0 8px; padding: 8px 12px; font-size: 14px; }
+
+/* ---------- 밸런스 패치: 기술을 쓰는 주요 포켓몬 ---------- */
+.pt-users { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.pt-users-h { margin: 0; font-size: 12px; font-weight: 700; color: var(--ink-dim); }
+.pt-u-up .pt-users-h { color: var(--good); }
+.pt-u-down .pt-users-h { color: var(--t4); }
+.pt-users .pt-mons { margin-top: 6px; gap: 6px; }
+.pt-users .pt-mons figure { width: 58px; }
+.pt-users .pt-mons img { width: 44px; height: 44px; }
+.pt-users figcaption small { display: block; font-size: 10px; color: var(--ink-dim); }
+.pt-nouse { margin: 8px 0 0; font-size: 12px; color: var(--ink-dim); }
