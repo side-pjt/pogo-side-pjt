@@ -1,5 +1,5 @@
 {
- "count": 357,
+ "count": 358,
  "moves": [
   {
    "moveId": "ACID",
@@ -322,7 +322,7 @@
    "kind": "charged",
    "turns": null,
    "seconds": null,
-   "power": 60,
+   "power": 70,
    "energyGain": null,
    "energy": 45
   },
@@ -465,7 +465,7 @@
    "kind": "charged",
    "turns": null,
    "seconds": null,
-   "power": 55,
+   "power": 60,
    "energyGain": null,
    "energy": 35
   },
@@ -600,6 +600,19 @@
    "energy": 45
   },
   {
+   "moveId": "CHILLING_WATER_PLUS",
+   "name": "Chilling Water+",
+   "nameKo": null,
+   "nameDisplay": "Chilling Water+",
+   "type": "water",
+   "kind": "charged",
+   "turns": null,
+   "seconds": null,
+   "power": 45,
+   "energyGain": null,
+   "energy": 40
+  },
+  {
    "moveId": "CLANGING_SCALES",
    "name": "Clanging Scales",
    "nameKo": "스케일노이즈",
@@ -673,7 +686,7 @@
    "kind": "charged",
    "turns": null,
    "seconds": null,
-   "power": 55,
+   "power": 60,
    "energyGain": null,
    "energy": 35
   },
@@ -792,7 +805,7 @@
    "seconds": null,
    "power": 70,
    "energyGain": null,
-   "energy": 50
+   "energy": 45
   },
   {
    "moveId": "DISARMING_VOICE",
@@ -1700,7 +1713,7 @@
    "kind": "charged",
    "turns": null,
    "seconds": null,
-   "power": 75,
+   "power": 85,
    "energyGain": null,
    "energy": 45
   },
@@ -2636,9 +2649,9 @@
    "kind": "charged",
    "turns": null,
    "seconds": null,
-   "power": 65,
+   "power": 75,
    "energyGain": null,
-   "energy": 45
+   "energy": 50
   },
   {
    "moveId": "MUD_SHOT",
@@ -3184,7 +3197,7 @@
    "seconds": null,
    "power": 90,
    "energyGain": null,
-   "energy": 45
+   "energy": 50
   },
   {
    "moveId": "PSYWAVE",
@@ -3325,9 +3338,9 @@
    "kind": "charged",
    "turns": null,
    "seconds": null,
-   "power": 75,
+   "power": 70,
    "energyGain": null,
-   "energy": 45
+   "energy": 40
   },
   {
    "moveId": "ROCK_SMASH",
@@ -3352,7 +3365,7 @@
    "turns": 2,
    "seconds": 1.0,
    "power": 8,
-   "energyGain": 5,
+   "energyGain": 4,
    "energy": null
   },
   {
@@ -3429,7 +3442,7 @@
    "kind": "charged",
    "turns": null,
    "seconds": null,
-   "power": 60,
+   "power": 70,
    "energyGain": null,
    "energy": 45
   },
@@ -4027,9 +4040,9 @@
    "kind": "charged",
    "turns": null,
    "seconds": null,
-   "power": 80,
+   "power": 65,
    "energyGain": null,
-   "energy": 50
+   "energy": 35
   },
   {
    "moveId": "TACKLE",
@@ -4250,7 +4263,7 @@
    "seconds": null,
    "power": 60,
    "energyGain": null,
-   "energy": 45
+   "energy": 40
   },
   {
    "moveId": "TRI_ATTACK",
@@ -4508,7 +4521,7 @@
    "kind": "charged",
    "turns": null,
    "seconds": null,
-   "power": 60,
+   "power": 70,
    "energyGain": null,
    "energy": 45
   },
