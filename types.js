@@ -41,6 +41,7 @@ const MOVES = window.MOVES || {};
 const SETS = window.MOVESETS || {};
 const f1 = n => String(Number(n.toFixed(2)));
 let mon = null;
+let foe = [];       // 기술표에서 맞는 상대 타입(0~2개)
 let basis = null;   // 노말어택 횟수 계산에 쓰는 노말어택 id
 
 function buildPick(host) {
@@ -180,6 +181,15 @@ function tags(id, type, rec) {
     (legacy.includes(id) ? '<em class="mv-tag legacy" title="이벤트로만 얻을 수 있었던 기술">이벤트</em>' : '');
 }
 
+/* 상대 타입을 골랐으면: 위력 × 상성 × 자속(1.2) = 실제로 들어가는 위력 */
+function effLine(type, power) {
+  if (!foe.length) return '';
+  const m = mult(type, foe);
+  const stab = mon.types.includes(type) ? 1.2 : 1;
+  const b = bucket(m);
+  return `<span class="mv-eff ${b.cls}" title="위력 × 상성 × 자속(1.2)">상대에게 <b>${f1(power * m * stab)}</b> <small>${b.x}${stab > 1 ? ' · 자속 ×1.2' : ''}</small></span>`;
+}
+
 function normalList(ids, recId) {
   return ids.map(id => {
     const [name, type, power, turns, gain] = MOVES[id];
@@ -187,6 +197,7 @@ function normalList(ids, recId) {
       <i class="mv-dot ty ty-${type}" title="${esc(TKO(type))}"></i>
       <span class="mv-name">${esc(name)}${tags(id, type, id === recId)}</span>
       <span class="mv-stats"><b>${power}</b><small>위력</small><b>${turns}</b><small>턴</small><b class="gain">+${gain}</b><small>에너지</small></span>
+      ${effLine(type, power)}
     </li>`;
   }).join('');
 }
@@ -211,6 +222,7 @@ function specialList(ids, recIds) {
       <span class="mv-name">${esc(label)}${tags(id, type, recIds.includes(id))}</span>
       ${taps ? `<span class="mv-taps" title="이 기술을 쓰려면 노말어택을 몇 번씩 써야 하는지">노말어택 ${taps}회</span>` : ''}
       <span class="mv-stats"><b>${power}</b><small>위력</small><b class="cost">${energy}</b><small>에너지</small><b>${f1(power / energy)}</b><small>DPE</small></span>
+      ${effLine(type, power)}
       ${buff || mega ? `<span class="mv-sub">${buffText(buff)}${mega ? `${buff ? '<br>' : ''}${mega}` : ''}</span>` : ''}
     </li>`;
   }).join('');
@@ -233,7 +245,12 @@ function renderMoves() {
   const eliteNote = elite.length
     ? `<p class="mv-foot"><em class="mv-tag elite">대단한 기술머신</em> ${elite.map(id => esc(MOVES[id][0])).join(', ')} — 대단한 기술머신이 있어야 배울 수 있습니다</p>` : '';
 
-  box.innerHTML = `
+  const foePick = `<div class="mv-foe">
+      <b>상대 타입</b> <small>골라서 실제 위력 확인 (최대 2개)</small>
+      <div class="tpick" id="foe-pick">${T.order.map(t =>
+        `<button type="button" class="ty ty-${t} ${foe.includes(t) ? 'on' : ''}" data-t="${t}" aria-pressed="${foe.includes(t)}">${esc(TKO(t))}</button>`).join('')}</div>
+    </div>`;
+  box.innerHTML = `${foePick}
     <div class="mv-col">
       <h3>노말어택 <small>${fast.length}</small></h3>
       <ul class="mv-list" id="mv-normal">${normalList(fs, recFast)}</ul>
@@ -247,6 +264,13 @@ function renderMoves() {
 }
 
 const mvBox = document.getElementById('mv-result');
+mvBox.addEventListener('click', e => {
+  const b = e.target.closest('#foe-pick button'); if (!b) return;
+  const t = b.dataset.t;
+  if (foe.includes(t)) foe = foe.filter(x => x !== t);
+  else foe = [...foe, t].slice(-2);
+  renderMoves();
+});
 function pickBasis(e) {
   const li = e.target.closest('#mv-normal .mv-item'); if (!li) return false;
   basis = li.dataset.id; renderMoves(); return true;
