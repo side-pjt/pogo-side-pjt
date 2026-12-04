@@ -183,7 +183,12 @@ function tags(id, type, rec) {
 
 /* 상대 타입을 골랐으면: 위력 × 상성 × 자속(1.2) = 실제로 들어가는 위력 */
 function effLine(type, power) {
-  if (!foe.length) return '';
+  const stab0 = mon.types.includes(type) ? 1.2 : 1;
+  // 상대를 안 골랐으면 보통 / 반감 / 이중 반감일 때 위력을 나란히 보여 준다
+  if (!foe.length) {
+    const v = x => f1(power * stab0 * x);
+    return `<span class="mv-eff cmp" title="위력 × 상성${stab0 > 1 ? ' × 자속(1.2)' : ''}">보통 <b>${v(1)}</b> · 반감 <b class="r">${v(0.625)}</b> · 이중반감 <b class="r">${v(0.390625)}</b></span>`;
+  }
   const m = mult(type, foe);
   const stab = mon.types.includes(type) ? 1.2 : 1;
   const b = bucket(m);
@@ -246,7 +251,7 @@ function renderMoves() {
     ? `<p class="mv-foot"><em class="mv-tag elite">대단한 기술머신</em> ${elite.map(id => esc(MOVES[id][0])).join(', ')} — 대단한 기술머신이 있어야 배울 수 있습니다</p>` : '';
 
   const foePick = `<div class="mv-foe">
-      <b>상대 타입</b> <small>골라서 실제 위력 확인 (최대 2개)</small>
+      <b>상대 타입</b> <small>안 고르면 보통·반감·이중반감 위력 비교, 고르면 그 상대 기준 (최대 2개)</small>
       <div class="tpick" id="foe-pick">${T.order.map(t =>
         `<button type="button" class="ty ty-${t} ${foe.includes(t) ? 'on' : ''}" data-t="${t}" aria-pressed="${foe.includes(t)}">${esc(TKO(t))}</button>`).join('')}</div>
     </div>`;
