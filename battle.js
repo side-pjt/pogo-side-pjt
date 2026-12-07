@@ -443,14 +443,15 @@
 
   function sideHtml(config, side) {
     const data = state[side], st = moveStats(config, side);
-    const orbs = st.charged.map(c => `<button type="button" class="orb-btn ty ty-${c.mv.type}" data-side="${side}" data-dmg="${c.dmg}" data-cost="${c.mv.energyCost}">
+    const f0 = st.fast;
+    const orbs = st.charged.map(c => `<button type="button" class="orb-btn ty ty-${c.mv.type}" data-side="${side}" data-dmg="${c.dmg}" data-cost="${c.mv.energyCost}" data-name="${esc(c.mv.name)}" data-pct="${c.pct.toFixed(1)}" data-hits="${c.hits}" data-gain="${f0 ? f0.mv.energyGain : 0}" data-fast="${f0 ? esc(f0.mv.name) : ''}">
         <span class="orb"><em>${c.dmg}</em></span>
         <b>${esc(c.mv.name)}</b>
-        <small>${c.pct.toFixed(0)}% · ${c.hits ? c.hits + '방' : '-'}</small><small>에너지 ${c.mv.energyCost}</small></button>`).join('');
+        <small>HP ${c.pct.toFixed(0)}% · ${c.hits ? c.hits + '방' : '-'}</small><small>에너지 ${c.mv.energyCost}</small></button>`).join('');
     const f = st.fast;
-    const fast = f ? `<button type="button" class="fast-btn ty ty-${f.mv.type}" data-side="${side}" data-dmg="${f.dmg}">
+    const fast = f ? `<button type="button" class="fast-btn ty ty-${f.mv.type}" data-side="${side}" data-dmg="${f.dmg}" data-name="${esc(f.mv.name)}" data-pct="${f.pct.toFixed(1)}" data-hits="${f.hits}" data-gain="${f.mv.energyGain}" data-turns="${f.mv.turns}">
         <span class="fast-dot" aria-hidden="true"></span><b>${esc(f.mv.name)}</b>
-        <small>${f.dmg} (${f.pct.toFixed(1)}%) · 에너지 +${f.mv.energyGain}</small></button>` : '';
+        <small>한 번 ${f.dmg} 피해 (HP ${f.pct.toFixed(1)}%) · 에너지 +${f.mv.energyGain}</small></button>` : '';
     return `<div class="ar-side side-${side}" data-side="${side}">
       <div class="ar-plate">
         <strong>${esc(data.mon.ko)}</strong>
@@ -473,6 +474,7 @@
        <div class="ar-banner" aria-live="polite"></div>`;
     paintArena(arenaStateAt(result, config, 0), true, false);
     setClock(null);
+    explainMove(null);
   }
 
   function setClock(ev) {
@@ -542,6 +544,7 @@
   function previewMove(button) {
     document.querySelectorAll('.ar-preview').forEach(p => { p.style.width = '0'; });
     document.querySelectorAll('.arena button.on').forEach(b => b.classList.remove('on'));
+    explainMove(button);
     if (!button || !state.arena) return;
     button.classList.add('on');
     const target = other(button.dataset.side);
@@ -551,6 +554,40 @@
     const p = document.querySelector(`.ar-side[data-side="${target}"] .ar-preview`);
     p.style.left = ((hp - dmg) / max * 100) + '%';
     p.style.width = (dmg / max * 100) + '%';
+  }
+
+  /* 누른 기술이 무슨 뜻인지 문장으로 — 안 눌렀을 때는 읽는 법 */
+  function explainMove(button) {
+    const box = document.getElementById('arena-detail');
+    if (!box) return;
+    if (!button) {
+      box.innerHTML = `<b>읽는 법</b>
+        <ul><li><em>구슬 안 숫자</em> 그 스페셜어택 한 방이 상대 HP를 깎는 양 (실드 없이 맞았을 때)</li>
+        <li><em>HP 68% · 2방</em> 상대 최대 HP의 68%를 깎고, 이 기술만으로 2방이면 쓰러뜨림</li>
+        <li><em>에너지 35</em> 쓰는 데 필요한 에너지. 재생하면 모이는 만큼 구슬 고리가 차오름</li>
+        <li><em>아래 알약</em> 노말어택 한 번의 피해와 모이는 에너지</li></ul>
+        <p>기술을 누르면 상대 HP 바에 깎이는 만큼이 줄무늬로 표시되고, 여기에 풀이가 나옵니다.</p>`;
+      return;
+    }
+    const d = button.dataset, me = state[d.side].mon.ko, foe = state[other(d.side)].mon.ko;
+    const max = state.result[other(d.side)].maxHp;
+    const caveat = '지금 고른 개체값·레벨·능력치 단계 기준이고, 타입 상성과 그림자 보정이 들어간 값입니다.';
+    if (button.classList.contains('orb-btn')) {
+      const need = Number(d.gain) > 0 ? Math.ceil(Number(d.cost) / Number(d.gain)) : 0;
+      box.innerHTML = `<b>${esc(me)}의 ${esc(d.name)}</b>
+        <ul><li>실드 없이 맞으면 ${esc(foe)}의 HP가 <em>${d.dmg}</em> 깎입니다 — 최대 HP ${max}의 <em>${d.pct}%</em></li>
+        <li>실드로 막으면 <em>1</em>만 깎입니다</li>
+        <li>이 기술만으로 쓰러뜨리려면 <em>${Number(d.hits) || '-'}방</em></li>
+        <li>에너지 <em>${d.cost}</em> 필요${need ? ` — ${esc(d.fast)} <em>${need}번</em>이면 모입니다 (한 번에 +${d.gain})` : ''}</li></ul>
+        <p>${caveat}</p>`;
+    } else {
+      box.innerHTML = `<b>${esc(me)}의 ${esc(d.name)} (노말어택)</b>
+        <ul><li>한 번에 ${esc(foe)}의 HP가 <em>${d.dmg}</em> 깎입니다 — 최대 HP ${max}의 <em>${d.pct}%</em></li>
+        <li>노말어택만으로 쓰러뜨리려면 <em>${Number(d.hits) || '-'}번</em></li>
+        <li>한 번에 <em>${d.turns}턴</em>(${(Number(d.turns) * 0.5).toFixed(1)}초) 걸리고 에너지가 <em>+${d.gain}</em> 모입니다</li>
+        <li>실드로는 막을 수 없습니다</li></ul>
+        <p>${caveat}</p>`;
+    }
   }
 
   function markTimeline(index) {
