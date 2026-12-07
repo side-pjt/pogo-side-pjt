@@ -170,6 +170,30 @@ function render() {
    인기 포켓몬 한꺼번에 비교 — 내 빌드 하나를 상위 N마리와 전부 맞붙인다
 ------------------------------------------------------------------ */
 
+/* 그림자는 공격 실수치가 같아 CMP가 똑같다 — 일반과 그림자를 한 줄로 합친다.
+   목록 순서는 처음 나온 쪽을 따르고, 일반 폼이 있으면 그 폼을 대표로 쓴다 */
+const baseIdOf = m => m.id.replace(/_shadow$/, '');
+const MON_BY_ID = new Map(DATA.map(m => [m.id, m]));
+/* 그림자만 목록에 있어도 대표는 일반 폼으로 — CMP가 같으니 일반 이름으로 보여 준다 */
+function preferBase(pool) {
+  for (const g of pool) {
+    if (!g.mon.shadow) continue;
+    const base = MON_BY_ID.get(baseIdOf(g.mon));
+    if (base && !base.shadow) { g.alt = g.mon; g.mon = base; }
+  }
+  return pool.filter(g => g.mon !== S.me.mon && g.alt !== S.me.mon);
+}
+function collapseShadow(list) {
+  const groups = new Map();
+  for (const m of list) {
+    const key = baseIdOf(m);
+    const g = groups.get(key) || { mon: null, alt: null };
+    if (m.shadow) g.alt = m; else g.mon = m;
+    groups.set(key, g);
+  }
+  return [...groups.values()].map(g => (g.mon ? { mon: g.mon, alt: g.alt } : { mon: g.alt, alt: null }));
+}
+
 const M = { token: 0, n: 20, sort: 'rank', foe: 'rank1', band: 'top', range: 100 };
 /* 경합 구간: 상대 개체 범위 안에서 내가 이기는 비율 */
 const BAND = {
@@ -240,10 +264,24 @@ function renderMulti() {
   const q = (document.getElementById('multi-q').value || '').trim().toLowerCase();
   // 경합 구간을 고르면 상위 N에 묶지 않고 순위가 있는 전체에서 찾는다. 이름을 적으면 순위 밖까지 전체에서 찾는다
   const scanAll = M.band !== 'top';
-  let pool;
-  if (q) pool = DATA.filter(m => m !== S.me.mon && (m.ko.toLowerCase().includes(q) || (m.en || '').toLowerCase().includes(q))).slice(0, 150);
-  else if (scanAll) pool = DATA.filter(m => m.rank && m !== S.me.mon && canContest(m, mb.atk));
-  else { pool = []; for (let r = 1; r <= M.n; r++) { const m = byRank(r); if (m && m !== S.me.mon && !pool.includes(m)) pool.push(m); } }
+  let pool;   // [{ mon, alt }] — alt 는 같이 묶인 그림자 폼
+  const notMe = m => m !== S.me.mon;
+  if (q) pool = collapseShadow(DATA.filter(m => notMe(m) && (m.ko.toLowerCase().includes(q) || (m.en || '').toLowerCase().includes(q)))).slice(0, 150);
+  else if (scanAll) pool = collapseShadow(DATA.filter(m => m.rank && notMe(m) && canContest(m, mb.atk)));
+  else {
+    // 일반·그림자를 합치면 줄어드니, 목표 마릿수가 찰 때까지 순위를 내려가며 모은다
+    pool = []; const seen = new Set();
+    for (let r = 1; r <= DATA.length && pool.length < M.n; r++) {
+      const m = byRank(r);
+      if (!m || !notMe(m) || seen.has(m)) continue;
+      seen.add(m);
+      const key = baseIdOf(m);
+      let g = pool.find(x => baseIdOf(x.mon) === key);
+      if (!g) { g = { mon: m, alt: null }; pool.push(g); }
+      else if (m.shadow) g.alt = m; else { g.alt = g.mon.shadow ? g.mon : g.alt; g.mon = m; }
+    }
+  }
+  pool = preferBase(pool);
   const token = ++M.token;
   const rowOf = mon => {
     if (S.mode === 'head') {
@@ -265,7 +303,7 @@ function renderMulti() {
   const step = () => {
     if (token !== M.token) return;           // 그 사이 조건이 바뀌었으면 버린다
     const end = Math.min(i + 20, pool.length);
-    for (; i < end; i++) all.push(rowOf(pool[i]));
+    for (; i < end; i++) { const r = rowOf(pool[i].mon); r.alt = pool[i].alt; all.push(r); }
     if (i < pool.length) {
       body.innerHTML = `<p class="multi-sum">계산 중… ${i} / ${pool.length}</p>`;
       setTimeout(step, 0);
@@ -297,7 +335,7 @@ function renderMulti() {
     } else if (S.mode === 'head' && x.contested) edge = '상대 개체에 따라 갈림';
     return `<button type="button" class="multi-row ${cls}${S.foe.mon === x.mon ? ' picked' : ''}" data-id="${esc(String(x.mon.id))}">
       <img src="images/${encodeURIComponent(x.mon.img)}" alt="" loading="lazy">
-      <span class="multi-name"><b>${esc(x.mon.ko)}</b><small>${x.mon.rank ? x.mon.rank + '위' : '순위 외'} · ${esc(x.mon.types.join('/'))}</small>${edge ? `<small class="edge">${edge}</small>` : ''}</span>
+      <span class="multi-name"><b>${esc(x.mon.ko)}</b><small>${x.mon.rank ? x.mon.rank + '위' : '순위 외'}${x.alt ? ` · 그림자 ${x.alt.rank ? x.alt.rank + '위' : '순위 외'}` : ''} · ${esc(x.mon.types.join('/'))}</small>${edge ? `<small class="edge">${edge}</small>` : ''}</span>
       <span class="multi-bar"><i style="width:${(x.share * 100).toFixed(1)}%"></i></span>
       <span class="multi-val"><b>${label}</b><small>${sub}</small></span>
     </button>`;
