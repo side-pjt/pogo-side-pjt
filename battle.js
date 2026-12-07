@@ -279,13 +279,17 @@
     if (!config.left.mon || !config.right.mon) {
       document.getElementById('battle-result').innerHTML = '<p class="placeholder">양쪽 포켓몬을 고르면 결과가 나옵니다.</p>';
       document.getElementById('battle-timeline-panel').hidden = true;
+      document.getElementById('hp-graph-panel').hidden = true;
       document.getElementById('shield-panel').hidden = true;
       document.getElementById('battle-analysis').hidden = true;
       return;
     }
     state.result = E.simulate(config);
+    state.config = config;
     renderBattle(state.result);
     renderTimeline(state.result);
+    renderArena(config, state.result);
+    renderHpGraph(state.result);
     renderShieldMatrix(config);
     renderAnalysis(config, state.result);
   }
@@ -318,7 +322,7 @@
     const host = document.getElementById('battle-timeline');
     host.innerHTML = result.log.map((event, index) => `
       <button type="button" class="timeline-event side-${event.side} kind-${event.kind}" data-index="${index}" title="${esc(event.moveName || event.kind)}">
-        <span>${event.turn}T</span><b>${event.kind === 'fast' ? '●' : event.kind === 'charged' ? '◆' : '±'}</b><small>${esc(event.moveName || '능력 변화')}${event.shielded ? ' · 실드' : ''}</small>
+        <span>${event.turn}T</span><b>${event.kind === 'fast' ? '●' : event.kind === 'charged' ? '◆' : '±'}</b><small>${esc(event.moveName || '능력 변화')}${event.shielded ? ' · 실드' : ''}</small>${event.kind === 'buff' ? '' : `<em class="tl-dmg">-${event.damage} · 남은 ${event.defenderHp}</em>`}
       </button>`).join('');
     document.getElementById('timeline-clock').textContent = `전체 ${result.seconds.toFixed(1)}초`;
   }
@@ -400,10 +404,143 @@
       <p class="note">브레이크포인트와 벌크포인트는 현재 기술·상대 빌드·능력치 단계에서 일반기 피해가 1 변하는 최소 후보입니다.</p>`;
   }
 
+  /* ------------------------------------------------------------------
+     배틀 화면 — 포고 배틀처럼 위에 양쪽 HP 바·실드, 아래에 기술 버튼.
+     재생하면 HP가 줄고(깎인 만큼 하얀 잔상), 피해 숫자와 스페셜어택 이름이 뜬다.
+  ------------------------------------------------------------------ */
+  const other = side => side === 'left' ? 'right' : 'left';
+
+  /* 이벤트 index 직전까지 적용한 HP·실드 */
+  function arenaStateAt(result, config, upto) {
+    const st = {
+      left: { hp: result.left.maxHp, shields: Number(config.left.shields) || 0 },
+      right: { hp: result.right.maxHp, shields: Number(config.right.shields) || 0 },
+    };
+    for (let i = 0; i < upto && i < result.log.length; i++) applyEvent(st, result.log[i]);
+    return st;
+  }
+  function applyEvent(st, ev) {
+    if (ev.kind === 'buff') return;
+    const def = other(ev.side);
+    st[def].hp = ev.defenderHp;
+    if (ev.shielded) st[def].shields = Math.max(0, st[def].shields - 1);
+  }
+
+  function moveStats(config, side) {
+    const me = fighterOf(side), foe = fighterOf(other(side));
+    const foeHp = state.result[other(side)].maxHp;
+    const one = mv => {
+      if (!mv) return null;
+      const dmg = C.damage(me, foe, mv);
+      return { mv, dmg, pct: dmg / foeHp * 100, hits: dmg > 0 ? Math.ceil(foeHp / dmg) : Infinity };
+    };
+    return { fast: one(config[side].fast), charged: config[side].charged.filter(Boolean).map(one) };
+  }
+
+  function moveButtons(config, side) {
+    const st = moveStats(config, side);
+    const f = st.fast;
+    const fastHtml = f ? `<button type="button" class="ar-fast ty ty-${f.mv.type}" data-side="${side}" data-dmg="${f.dmg}">
+        <b>${esc(f.mv.name)}</b><span>한 번 ${f.dmg} · ${f.pct.toFixed(1)}%</span><small>${f.hits}번에 쓰러뜨림 · 에너지 +${f.mv.energyGain}</small></button>` : '';
+    const chHtml = st.charged.map(c => `<button type="button" class="ar-charged ty ty-${c.mv.type}" data-side="${side}" data-dmg="${c.dmg}">
+        <i class="ar-orb" aria-hidden="true"><em>${c.mv.energyCost}</em></i>
+        <b>${esc(c.mv.name)}</b><span>${c.dmg} · ${c.pct.toFixed(0)}%</span><small>${c.hits === Infinity ? '-' : c.hits + '방'}</small></button>`).join('');
+    return `<div class="ar-moves" data-side="${side}">
+      <p class="ar-moves-h">${side === 'left' ? '내 기술 → 상대' : '상대 기술 → 나'}</p>
+      <div class="ar-charged-row">${chHtml}</div>${fastHtml}</div>`;
+  }
+
+  function plate(side, result) {
+    const data = state[side];
+    return `<div class="ar-plate side-${side}" data-side="${side}">
+      <img src="images/${encodeURIComponent(data.mon.img)}" alt="">
+      <div class="ar-info">
+        <strong>${esc(data.mon.ko)}</strong>
+        <div class="ar-bar"><i class="ar-chip"></i><i class="ar-fill"></i><i class="ar-preview"></i></div>
+        <div class="ar-meta"><span class="ar-hp"></span><span class="ar-shields"></span></div>
+      </div>
+      <div class="ar-float" aria-hidden="true"></div>
+    </div>`;
+  }
+
+  function renderArena(config, result) {
+    const box = document.getElementById('battle-arena');
+    box.innerHTML = `<div class="ar-top">${plate('left', result)}${plate('right', result)}</div>
+      <div class="ar-banner" aria-live="polite"></div>
+      <div class="ar-bottom">${moveButtons(config, 'left')}${moveButtons(config, 'right')}</div>`;
+    state.arenaIndex = 0;
+    paintArena(arenaStateAt(result, config, 0), true);
+  }
+
+  function paintArena(st, instant) {
+    state.arena = st;
+    for (const side of ['left', 'right']) {
+      const el = document.querySelector(`.ar-plate[data-side="${side}"]`);
+      if (!el) continue;
+      const max = state.result[side].maxHp;
+      const pct = Math.max(0, st[side].hp / max * 100);
+      const fill = el.querySelector('.ar-fill'), chip = el.querySelector('.ar-chip');
+      fill.style.width = pct + '%';
+      fill.classList.toggle('low', pct <= 20);
+      fill.classList.toggle('mid', pct > 20 && pct <= 50);
+      if (instant) { chip.style.transition = 'none'; chip.style.width = pct + '%'; void chip.offsetWidth; chip.style.transition = ''; }
+      else chip.style.width = pct + '%';   // 잔상은 CSS 지연으로 늦게 따라온다
+      el.querySelector('.ar-hp').textContent = `HP ${st[side].hp} / ${max}`;
+      el.querySelector('.ar-shields').innerHTML = [0, 1].map(i => `<i class="ar-shield${i < st[side].shields ? '' : ' used'}"></i>`).join('');
+    }
+  }
+
+  function floatText(side, text, cls) {
+    const host = document.querySelector(`.ar-plate[data-side="${side}"] .ar-float`);
+    if (!host) return;
+    const s = document.createElement('span');
+    s.className = cls || '';
+    s.textContent = text;
+    host.appendChild(s);
+    setTimeout(() => s.remove(), 900);
+  }
+
+  function bannerText(side, text) {
+    const b = document.querySelector('.ar-banner');
+    if (!b) return;
+    b.className = 'ar-banner show side-' + side;
+    b.textContent = text;
+    clearTimeout(state.bannerTimer);
+    state.bannerTimer = setTimeout(() => { b.className = 'ar-banner'; }, 700);
+  }
+
+  function playEvent(ev) {
+    const st = { left: Object.assign({}, state.arena.left), right: Object.assign({}, state.arena.right) };
+    applyEvent(st, ev);
+    paintArena(st, false);
+    if (ev.kind === 'buff') return;
+    const def = other(ev.side);
+    if (ev.kind === 'charged') bannerText(ev.side, `${state[ev.side].mon.ko}의 ${ev.moveName}!`);
+    if (ev.shielded) floatText(def, '실드!', 'sh');
+    else floatText(def, '-' + ev.damage, ev.kind === 'charged' ? 'big' : '');
+  }
+
+  /* 기술 버튼을 누르면 지금 HP에서 그 기술 한 방이 깎을 만큼을 상대 바에 표시 */
+  function previewMove(button) {
+    document.querySelectorAll('.ar-preview').forEach(p => { p.style.width = '0'; });
+    document.querySelectorAll('.ar-moves button.on').forEach(b => b.classList.remove('on'));
+    if (!button || !state.arena) return;
+    button.classList.add('on');
+    const target = other(button.dataset.side);
+    const max = state.result[target].maxHp;
+    const hp = state.arena[target].hp;
+    const dmg = Math.min(hp, Number(button.dataset.dmg));
+    const p = document.querySelector(`.ar-plate[data-side="${target}"] .ar-preview`);
+    p.style.left = ((hp - dmg) / max * 100) + '%';
+    p.style.width = (dmg / max * 100) + '%';
+  }
+
   function timelinePlayback() {
     clearInterval(state.timer);
+    previewMove(null);
     const events = [...document.querySelectorAll('.timeline-event')];
     events.forEach(event => event.classList.add('future'));
+    paintArena(arenaStateAt(state.result, state.config, 0), true);
     let index = 0;
     const delay = Number(document.getElementById('timeline-speed').value);
     state.timer = setInterval(() => {
@@ -413,10 +550,66 @@
         return;
       }
       events[index].classList.remove('future');
+      playEvent(state.result.log[index]);
       document.getElementById('timeline-clock').textContent = `${state.result.log[index].time.toFixed(1)}초`;
       index++;
     }, delay);
     document.getElementById('timeline-play').textContent = '처음부터 재생 중';
+  }
+
+  /* 타임라인 카드를 누르면 그 순간(그 기술이 맞은 직후)으로 배틀 화면을 맞춘다 */
+  function jumpTo(index) {
+    clearInterval(state.timer);
+    document.getElementById('timeline-play').textContent = '재생';
+    previewMove(null);
+    document.querySelectorAll('.timeline-event').forEach((el, i) => el.classList.toggle('future', i > index));
+    const before = arenaStateAt(state.result, state.config, index);
+    paintArena(before, true);
+    playEvent(state.result.log[index]);
+    document.getElementById('timeline-clock').textContent = `${state.result.log[index].time.toFixed(1)}초`;
+    document.getElementById('battle-arena').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  /* ------------------------------------------------------------------
+     HP 흐름 그래프 — 양쪽 HP(최대 대비 %)를 계단선으로
+  ------------------------------------------------------------------ */
+  function renderHpGraph(result) {
+    const panel = document.getElementById('hp-graph-panel');
+    panel.hidden = false;
+    const W = 640, H = 220, P = { l: 34, r: 10, t: 10, b: 24 };
+    const turns = Math.max(1, result.turns);
+    const x = t => P.l + t / turns * (W - P.l - P.r);
+    const y = pct => P.t + (1 - pct / 100) * (H - P.t - P.b);
+    const series = { left: [[0, 100]], right: [[0, 100]] };
+    const marks = [];
+    for (const ev of result.log) {
+      if (ev.kind === 'buff') continue;
+      const def = other(ev.side);
+      const pct = ev.defenderHp / result[def].maxHp * 100;
+      series[def].push([ev.turn, pct]);
+      if (ev.kind === 'charged') marks.push({ side: def, t: ev.turn, pct, shielded: ev.shielded, name: ev.moveName, by: ev.side });
+    }
+    const path = pts => {
+      let d = `M${x(pts[0][0])},${y(pts[0][1])}`;
+      for (let i = 1; i < pts.length; i++) d += ` H${x(pts[i][0])} V${y(pts[i][1])}`;
+      return d + ` H${x(turns)}`;
+    };
+    const grid = [0, 25, 50, 75, 100].map(p => `<line x1="${P.l}" x2="${W - P.r}" y1="${y(p)}" y2="${y(p)}" class="g"/><text x="${P.l - 6}" y="${y(p) + 4}" class="ax" text-anchor="end">${p}</text>`).join('');
+    const step = turns > 40 ? 10 : 5;
+    const xt = [];
+    for (let t = 0; t <= turns; t += step) xt.push(`<text x="${x(t)}" y="${H - 6}" class="ax" text-anchor="middle">${t}</text>`);
+    const dots = marks.map(m => `<g class="mk side-${m.side}"><title>${esc(state[m.by].mon.ko)} ${esc(m.name)}${m.shielded ? ' (실드)' : ''} · ${m.t}턴</title>${m.shielded
+      ? `<circle cx="${x(m.t)}" cy="${y(m.pct)}" r="5" class="sh"/>`
+      : `<rect x="${x(m.t) - 4.5}" y="${y(m.pct) - 4.5}" width="9" height="9" transform="rotate(45 ${x(m.t)} ${y(m.pct)})"/>`}</g>`).join('');
+    document.getElementById('hp-graph').innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="턴별 HP 흐름">
+        ${grid}${xt.join('')}
+        <text x="${W - P.r}" y="${H - 6}" class="ax" text-anchor="end">턴</text>
+        <path d="${path(series.left)}" class="ln side-left"/>
+        <path d="${path(series.right)}" class="ln side-right"/>
+        ${dots}
+      </svg>
+      <div class="hp-legend"><span class="side-left"><i></i>${esc(state.left.mon.ko)} (나)</span><span class="side-right"><i></i>${esc(state.right.mon.ko)} (상대)</span></div>`;
   }
 
   function defaultInput(mon, shields = 1) {
@@ -607,6 +800,14 @@
   setupMatrix();
 
   document.getElementById('timeline-play').addEventListener('click', timelinePlayback);
+  document.getElementById('battle-timeline').addEventListener('click', event => {
+    const b = event.target.closest('.timeline-event');
+    if (b) jumpTo(Number(b.dataset.index));
+  });
+  document.getElementById('battle-arena').addEventListener('click', event => {
+    const b = event.target.closest('.ar-moves button');
+    previewMove(b && !b.classList.contains('on') ? b : null);
+  });
   document.getElementById('shield-matrix').addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
