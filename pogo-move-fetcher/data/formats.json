@@ -1,5 +1,5 @@
 {
- "count": 8,
+ "count": 9,
  "formats": [
   {
    "key": "great",
@@ -62,6 +62,16 @@
    "count": 474
   },
   {
+   "key": "mountain-1500",
+   "cup": "mountain",
+   "cp": 1500,
+   "title": "Mountain Cup",
+   "ko": "마운틴컵: 슈퍼리그 버전",
+   "nameSource": "official",
+   "source": "https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/rankings/mountain/overall/rankings-1500.json",
+   "count": 326
+  },
+  {
    "key": "little-500",
    "cup": "little",
    "cp": 500,
@@ -93,7 +103,6 @@
   "Custom"
  ],
  "noRanking": [
-  "mountain-1500",
   "holiday-1500",
   "fighting-1500",
   "jungle-1500",
