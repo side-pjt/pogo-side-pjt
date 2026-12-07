@@ -447,11 +447,11 @@
     const orbs = st.charged.map(c => `<button type="button" class="orb-btn ty ty-${c.mv.type}" data-side="${side}" data-dmg="${c.dmg}" data-cost="${c.mv.energyCost}" data-name="${esc(c.mv.name)}" data-pct="${c.pct.toFixed(1)}" data-hits="${c.hits}" data-gain="${f0 ? f0.mv.energyGain : 0}" data-fast="${f0 ? esc(f0.mv.name) : ''}">
         <span class="orb"><em>${c.dmg}</em></span>
         <b>${esc(c.mv.name)}</b>
-        <small>HP ${c.pct.toFixed(0)}% · ${c.hits ? c.hits + '방' : '-'}</small><small>에너지 ${c.mv.energyCost}</small></button>`).join('');
+        <small>${c.pct.toFixed(0)}% · ${c.hits ? c.hits + '방' : '-'}</small><small>에너지 ${c.mv.energyCost}</small></button>`).join('');
     const f = st.fast;
     const fast = f ? `<button type="button" class="fast-btn ty ty-${f.mv.type}" data-side="${side}" data-dmg="${f.dmg}" data-name="${esc(f.mv.name)}" data-pct="${f.pct.toFixed(1)}" data-hits="${f.hits}" data-gain="${f.mv.energyGain}" data-turns="${f.mv.turns}">
-        <span class="fast-dot" aria-hidden="true"></span><b>${esc(f.mv.name)}</b>
-        <small>한 번 ${f.dmg} 피해 (HP ${f.pct.toFixed(1)}%) · 에너지 +${f.mv.energyGain}</small></button>` : '';
+        <b><span class="fast-dot" aria-hidden="true"></span>${esc(f.mv.name)}</b>
+        <small>한 번 ${f.dmg} 피해 · HP ${f.pct.toFixed(1)}%</small><small>에너지 +${f.mv.energyGain}</small></button>` : '';
     return `<div class="ar-side side-${side}" data-side="${side}">
       <div class="ar-plate">
         <strong>${esc(data.mon.ko)}</strong>
@@ -563,7 +563,7 @@
     if (!button) {
       box.innerHTML = `<b>읽는 법</b>
         <ul><li><em>구슬 안 숫자</em> 그 스페셜어택 한 방이 상대 HP를 깎는 양 (실드 없이 맞았을 때)</li>
-        <li><em>HP 68% · 2방</em> 상대 최대 HP의 68%를 깎고, 이 기술만으로 2방이면 쓰러뜨림</li>
+        <li><em>68% · 2방</em> 상대 최대 HP의 68%를 깎고, 이 기술만으로 2방이면 쓰러뜨림</li>
         <li><em>에너지 35</em> 쓰는 데 필요한 에너지. 재생하면 모이는 만큼 구슬 고리가 차오름</li>
         <li><em>아래 알약</em> 노말어택 한 번의 피해와 모이는 에너지</li></ul>
         <p>기술을 누르면 상대 HP 바에 깎이는 만큼이 줄무늬로 표시되고, 여기에 풀이가 나옵니다.</p>`;
