@@ -447,7 +447,7 @@
     const orbs = st.charged.map(c => `<button type="button" class="orb-btn ty ty-${c.mv.type}" data-side="${side}" data-dmg="${c.dmg}" data-cost="${c.mv.energyCost}" data-name="${esc(c.mv.name)}" data-pct="${c.pct.toFixed(1)}" data-hits="${c.hits}" data-gain="${f0 ? f0.mv.energyGain : 0}" data-fast="${f0 ? esc(f0.mv.name) : ''}">
         <span class="orb"><em>${c.dmg}</em></span>
         <b>${esc(c.mv.name)}</b>
-        <small>${c.pct.toFixed(0)}% · ${c.hits ? c.hits + '방' : '-'}</small><small>에너지 ${c.mv.energyCost}</small></button>`).join('');
+        <small>${c.pct >= 100 ? '한 방에 쓰러뜨림' : `${c.pct.toFixed(0)}% · ${c.hits ? c.hits + '방' : '-'}`}</small><small>에너지 ${c.mv.energyCost}</small></button>`).join('');
     const f = st.fast;
     const fast = f ? `<button type="button" class="fast-btn ty ty-${f.mv.type}" data-side="${side}" data-dmg="${f.dmg}" data-name="${esc(f.mv.name)}" data-pct="${f.pct.toFixed(1)}" data-hits="${f.hits}" data-gain="${f.mv.energyGain}" data-turns="${f.mv.turns}">
         <b><span class="fast-dot" aria-hidden="true"></span>${esc(f.mv.name)}</b>
