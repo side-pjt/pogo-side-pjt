@@ -1,5 +1,5 @@
 {
- "count": 9,
+ "count": 10,
  "formats": [
   {
    "key": "great",
@@ -72,6 +72,16 @@
    "count": 326
   },
   {
+   "key": "euic2027-1500",
+   "cup": "euic2027",
+   "cp": 1500,
+   "title": "EUIC 2027 Championship Series Cup",
+   "ko": "EUIC 2027 Championship Series Cup",
+   "nameSource": "fallback",
+   "source": "https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/rankings/euic2027/overall/rankings-1500.json",
+   "count": 289
+  },
+  {
    "key": "little-500",
    "cup": "little",
    "cp": 500,
@@ -97,7 +107,7 @@
   "Battle Frontier (Spectral)",
   "Battle Frontier (Cauldron)",
   "Battle Frontier (Master)",
-  "Devon Fable Cup",
+  "Devon Paw Cup",
   "Gymbreakers Invitational Season 7",
   "Master Premier Cup",
   "Custom"
