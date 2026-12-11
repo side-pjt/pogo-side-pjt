@@ -415,7 +415,7 @@ if ('ResizeObserver' in window) new ResizeObserver(placeJump).observe(document.q
 ------------------------------------------------------------------ */
 
 const sizeBox = document.getElementById('size-result');
-const SIZE = { range: 0.05, all: 0, rows: [], ready: false, started: false };
+const SIZE = { cmp: null, range: 0.05, all: 0, rows: [], ready: false, started: false };
 
 function bestProduct(base, cap, maxLv, lo) {
   const top = Math.round((maxLv - 1) * 2);
@@ -428,7 +428,7 @@ function bestProduct(base, cap, maxLv, lo) {
       if (Math.floor(A * c * Math.sqrt(D * c) * Math.sqrt(H * c) / 10) <= cap) l = m; else r = m - 1;
     }
     const c = CPM[l], hp = Math.max(10, Math.floor(H * c)), p = A * c * D * c * hp;
-    if (!best || p > best.p) best = { p, atk: A * c, def: D * c, hp, level: 1 + l / 2, ivs: [a, d, h] };
+    if (!best || p > best.p) best = { p, atk: A * c, def: D * c, hp, level: 1 + l / 2, ivs: [a, d, h], cp: Math.max(10, Math.floor(A * c * Math.sqrt(D * c) * Math.sqrt(H * c) / 10)) };
   }
   return best;
 }
@@ -481,16 +481,43 @@ function renderSize() {
       </div>
       <ul class="size-list">${shown.map(r => {
         const diff = (r.p / me.p - 1) * 100;
-        return `<li class="size-item" tabindex="0" role="button" data-id="${esc(r.mon.id)}">
+        return `<li class="size-item ${SIZE.cmp === r.mon.id ? 'on' : ''}" tabindex="0" role="button" aria-pressed="${SIZE.cmp === r.mon.id}" data-id="${esc(r.mon.id)}">
           <span class="size-name">${nameHtml(r.mon)}</span>
           <span class="size-stat">${fmtN(r.atk)} · ${fmtN(r.def)} · ${r.hp}</span>
           <span class="size-diff ${diff >= 0 ? 'up' : 'dn'}">${diff >= 0 ? '+' : ''}${diff.toFixed(1)}%</span>
           <span class="size-rank">${r.mon.rank ? r.mon.rank + '위' : '순위 외'}</span></li>`;
       }).join('') || '<li class="placeholder">이 범위에 비슷한 포켓몬이 없어요.</li>'}</ul>
       ${rows.length > 20 ? `<button type="button" class="size-more">${SIZE.all ? '접기' : `전체 ${rows.length}마리 보기`}</button>` : ''}
-      <p class="mv-hint">공격 · 방어 · HP는 각 포켓몬 1등 개체 기준이에요. 누르면 그 포켓몬으로 바뀝니다</p>`;
+      <p class="mv-hint">공격 · 방어 · HP는 각 포켓몬 1등 개체 기준이에요. 누르면 위에서 나란히 비교합니다</p>`;
+    near = sizeCompare(me) + near;
   }
   sizeBox.innerHTML = `<div class="size-panel">${head}${near}</div>`;
+}
+
+function sizeCompare(me) {
+  const o = SIZE.cmp && (SIZE.rows.find(r => r.mon.id === SIZE.cmp) || null);
+  if (!o) return '<p class="mv-hint size-cmp-hint">아래 목록에서 포켓몬을 누르면 체급을 나란히 비교해요.</p>';
+  const row = (label, a, b, f, higherBetter = true) => {
+    const d = b - a, pct = a ? d / a * 100 : 0;
+    const cls = Math.abs(pct) < 0.05 ? '' : (d > 0) === higherBetter ? 'up' : 'dn';
+    return `<tr><th>${label}</th><td>${f(a)}</td><td>${f(b)}</td><td class="${cls}">${d === 0 ? '—' : (d > 0 ? '+' : '') + pct.toFixed(1) + '%'}</td></tr>`;
+  };
+  const n1 = x => x.toFixed(1), n0 = x => String(Math.round(x));
+  return `<div class="size-cmp">
+    <div class="size-cmp-head"><b>체급 비교</b>
+      <span><button type="button" class="size-go" data-id="${esc(o.mon.id)}">${esc(o.mon.ko)}로 보기</button>
+      <button type="button" class="size-off" aria-label="비교 닫기">✕</button></span></div>
+    <div class="size-scroll"><table class="size-tbl">
+      <thead><tr><th></th><th>${esc(mon.ko)}</th><th>${esc(o.mon.ko)}</th><th>차이</th></tr></thead>
+      <tbody>
+        ${row('공격', me.atk, o.atk, n1)}${row('방어', me.def, o.def, n1)}${row('HP', me.hp, o.hp, n0)}
+        ${row('스탯곱', me.p, o.p, prodText)}${row('CP', me.cp, o.cp, n0)}
+        <tr><th>레벨</th><td>${me.level}</td><td>${o.level}</td><td></td></tr>
+        <tr><th>1등 개체값</th><td>${me.ivs.join('/')}</td><td>${o.ivs.join('/')}</td><td></td></tr>
+        <tr><th>종족값</th><td>${mon.base.join('/')}</td><td>${o.mon.base.join('/')}</td><td></td></tr>
+        <tr><th>순위</th><td>${mon.rank ? mon.rank + '위' : '외'}</td><td>${o.mon.rank ? o.mon.rank + '위' : '외'}</td><td></td></tr>
+      </tbody></table></div>
+    <p class="mv-hint">공격이 높으면 CMP에서 앞서고, 방어·HP가 높으면 오래 버텨요. 스탯곱이 같아도 공격과 방어·HP 균형이 달라요.</p></div>`;
 }
 
 function computeOne(m) {
@@ -503,8 +530,11 @@ sizeBox.addEventListener('click', e => {
   const r = e.target.closest('.size-range button');
   if (r) { SIZE.range = Number(r.dataset.r); renderSize(); return; }
   if (e.target.closest('.size-more')) { SIZE.all = !SIZE.all; renderSize(); return; }
+  if (e.target.closest('.size-off')) { SIZE.cmp = null; renderSize(); return; }
+  const go = e.target.closest('.size-go');
+  if (go) { const m = ALL.find(x => x.id === go.dataset.id); if (m) { paintMon(m); syncUrl(); scrollTo({ top: 0, behavior: 'smooth' }); } return; }
   const li = e.target.closest('.size-item');
-  if (li) { const m = ALL.find(x => x.id === li.dataset.id); if (m) { paintMon(m); syncUrl(); scrollTo({ top: 0, behavior: 'smooth' }); } }
+  if (li) { SIZE.cmp = SIZE.cmp === li.dataset.id ? null : li.dataset.id; renderSize(); }
 });
 sizeBox.addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.size-item')) { e.preventDefault(); e.target.closest('.size-item').click(); }
@@ -512,6 +542,7 @@ sizeBox.addEventListener('keydown', e => {
 
 
 function sizeInit(m) {
+  if (!m || SIZE.cmp === m.id) SIZE.cmp = null;
   renderSize();
   if (m && !SIZE.started) { SIZE.started = true; computeSizes(() => { SIZE.ready = true; renderSize(); }); }
 }

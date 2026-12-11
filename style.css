@@ -1988,3 +1988,9 @@ main { gap: 18px; }
 .size-diff.up { color: #1d8a4a; } .size-diff.dn { color: #c2410c; }
 @media (max-width: 520px) { .size-item { grid-template-columns: minmax(0, 1fr) auto auto; } .size-rank { display: none; } }
 @media (max-width: 520px) { .size-tbl { font-size: 12px; } .size-tbl th, .size-tbl td { padding: 5px 3px; } .size-tbl tbody th { white-space: normal; } }
+.size-cmp { margin: 12px 0 4px; padding: 10px 10px 4px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.size-cmp-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 14px; }
+.size-go, .size-off { font: inherit; font-size: 12px; padding: 3px 9px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); background: transparent; color: var(--ink); cursor: pointer; }
+.size-tbl td.up { color: #1d8a4a; font-weight: 600; } .size-tbl td.dn { color: #c2410c; font-weight: 600; }
+.size-item.on { background: color-mix(in srgb, var(--accent) 8%, transparent); box-shadow: inset 2px 0 0 var(--accent); }
+.size-cmp-hint { margin: 10px 0 0; }
