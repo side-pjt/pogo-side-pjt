@@ -451,6 +451,9 @@ function computeSizes(done) {
 }
 
 const fmtN = n => n.toFixed(1);
+/* 그림자는 실전 공격 ×1.2 · 방어 ÷1.2 (스탯곱은 그대로, CMP 는 보정 전 공격) */
+const eAtk = (m, x) => x * (m.shadow ? 1.2 : 1);
+const eDef = (m, x) => x / (m.shadow ? 1.2 : 1);
 const prodText = p => p >= 1e6 ? (p / 1e6).toFixed(2) + 'M' : (p / 1e3).toFixed(0) + 'K';
 
 function renderSize() {
@@ -462,7 +465,7 @@ function renderSize() {
     .filter(([k]) => pre[k]).map(([k, label]) => {
       const b = pre[k];
       return `<tr><th>${label}</th><td>${b.ivs.join('/')}</td><td>${b.level}</td><td>${b.cp}</td>
-        <td>${fmtN(b.atk)}</td><td>${fmtN(b.def)}</td><td>${b.hp}</td><td><strong>${prodText(b.atk * b.def * b.hp)}</strong></td></tr>`;
+        <td>${fmtN(eAtk(mon, b.atk))}</td><td>${fmtN(eDef(mon, b.def))}</td><td>${b.hp}</td><td><strong>${prodText(b.atk * b.def * b.hp)}</strong></td></tr>`;
     }).join('');
   const head = `<h3>체급·개체값 <small>${esc(FORMAT.ko)} · CP ${lg.cap >= 10000 ? '제한 없음' : lg.cap}</small></h3>
     <div class="size-scroll"><table class="size-tbl">
@@ -483,7 +486,7 @@ function renderSize() {
         const diff = (r.p / me.p - 1) * 100;
         return `<li class="size-item ${SIZE.cmp === r.mon.id ? 'on' : ''}" tabindex="0" role="button" aria-pressed="${SIZE.cmp === r.mon.id}" data-id="${esc(r.mon.id)}">
           <span class="size-name">${nameHtml(r.mon)}</span>
-          <span class="size-stat">${fmtN(r.atk)} · ${fmtN(r.def)} · ${r.hp}</span>
+          <span class="size-stat">${fmtN(eAtk(r.mon, r.atk))} · ${fmtN(eDef(r.mon, r.def))} · ${r.hp}</span>
           <span class="size-diff ${diff >= 0 ? 'up' : 'dn'}">${diff >= 0 ? '+' : ''}${diff.toFixed(1)}%</span>
           <span class="size-rank">${r.mon.rank ? r.mon.rank + '위' : '순위 외'}</span></li>`;
       }).join('') || '<li class="placeholder">이 범위에 비슷한 포켓몬이 없어요.</li>'}</ul>
@@ -510,14 +513,14 @@ function sizeCompare(me) {
     <div class="size-scroll"><table class="size-tbl">
       <thead><tr><th></th><th>${esc(mon.ko)}</th><th>${esc(o.mon.ko)}</th><th>차이</th></tr></thead>
       <tbody>
-        ${row('공격', me.atk, o.atk, n1)}${row('방어', me.def, o.def, n1)}${row('HP', me.hp, o.hp, n0)}
-        ${row('스탯곱', me.p, o.p, prodText)}${row('CP', me.cp, o.cp, n0)}
+        ${row(mon.shadow || o.mon.shadow ? '공격(실전)' : '공격', eAtk(mon, me.atk), eAtk(o.mon, o.atk), n1)}${row(mon.shadow || o.mon.shadow ? '방어(실전)' : '방어', eDef(mon, me.def), eDef(o.mon, o.def), n1)}${row('HP', me.hp, o.hp, n0)}
+        ${row('스탯곱', me.p, o.p, prodText)}${mon.shadow || o.mon.shadow ? row('공격(CMP)', me.atk, o.atk, n1) : ''}${row('CP', me.cp, o.cp, n0)}
         <tr><th>레벨</th><td>${me.level}</td><td>${o.level}</td><td></td></tr>
         <tr><th>1등 개체값</th><td>${me.ivs.join('/')}</td><td>${o.ivs.join('/')}</td><td></td></tr>
         <tr><th>종족값</th><td>${mon.base.join('/')}</td><td>${o.mon.base.join('/')}</td><td></td></tr>
         <tr><th>순위</th><td>${mon.rank ? mon.rank + '위' : '외'}</td><td>${o.mon.rank ? o.mon.rank + '위' : '외'}</td><td></td></tr>
       </tbody></table></div>
-    <p class="mv-hint">공격이 높으면 CMP에서 앞서고, 방어·HP가 높으면 오래 버텨요. 스탯곱이 같아도 공격과 방어·HP 균형이 달라요.</p></div>`;
+    <p class="mv-hint">방어·HP가 높으면 오래 버텨요. 스탯곱이 같아도 공격과 방어·HP 균형이 달라요.${mon.shadow || o.mon.shadow ? ' 그림자는 실전 공격 ×1.2 · 방어 ÷1.2라 스탯곱은 같고 공격은 높고 방어는 낮아요. 차징 우선권(CMP)은 보정 전 공격으로 비교해요.' : ''}</p></div>`;
 }
 
 function computeOne(m) {
