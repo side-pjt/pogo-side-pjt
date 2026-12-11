@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=2310a120">
+<link rel="stylesheet" href="style.css?v=e449263a">
 <script src="theme.js?v=b16957fd"></script>
 </head>
 <body>
@@ -91,10 +91,11 @@
     </details>
   </section>
   <nav class="jump" id="jump" aria-label="이 페이지 바로가기">
-    <a href="#dmg-in">받는 피해</a><a href="#dmg-out">주는 피해</a><a href="#mv-result">기술</a><a href="#chart">상성표</a><a href="#help">보는 법</a>
+    <a href="#dmg-in">받는 피해</a><a href="#dmg-out">주는 피해</a><a href="#mv-result">기술</a><a href="#size-result">체급</a><a href="#chart">상성표</a><a href="#help">보는 법</a>
   </nav>
   <section class="result" id="out-def" aria-live="polite"></section>
   <section class="result" id="mv-result" aria-live="polite" hidden></section>
+  <section class="result" id="size-result" aria-live="polite" hidden></section>
 
   <details class="panel fold-lead" id="chart" open>
     <summary>전체 상성표 (18×18)</summary>
@@ -126,6 +127,8 @@
         위력 · 걸리는 턴 · 모이는 에너지(+). 누르면 그 기술 기준으로 스페셜어택 횟수가 바뀐다</li>
       <li><strong>스페셜어택</strong>
         위력 · 필요 에너지 · DPE(에너지당 위력). 노말어택 n회는 5번 쓸 때까지 몇 번씩 쳐야 하는지 (남는 에너지 이월)</li>
+      <li><strong>체급</strong>
+        지금 리그의 CP 상한에서 맞출 수 있는 최대 스탯곱(공격×방어×HP). 1등 개체 기준으로 비슷한 포켓몬끼리 묶어 보여 준다</li>
       <li><strong>추천</strong>
         지금 고른 리그·컵의 PvPoke 추천 기술</li>
     </ul>
@@ -150,6 +153,6 @@
 <script src="data/moves.js?v=f091dc22"></script>
 <script src="common.js?v=e6d5e591"></script>
 <script src="battle-core.js?v=8b8ea836"></script>
-<script src="types.js?v=629ed54b"></script>
+<script src="types.js?v=59c1627a"></script>
 </body>
 </html>

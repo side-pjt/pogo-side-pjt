@@ -142,6 +142,7 @@ function paintMon(m) {
     setPick(defHost, m.types);
   } else setPick(defHost, []);
   render();
+  sizeInit(m);
 }
 
 /* ------------------------------------------------------------------
@@ -407,6 +408,113 @@ placeJump();
 addEventListener('resize', placeJump);
 // 리그·컵 선택기가 나중에 상단 바로 옮겨 오면 바 높이가 바뀐다
 if ('ResizeObserver' in window) new ResizeObserver(placeJump).observe(document.querySelector('.sidebar'));
+
+/* ------------------------------------------------------------------
+   체급 — 지금 포맷의 CP 상한에서 만들 수 있는 최대 스탯곱(공×방×HP)이 비슷한 포켓몬
+   1등 개체 기준. 개체값 4,096조합을 레벨 이분탐색으로 훑어서 전체 순위 목록을 한 번만 계산한다
+------------------------------------------------------------------ */
+
+const sizeBox = document.getElementById('size-result');
+const SIZE = { range: 0.05, all: 0, rows: [], ready: false, started: false };
+
+function bestProduct(base, cap, maxLv, lo) {
+  const top = Math.round((maxLv - 1) * 2);
+  let best = null;
+  for (let a = lo; a < 16; a++) for (let d = lo; d < 16; d++) for (let h = lo; h < 16; h++) {
+    const A = base[0] + a, D = base[1] + d, H = base[2] + h;
+    let l = 0, r = top;
+    while (l < r) {                                   // CP 가 상한 이하인 가장 높은 레벨
+      const m = (l + r + 1) >> 1, c = CPM[m];
+      if (Math.floor(A * c * Math.sqrt(D * c) * Math.sqrt(H * c) / 10) <= cap) l = m; else r = m - 1;
+    }
+    const c = CPM[l], hp = Math.max(10, Math.floor(H * c)), p = A * c * D * c * hp;
+    if (!best || p > best.p) best = { p, atk: A * c, def: D * c, hp, level: 1 + l / 2, ivs: [a, d, h] };
+  }
+  return best;
+}
+
+function computeSizes(done) {
+  const lg = BattleCore.league();
+  const uncapped = BattleCore.isUncapped(lg);
+  const maxLv = BattleCore.maxLevel();
+  const list = DATA.slice();
+  let i = 0;
+  (function step() {
+    const end = Math.min(list.length, i + 40);
+    for (; i < end; i++) {
+      const m = list[i];
+      const b = uncapped ? bestProduct(m.base, 1e9, maxLv, 15) : bestProduct(m.base, lg.cap, maxLv, m.ivFloor || 0);
+      SIZE.rows.push(Object.assign({ mon: m }, b));
+    }
+    if (i < list.length) setTimeout(step, 0); else done();
+  })();
+}
+
+const fmtN = n => n.toFixed(1);
+const prodText = p => p >= 1e6 ? (p / 1e6).toFixed(2) + 'M' : (p / 1e3).toFixed(0) + 'K';
+
+function renderSize() {
+  sizeBox.hidden = !mon;
+  if (!mon) { sizeBox.innerHTML = ''; return; }
+  const lg = BattleCore.league();
+  const pre = BattleCore.presets(mon);
+  const lines = [['rank1', '1등 개체'], ['maxAtk', '공격 최대'], ['hundo', '15·15·15'], ['pvpoke', 'PvPoke 기본']]
+    .filter(([k]) => pre[k]).map(([k, label]) => {
+      const b = pre[k];
+      return `<tr><th>${label}</th><td>${b.ivs.join('/')}</td><td>${b.level}</td><td>${b.cp}</td>
+        <td>${fmtN(b.atk)}</td><td>${fmtN(b.def)}</td><td>${b.hp}</td><td><strong>${prodText(b.atk * b.def * b.hp)}</strong></td></tr>`;
+    }).join('');
+  const head = `<h3>체급·개체값 <small>${esc(FORMAT.ko)} · CP ${lg.cap >= 10000 ? '제한 없음' : lg.cap}</small></h3>
+    <div class="size-scroll"><table class="size-tbl">
+      <thead><tr><th></th><th>개체값</th><th>Lv</th><th>CP</th><th>공격</th><th>방어</th><th>HP</th><th>스탯곱</th></tr></thead>
+      <tbody>${lines}</tbody></table></div>`;
+
+  let near = '<p class="placeholder">비슷한 체급을 계산하는 중…</p>';
+  if (SIZE.ready) {
+    const me = SIZE.rows.find(r => r.mon.id === mon.id) || computeOne(mon);
+    const rows = SIZE.rows.filter(r => r.mon.id !== mon.id && Math.abs(r.p / me.p - 1) <= SIZE.range)
+      .sort((a, b) => Math.abs(a.p / me.p - 1) - Math.abs(b.p / me.p - 1));
+    const shown = SIZE.all ? rows : rows.slice(0, 20);
+    near = `<div class="size-ctl">
+        <b>비슷한 체급</b> <small>스탯곱 차이 ±${SIZE.range * 100}% · ${rows.length}마리</small>
+        <span class="size-range">${[0.03, 0.05, 0.1].map(v => `<button type="button" data-r="${v}" class="${v === SIZE.range ? 'on' : ''}">±${v * 100}%</button>`).join('')}</span>
+      </div>
+      <ul class="size-list">${shown.map(r => {
+        const diff = (r.p / me.p - 1) * 100;
+        return `<li class="size-item" tabindex="0" role="button" data-id="${esc(r.mon.id)}">
+          <span class="size-name">${nameHtml(r.mon)}</span>
+          <span class="size-stat">${fmtN(r.atk)} · ${fmtN(r.def)} · ${r.hp}</span>
+          <span class="size-diff ${diff >= 0 ? 'up' : 'dn'}">${diff >= 0 ? '+' : ''}${diff.toFixed(1)}%</span>
+          <span class="size-rank">${r.mon.rank ? r.mon.rank + '위' : '순위 외'}</span></li>`;
+      }).join('') || '<li class="placeholder">이 범위에 비슷한 포켓몬이 없어요.</li>'}</ul>
+      ${rows.length > 20 ? `<button type="button" class="size-more">${SIZE.all ? '접기' : `전체 ${rows.length}마리 보기`}</button>` : ''}
+      <p class="mv-hint">공격 · 방어 · HP는 각 포켓몬 1등 개체 기준이에요. 누르면 그 포켓몬으로 바뀝니다</p>`;
+  }
+  sizeBox.innerHTML = `<div class="size-panel">${head}${near}</div>`;
+}
+
+function computeOne(m) {
+  const lg = BattleCore.league();
+  const b = BattleCore.isUncapped(lg) ? bestProduct(m.base, 1e9, BattleCore.maxLevel(), 15) : bestProduct(m.base, lg.cap, BattleCore.maxLevel(), m.ivFloor || 0);
+  return Object.assign({ mon: m }, b);
+}
+
+sizeBox.addEventListener('click', e => {
+  const r = e.target.closest('.size-range button');
+  if (r) { SIZE.range = Number(r.dataset.r); renderSize(); return; }
+  if (e.target.closest('.size-more')) { SIZE.all = !SIZE.all; renderSize(); return; }
+  const li = e.target.closest('.size-item');
+  if (li) { const m = ALL.find(x => x.id === li.dataset.id); if (m) { paintMon(m); syncUrl(); scrollTo({ top: 0, behavior: 'smooth' }); } }
+});
+sizeBox.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.size-item')) { e.preventDefault(); e.target.closest('.size-item').click(); }
+});
+
+
+function sizeInit(m) {
+  renderSize();
+  if (m && !SIZE.started) { SIZE.started = true; computeSizes(() => { SIZE.ready = true; renderSize(); }); }
+}
 
 /* ------------------------------------------------------------------ */
 
