@@ -415,7 +415,8 @@ if ('ResizeObserver' in window) new ResizeObserver(placeJump).observe(document.q
 ------------------------------------------------------------------ */
 
 const sizeBox = document.getElementById('size-result');
-const SIZE = { cmp: null, range: 0.05, all: 0, rows: [], ready: false, started: false };
+const sizeBody = document.getElementById('size-body');
+const SIZE = { cmp: null, extra: {}, f: { p: true }, range: 0.05, all: 0, rows: [], ready: false, started: false };
 
 function bestProduct(base, cap, maxLv, lo) {
   const top = Math.round((maxLv - 1) * 2);
@@ -451,6 +452,17 @@ function computeSizes(done) {
 }
 
 const fmtN = n => n.toFixed(1);
+/* 조건 칩 — 고른 값이 전부 범위 안인 포켓몬만 남긴다. 방체 = 방어×HP */
+const METRICS = [
+  ['p', '스탯곱', r => r.p],
+  ['atk', '공격', r => eAtk(r.mon, r.atk)],
+  ['def', '방어', r => eDef(r.mon, r.def)],
+  ['hp', 'HP', r => r.hp],
+  ['bulk', '방체', r => eDef(r.mon, r.def) * r.hp],
+];
+const activeMetrics = () => { const a = METRICS.filter(m => SIZE.f[m[0]]); return a.length ? a : [METRICS[0]]; };
+const sizeRow = id => SIZE.rows.find(r => r.mon.id === id) || SIZE.extra[id] || (() => {
+  const m = ALL.find(x => x.id === id); return m ? (SIZE.extra[id] = computeOne(m)) : null; })();
 /* 그림자는 실전 공격 ×1.2 · 방어 ÷1.2 (스탯곱은 그대로, CMP 는 보정 전 공격) */
 const eAtk = (m, x) => x * (m.shadow ? 1.2 : 1);
 const eDef = (m, x) => x / (m.shadow ? 1.2 : 1);
@@ -458,7 +470,7 @@ const prodText = p => p >= 1e6 ? (p / 1e6).toFixed(2) + 'M' : (p / 1e3).toFixed(
 
 function renderSize() {
   sizeBox.hidden = !mon;
-  if (!mon) { sizeBox.innerHTML = ''; return; }
+  if (!mon) { sizeBody.innerHTML = ''; return; }
   const lg = BattleCore.league();
   const pre = BattleCore.presets(mon);
   const lines = [['rank1', '1등 개체'], ['maxAtk', '공격 최대'], ['hundo', '15·15·15'], ['pvpoke', 'PvPoke 기본']]
@@ -475,30 +487,32 @@ function renderSize() {
   let near = '<p class="placeholder">비슷한 체급을 계산하는 중…</p>';
   if (SIZE.ready) {
     const me = SIZE.rows.find(r => r.mon.id === mon.id) || computeOne(mon);
-    const rows = SIZE.rows.filter(r => r.mon.id !== mon.id && Math.abs(r.p / me.p - 1) <= SIZE.range)
-      .sort((a, b) => Math.abs(a.p / me.p - 1) - Math.abs(b.p / me.p - 1));
+    const ms = activeMetrics();
+    const rel = (r, m) => m[2](r) / m[2](me) - 1;
+    const rows = SIZE.rows.filter(r => r.mon.id !== mon.id && ms.every(m => Math.abs(rel(r, m)) <= SIZE.range))
+      .map(r => ({ r, s: ms.reduce((t, m) => t + Math.abs(rel(r, m)), 0) })).sort((x, y) => x.s - y.s).map(x => x.r);
     const shown = SIZE.all ? rows : rows.slice(0, 20);
+    const pc = v => (v >= 0 ? '+' : '') + (v * 100).toFixed(1) + '%';
     near = `<div class="size-ctl">
-        <b>비슷한 체급</b> <small>스탯곱 차이 ±${SIZE.range * 100}% · ${rows.length}마리</small>
+        <b>비슷한 포켓몬 찾기</b> <small>${ms.map(m => m[1]).join(' · ')} ±${Math.round(SIZE.range * 100)}% 이내 · ${rows.length}마리</small>
         <span class="size-range">${[0.03, 0.05, 0.1].map(v => `<button type="button" data-r="${v}" class="${v === SIZE.range ? 'on' : ''}">±${v * 100}%</button>`).join('')}</span>
       </div>
-      <ul class="size-list">${shown.map(r => {
-        const diff = (r.p / me.p - 1) * 100;
-        return `<li class="size-item ${SIZE.cmp === r.mon.id ? 'on' : ''}" tabindex="0" role="button" aria-pressed="${SIZE.cmp === r.mon.id}" data-id="${esc(r.mon.id)}">
-          <span class="size-name">${nameHtml(r.mon)}</span>
+      <div class="size-chips" role="group" aria-label="비슷해야 하는 조건">${METRICS.map(m =>
+        `<button type="button" data-m="${m[0]}" class="${SIZE.f[m[0]] ? 'on' : ''}" aria-pressed="${!!SIZE.f[m[0]]}">${m[1]}</button>`).join('')}</div>
+      <ul class="size-list">${shown.map(r => `<li class="size-item ${SIZE.cmp === r.mon.id ? 'on' : ''}" tabindex="0" role="button" aria-pressed="${SIZE.cmp === r.mon.id}" data-id="${esc(r.mon.id)}">
+          <span class="size-name">${nameHtml(r.mon)}<small class="size-diffs">${ms.map(m => { const v = rel(r, m); return `${m[1]} <b class="${Math.abs(v) < 0.0005 ? '' : v > 0 ? 'up' : 'dn'}">${pc(v)}</b>`; }).join(' · ')}</small></span>
           <span class="size-stat">${fmtN(eAtk(r.mon, r.atk))} · ${fmtN(eDef(r.mon, r.def))} · ${r.hp}</span>
-          <span class="size-diff ${diff >= 0 ? 'up' : 'dn'}">${diff >= 0 ? '+' : ''}${diff.toFixed(1)}%</span>
-          <span class="size-rank">${r.mon.rank ? r.mon.rank + '위' : '순위 외'}</span></li>`;
-      }).join('') || '<li class="placeholder">이 범위에 비슷한 포켓몬이 없어요.</li>'}</ul>
+          <span class="size-rank">${r.mon.rank ? r.mon.rank + '위' : '순위 외'}</span></li>`
+      ).join('') || '<li class="placeholder">이 조건에 맞는 포켓몬이 없어요. 범위를 넓히거나 조건을 줄여 보세요.</li>'}</ul>
       ${rows.length > 20 ? `<button type="button" class="size-more">${SIZE.all ? '접기' : `전체 ${rows.length}마리 보기`}</button>` : ''}
-      <p class="mv-hint">공격 · 방어 · HP는 각 포켓몬 1등 개체 기준이에요. 누르면 위에서 나란히 비교합니다</p>`;
+      <p class="mv-hint">공격 · 방어 · HP는 각 포켓몬 1등 개체 기준이에요. 누르면 위에서 나란히 비교합니다. 칩을 여러 개 고르면 전부 비슷한 포켓몬만 남아요 (방체 = 방어×HP)</p>`;
     near = sizeCompare(me) + near;
   }
-  sizeBox.innerHTML = `<div class="size-panel">${head}${near}</div>`;
+  sizeBody.innerHTML = `<div class="size-panel">${head}${near}</div>`;
 }
 
 function sizeCompare(me) {
-  const o = SIZE.cmp && (SIZE.rows.find(r => r.mon.id === SIZE.cmp) || null);
+  const o = SIZE.cmp && sizeRow(SIZE.cmp);
   if (!o) return '<p class="mv-hint size-cmp-hint">아래 목록에서 포켓몬을 누르면 체급을 나란히 비교해요.</p>';
   const row = (label, a, b, f, higherBetter = true) => {
     const d = b - a, pct = a ? d / a * 100 : 0;
@@ -532,6 +546,8 @@ function computeOne(m) {
 sizeBox.addEventListener('click', e => {
   const r = e.target.closest('.size-range button');
   if (r) { SIZE.range = Number(r.dataset.r); renderSize(); return; }
+  const chip = e.target.closest('.size-chips button');
+  if (chip) { const k = chip.dataset.m; if (SIZE.f[k]) delete SIZE.f[k]; else SIZE.f[k] = true; SIZE.all = 0; renderSize(); return; }
   if (e.target.closest('.size-more')) { SIZE.all = !SIZE.all; renderSize(); return; }
   if (e.target.closest('.size-off')) { SIZE.cmp = null; renderSize(); return; }
   const go = e.target.closest('.size-go');
@@ -539,6 +555,7 @@ sizeBox.addEventListener('click', e => {
   const li = e.target.closest('.size-item');
   if (li) { SIZE.cmp = SIZE.cmp === li.dataset.id ? null : li.dataset.id; renderSize(); }
 });
+setupSearch(sizeBox, m => { if (m && mon && m.id !== mon.id) { SIZE.cmp = m.id; renderSize(); } });
 sizeBox.addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.size-item')) { e.preventDefault(); e.target.closest('.size-item').click(); }
 });
