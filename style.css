@@ -1994,3 +1994,12 @@ main { gap: 18px; }
 .size-tbl td.up { color: #1d8a4a; font-weight: 600; } .size-tbl td.dn { color: #c2410c; font-weight: 600; }
 .size-item.on { background: color-mix(in srgb, var(--accent) 8%, transparent); box-shadow: inset 2px 0 0 var(--accent); }
 .size-cmp-hint { margin: 10px 0 0; }
+.size-find { margin-bottom: 10px; }
+.size-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 4px; }
+.size-chips button { font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); background: transparent; color: var(--ink); cursor: pointer; }
+.size-chips button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.size-diffs { display: block; margin-top: 2px; font-size: 11px; font-weight: 400; color: var(--ink-dim); }
+.size-diffs b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.size-diffs b.up { color: #1d8a4a; } .size-diffs b.dn { color: #c2410c; }
+.size-item { grid-template-columns: minmax(0, 1fr) auto auto; }
+@media (max-width: 520px) { .size-item { grid-template-columns: minmax(0, 1fr) auto; } }

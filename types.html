@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=9426c8fe">
+<link rel="stylesheet" href="style.css?v=20239f26">
 <script src="theme.js?v=b16957fd"></script>
 </head>
 <body>
@@ -95,7 +95,13 @@
   </nav>
   <section class="result" id="out-def" aria-live="polite"></section>
   <section class="result" id="mv-result" aria-live="polite" hidden></section>
-  <section class="result" id="size-result" aria-live="polite" hidden></section>
+  <section class="result" id="size-result" hidden>
+    <div class="combo size-find">
+      <input type="search" class="search" placeholder="체급 비교할 포켓몬 검색 (한글·영문)" autocomplete="off" aria-label="체급 비교할 포켓몬 검색">
+      <ul class="results" hidden></ul>
+    </div>
+    <div id="size-body" aria-live="polite"></div>
+  </section>
 
   <details class="panel fold-lead" id="chart" open>
     <summary>전체 상성표 (18×18)</summary>
@@ -153,6 +159,6 @@
 <script src="data/moves.js?v=f091dc22"></script>
 <script src="common.js?v=e6d5e591"></script>
 <script src="battle-core.js?v=8b8ea836"></script>
-<script src="types.js?v=47643b63"></script>
+<script src="types.js?v=8d2c7d99"></script>
 </body>
 </html>
