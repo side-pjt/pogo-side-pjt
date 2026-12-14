@@ -7,6 +7,7 @@
   "mega-2500",
   "mega-10000",
   "mountain-1500",
+  "holiday-1500",
   "euic2027-1500",
   "little-500",
   "catch-1500"
@@ -143,6 +144,15 @@
       "PLAY_ROUGH"
      ]
     },
+    "holiday-1500": {
+     "rank": 1,
+     "score": 98.1,
+     "moveset": [
+      "SHADOW_CLAW",
+      "SHADOW_SNEAK",
+      "PLAY_ROUGH"
+     ]
+    },
     "catch-1500": {
      "rank": 2,
      "score": 93.5,
@@ -215,6 +225,15 @@
      "moveset": [
       "PECK",
       "DIVE",
+      "FLY"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 114,
+     "score": 83.2,
+     "moveset": [
+      "PECK",
+      "SURF",
       "FLY"
      ]
     },
@@ -635,6 +654,15 @@
       "FLAMETHROWER"
      ]
     },
+    "holiday-1500": {
+     "rank": 178,
+     "score": 79.9,
+     "moveset": [
+      "DRAGON_BREATH",
+      "MOONBLAST",
+      "FLAMETHROWER"
+     ]
+    },
     "catch-1500": {
      "rank": 8,
      "score": 92,
@@ -708,6 +736,15 @@
       "LOW_KICK",
       "THUNDER_PUNCH",
       "TRIPLE_AXEL"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 2,
+     "score": 95.2,
+     "moveset": [
+      "LOW_KICK",
+      "TRIPLE_AXEL",
+      "THUNDER_PUNCH"
      ]
     },
     "catch-1500": {
@@ -872,6 +909,15 @@
     "mega-1500": {
      "rank": 13,
      "score": 91.5,
+     "moveset": [
+      "ASTONISH",
+      "NIGHT_SHADE",
+      "POWER_GEM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 27,
+     "score": 89.4,
      "moveset": [
       "ASTONISH",
       "NIGHT_SHADE",
@@ -1064,6 +1110,15 @@
       "PAYBACK"
      ]
     },
+    "holiday-1500": {
+     "rank": 42,
+     "score": 87.9,
+     "moveset": [
+      "SAND_ATTACK",
+      "AIR_CUTTER",
+      "IRON_HEAD"
+     ]
+    },
     "catch-1500": {
      "rank": 13,
      "score": 91.5,
@@ -1143,6 +1198,15 @@
       "SCRATCH",
       "ROCK_SLIDE",
       "BODY_SLAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 16,
+     "score": 90.9,
+     "moveset": [
+      "SCRATCH",
+      "BRICK_BREAK",
+      "ROCK_SLIDE"
      ]
     },
     "catch-1500": {
@@ -1349,6 +1413,15 @@
       "PAYBACK"
      ]
     },
+    "holiday-1500": {
+     "rank": 49,
+     "score": 87.4,
+     "moveset": [
+      "SAND_ATTACK",
+      "AIR_CUTTER",
+      "IRON_HEAD"
+     ]
+    },
     "catch-1500": {
      "rank": 16,
      "score": 91.3,
@@ -1428,6 +1501,15 @@
       "SCRATCH",
       "ROCK_SLIDE",
       "BODY_SLAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 7,
+     "score": 91.9,
+     "moveset": [
+      "SCRATCH",
+      "BRICK_BREAK",
+      "ROCK_SLIDE"
      ]
     },
     "catch-1500": {
@@ -1859,6 +1941,15 @@
       "SHADOW_BALL"
      ]
     },
+    "holiday-1500": {
+     "rank": 132,
+     "score": 82.4,
+     "moveset": [
+      "HEX",
+      "SURF",
+      "SHADOW_BALL"
+     ]
+    },
     "catch-1500": {
      "rank": 28,
      "score": 90.5,
@@ -2018,6 +2109,15 @@
       "FLAMETHROWER"
      ]
     },
+    "holiday-1500": {
+     "rank": 240,
+     "score": 76.5,
+     "moveset": [
+      "DRAGON_BREATH",
+      "MOONBLAST",
+      "FLAMETHROWER"
+     ]
+    },
     "catch-1500": {
      "rank": 22,
      "score": 90.7,
@@ -2069,6 +2169,15 @@
     "mega-1500": {
      "rank": 27,
      "score": 90.6,
+     "moveset": [
+      "SHADOW_CLAW",
+      "FOUL_PLAY",
+      "DRAIN_PUNCH"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 4,
+     "score": 93,
      "moveset": [
       "SHADOW_CLAW",
       "FOUL_PLAY",
@@ -2168,6 +2277,15 @@
       "EARTH_POWER"
      ]
     },
+    "holiday-1500": {
+     "rank": 123,
+     "score": 82.7,
+     "moveset": [
+      "SCRATCH",
+      "DRUM_BEATING",
+      "EARTH_POWER"
+     ]
+    },
     "catch-1500": {
      "rank": 29,
      "score": 90.5,
@@ -2252,6 +2370,15 @@
       "DISCHARGE"
      ]
     },
+    "holiday-1500": {
+     "rank": 48,
+     "score": 87.6,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "MUD_BOMB",
+      "DISCHARGE"
+     ]
+    },
     "catch-1500": {
      "rank": 30,
      "score": 90.5,
@@ -2321,6 +2448,15 @@
     "mega-2500": {
      "rank": 371,
      "score": 78.2,
+     "moveset": [
+      "PECK",
+      "DRILL_PECK",
+      "DRILL_RUN"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 112,
+     "score": 83.4,
      "moveset": [
       "PECK",
       "DRILL_PECK",
@@ -2585,6 +2721,15 @@
       "ICE_PUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 34,
+     "score": 88.8,
+     "moveset": [
+      "LOW_KICK",
+      "RAGE_FIST",
+      "ICE_PUNCH"
+     ]
+    },
     "catch-1500": {
      "rank": 38,
      "score": 90,
@@ -2843,6 +2988,15 @@
     "mega-2500": {
      "rank": 868,
      "score": 54.8,
+     "moveset": [
+      "ROLLOUT",
+      "DRILL_RUN",
+      "ROCK_SLIDE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 15,
+     "score": 91,
      "moveset": [
       "ROLLOUT",
       "DRILL_RUN",
@@ -3392,6 +3546,15 @@
       "DISCHARGE"
      ]
     },
+    "holiday-1500": {
+     "rank": 90,
+     "score": 84.5,
+     "moveset": [
+      "VOLT_SWITCH",
+      "X_SCISSOR",
+      "DISCHARGE"
+     ]
+    },
     "catch-1500": {
      "rank": 35,
      "score": 90.1,
@@ -3467,6 +3630,15 @@
     "mega-2500": {
      "rank": 261,
      "score": 81,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "WILD_CHARGE",
+      "ENERGY_BALL"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 235,
+     "score": 76.8,
      "moveset": [
       "THUNDER_SHOCK",
       "WILD_CHARGE",
@@ -3635,6 +3807,15 @@
     "mega-1500": {
      "rank": 43,
      "score": 90,
+     "moveset": [
+      "SHADOW_CLAW",
+      "FOUL_PLAY",
+      "POWER_GEM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 20,
+     "score": 90.5,
      "moveset": [
       "SHADOW_CLAW",
       "FOUL_PLAY",
@@ -3944,6 +4125,15 @@
       "DISCHARGE"
      ]
     },
+    "holiday-1500": {
+     "rank": 85,
+     "score": 84.7,
+     "moveset": [
+      "VOLT_SWITCH",
+      "X_SCISSOR",
+      "DISCHARGE"
+     ]
+    },
     "catch-1500": {
      "rank": 43,
      "score": 89.9,
@@ -4118,6 +4308,15 @@
       "WATER_PULSE"
      ]
     },
+    "holiday-1500": {
+     "rank": 143,
+     "score": 81.7,
+     "moveset": [
+      "WING_ATTACK",
+      "TWISTER",
+      "WATER_PULSE"
+     ]
+    },
     "catch-1500": {
      "rank": 48,
      "score": 89.8,
@@ -4217,6 +4416,15 @@
       "ICE_PUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 6,
+     "score": 92,
+     "moveset": [
+      "LOW_KICK",
+      "RAGE_FIST",
+      "ICE_PUNCH"
+     ]
+    },
     "catch-1500": {
      "rank": 59,
      "score": 89.4,
@@ -4301,6 +4509,15 @@
       "GRASS_KNOT"
      ]
     },
+    "holiday-1500": {
+     "rank": 94,
+     "score": 84.2,
+     "moveset": [
+      "ACID",
+      "ROCK_TOMB",
+      "GRASS_KNOT"
+     ]
+    },
     "catch-1500": {
      "rank": 46,
      "score": 89.8,
@@ -4380,6 +4597,15 @@
       "SUCKER_PUNCH",
       "SWIFT",
       "DIG"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 9,
+     "score": 91.8,
+     "moveset": [
+      "SUCKER_PUNCH",
+      "SWIFT",
+      "BRICK_BREAK"
      ]
     },
     "catch-1500": {
@@ -4482,6 +4708,15 @@
       "PSYWAVE",
       "SPARKLING_ARIA",
       "SKULL_BASH"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 22,
+     "score": 90.4,
+     "moveset": [
+      "PSYWAVE",
+      "SPARKLING_ARIA",
+      "ICE_BEAM"
      ]
     },
     "euic2027-1500": {
@@ -5312,6 +5547,15 @@
       "GRASS_KNOT"
      ]
     },
+    "holiday-1500": {
+     "rank": 101,
+     "score": 83.9,
+     "moveset": [
+      "INFESTATION",
+      "ROCK_SLIDE",
+      "GRASS_KNOT"
+     ]
+    },
     "catch-1500": {
      "rank": 68,
      "score": 89.2,
@@ -5529,6 +5773,15 @@
       "PSYWAVE",
       "BODY_SLAM",
       "EARTHQUAKE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 56,
+     "score": 86.9,
+     "moveset": [
+      "PSYWAVE",
+      "BODY_SLAM",
+      "SUPER_POWER"
      ]
     },
     "catch-1500": {
@@ -5822,6 +6075,15 @@
       "FIRE_PUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 43,
+     "score": 87.9,
+     "moveset": [
+      "MUD_SHOT",
+      "DIG",
+      "FIRE_PUNCH"
+     ]
+    },
     "catch-1500": {
      "rank": 69,
      "score": 89.1,
@@ -5936,6 +6198,15 @@
       "SHADOW_PUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 81,
+     "score": 85,
+     "moveset": [
+      "HEX",
+      "ICE_PUNCH",
+      "SHADOW_PUNCH"
+     ]
+    },
     "catch-1500": {
      "rank": 75,
      "score": 89,
@@ -6005,6 +6276,15 @@
     "mega-2500": {
      "rank": 779,
      "score": 62.3,
+     "moveset": [
+      "FAIRY_WIND",
+      "ENERGY_BALL",
+      "ACROBATICS"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 173,
+     "score": 80.3,
      "moveset": [
       "FAIRY_WIND",
       "ENERGY_BALL",
@@ -6086,6 +6366,15 @@
     "mega-2500": {
      "rank": 133,
      "score": 85.2,
+     "moveset": [
+      "SNARL",
+      "DARK_PULSE",
+      "SHADOW_BALL"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 72,
+     "score": 85.7,
      "moveset": [
       "SNARL",
       "DARK_PULSE",
@@ -6380,6 +6669,15 @@
     "mountain-1500": {
      "rank": 15,
      "score": 89.3,
+     "moveset": [
+      "PSYWAVE",
+      "SPARKLING_ARIA",
+      "ICE_BEAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 39,
+     "score": 88.2,
      "moveset": [
       "PSYWAVE",
       "SPARKLING_ARIA",
@@ -6689,6 +6987,15 @@
       "CHILLING_WATER"
      ]
     },
+    "holiday-1500": {
+     "rank": 12,
+     "score": 91.7,
+     "moveset": [
+      "POWDER_SNOW",
+      "WEATHER_BALL_ICE",
+      "CHILLING_WATER"
+     ]
+    },
     "catch-1500": {
      "rank": 76,
      "score": 89,
@@ -6872,6 +7179,15 @@
       "PSYCHIC_FANGS"
      ]
     },
+    "holiday-1500": {
+     "rank": 30,
+     "score": 89.1,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "AURA_WHEEL_ELECTRIC",
+      "PSYCHIC_FANGS"
+     ]
+    },
     "euic2027-1500": {
      "rank": 29,
      "score": 85.6,
@@ -6965,6 +7281,15 @@
     "mountain-1500": {
      "rank": 75,
      "score": 80.1,
+     "moveset": [
+      "POWDER_SNOW",
+      "WEATHER_BALL_ICE",
+      "CHILLING_WATER"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 11,
+     "score": 91.8,
      "moveset": [
       "POWDER_SNOW",
       "WEATHER_BALL_ICE",
@@ -7151,6 +7476,15 @@
       "SHADOW_PUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 47,
+     "score": 87.6,
+     "moveset": [
+      "ASTONISH",
+      "DYNAMIC_PUNCH",
+      "SHADOW_PUNCH"
+     ]
+    },
     "catch-1500": {
      "rank": 102,
      "score": 87.4,
@@ -7235,6 +7569,15 @@
       "IRON_HEAD"
      ]
     },
+    "holiday-1500": {
+     "rank": 8,
+     "score": 91.8,
+     "moveset": [
+      "SHADOW_CLAW",
+      "SACRED_SWORD",
+      "IRON_HEAD"
+     ]
+    },
     "catch-1500": {
      "rank": 88,
      "score": 88.3,
@@ -7292,6 +7635,15 @@
     "mega-1500": {
      "rank": 86,
      "score": 88.5,
+     "moveset": [
+      "HEX",
+      "ICE_PUNCH",
+      "SHADOW_PUNCH"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 51,
+     "score": 87.2,
      "moveset": [
       "HEX",
       "ICE_PUNCH",
@@ -7472,6 +7824,15 @@
       "DIG"
      ]
     },
+    "holiday-1500": {
+     "rank": 134,
+     "score": 82.2,
+     "moveset": [
+      "FURY_CUTTER",
+      "NIGHT_SLASH",
+      "DIG"
+     ]
+    },
     "little-500": {
      "rank": 108,
      "score": 79.5,
@@ -7574,6 +7935,15 @@
       "PAYBACK"
      ]
     },
+    "holiday-1500": {
+     "rank": 191,
+     "score": 78.8,
+     "moveset": [
+      "SUCKER_PUNCH",
+      "FLY",
+      "BRAVE_BIRD"
+     ]
+    },
     "euic2027-1500": {
      "rank": 187,
      "score": 70.4,
@@ -7667,6 +8037,15 @@
       "GYRO_BALL"
      ]
     },
+    "holiday-1500": {
+     "rank": 26,
+     "score": 89.7,
+     "moveset": [
+      "AEGISLASH_CHARGE_PSYCHO_CUT",
+      "SHADOW_BALL",
+      "GYRO_BALL"
+     ]
+    },
     "catch-1500": {
      "rank": 91,
      "score": 88.1,
@@ -7745,6 +8124,15 @@
     "mountain-1500": {
      "rank": 28,
      "score": 86.5,
+     "moveset": [
+      "ICE_SHARD",
+      "ICY_WIND",
+      "DRILL_RUN"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 98,
+     "score": 84.1,
      "moveset": [
       "ICE_SHARD",
       "ICY_WIND",
@@ -7949,6 +8337,15 @@
       "BRAVE_BIRD"
      ]
     },
+    "holiday-1500": {
+     "rank": 45,
+     "score": 87.7,
+     "moveset": [
+      "PECK",
+      "UPPER_HAND",
+      "TRIPLE_AXEL"
+     ]
+    },
     "catch-1500": {
      "rank": 110,
      "score": 87.2,
@@ -8093,6 +8490,15 @@
       "THUNDER_PUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 18,
+     "score": 90.7,
+     "moveset": [
+      "VOLT_SWITCH",
+      "THUNDERBOLT",
+      "THUNDER_PUNCH"
+     ]
+    },
     "catch-1500": {
      "rank": 89,
      "score": 88.2,
@@ -8225,6 +8631,15 @@
       "SHADOW_PUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 58,
+     "score": 86.8,
+     "moveset": [
+      "ASTONISH",
+      "DYNAMIC_PUNCH",
+      "SHADOW_PUNCH"
+     ]
+    },
     "catch-1500": {
      "rank": 117,
      "score": 86.6,
@@ -8321,6 +8736,15 @@
     "mountain-1500": {
      "rank": 86,
      "score": 78.2,
+     "moveset": [
+      "SCRATCH",
+      "SWIFT",
+      "FIRE_PUNCH"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 129,
+     "score": 82.6,
      "moveset": [
       "SCRATCH",
       "SWIFT",
@@ -8564,6 +8988,15 @@
       "FOUL_PLAY"
      ]
     },
+    "holiday-1500": {
+     "rank": 250,
+     "score": 75.9,
+     "moveset": [
+      "INCINERATE",
+      "SHADOW_BALL",
+      "SEED_BOMB"
+     ]
+    },
     "catch-1500": {
      "rank": 106,
      "score": 87.3,
@@ -8661,6 +9094,15 @@
       "HEX",
       "SHADOW_BALL",
       "FOUL_PLAY"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 256,
+     "score": 75.5,
+     "moveset": [
+      "INCINERATE",
+      "SHADOW_BALL",
+      "SEED_BOMB"
      ]
     },
     "catch-1500": {
@@ -8933,6 +9375,15 @@
       "TRAILBLAZE"
      ]
     },
+    "holiday-1500": {
+     "rank": 31,
+     "score": 89.1,
+     "moveset": [
+      "CONFUSION",
+      "BRUTAL_SWING",
+      "TRAILBLAZE"
+     ]
+    },
     "catch-1500": {
      "rank": 108,
      "score": 87.3,
@@ -9116,6 +9567,15 @@
       "ROCK_TOMB"
      ]
     },
+    "holiday-1500": {
+     "rank": 65,
+     "score": 86.4,
+     "moveset": [
+      "SHADOW_CLAW",
+      "BRUTAL_SWING",
+      "ROCK_TOMB"
+     ]
+    },
     "catch-1500": {
      "rank": 114,
      "score": 87,
@@ -9194,6 +9654,15 @@
     "mountain-1500": {
      "rank": 11,
      "score": 90.5,
+     "moveset": [
+      "FURY_CUTTER",
+      "NIGHT_SLASH",
+      "DIG"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 157,
+     "score": 81.2,
      "moveset": [
       "FURY_CUTTER",
       "NIGHT_SLASH",
@@ -9359,6 +9828,15 @@
       "SEED_BOMB"
      ]
     },
+    "holiday-1500": {
+     "rank": 259,
+     "score": 75.3,
+     "moveset": [
+      "INCINERATE",
+      "SHADOW_BALL",
+      "SEED_BOMB"
+     ]
+    },
     "catch-1500": {
      "rank": 105,
      "score": 87.3,
@@ -9434,6 +9912,15 @@
     "mega-2500": {
      "rank": 348,
      "score": 78.8,
+     "moveset": [
+      "INCINERATE",
+      "SHADOW_BALL",
+      "SEED_BOMB"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 255,
+     "score": 75.6,
      "moveset": [
       "INCINERATE",
       "SHADOW_BALL",
@@ -9710,6 +10197,15 @@
       "BRAVE_BIRD"
      ]
     },
+    "holiday-1500": {
+     "rank": 109,
+     "score": 83.6,
+     "moveset": [
+      "INCINERATE",
+      "FLY",
+      "BRAVE_BIRD"
+     ]
+    },
     "catch-1500": {
      "rank": 101,
      "score": 87.5,
@@ -9884,6 +10380,15 @@
       "ACROBATICS"
      ]
     },
+    "holiday-1500": {
+     "rank": 202,
+     "score": 78.3,
+     "moveset": [
+      "FAIRY_WIND",
+      "ENERGY_BALL",
+      "ACROBATICS"
+     ]
+    },
     "catch-1500": {
      "rank": 95,
      "score": 87.8,
@@ -9981,6 +10486,15 @@
       "MUD_SLAP",
       "BODY_SLAM",
       "DIG"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 66,
+     "score": 86.3,
+     "moveset": [
+      "TAKE_DOWN",
+      "BODY_SLAM",
+      "TRAILBLAZE"
      ]
     },
     "catch-1500": {
@@ -10670,6 +11184,15 @@
       "EARTHQUAKE"
      ]
     },
+    "holiday-1500": {
+     "rank": 3,
+     "score": 93.3,
+     "moveset": [
+      "PSYWAVE",
+      "BODY_SLAM",
+      "EARTHQUAKE"
+     ]
+    },
     "catch-1500": {
      "rank": 125,
      "score": 86.3,
@@ -10755,6 +11278,15 @@
       "INCINERATE",
       "FLY",
       "BRAVE_BIRD"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 166,
+     "score": 80.8,
+     "moveset": [
+      "INCINERATE",
+      "FLAME_CHARGE",
+      "FLY"
      ]
     },
     "catch-1500": {
@@ -10931,6 +11463,15 @@
     "mega-10000": {
      "rank": 89,
      "score": 67.3,
+     "moveset": [
+      "DRAGON_BREATH",
+      "DRAGON_CLAW",
+      "SHADOW_SNEAK"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 168,
+     "score": 80.5,
      "moveset": [
       "DRAGON_BREATH",
       "DRAGON_CLAW",
@@ -11174,6 +11715,15 @@
       "HURRICANE"
      ]
     },
+    "holiday-1500": {
+     "rank": 165,
+     "score": 80.9,
+     "moveset": [
+      "WING_ATTACK",
+      "WEATHER_BALL_WATER",
+      "HURRICANE"
+     ]
+    },
     "catch-1500": {
      "rank": 140,
      "score": 85.6,
@@ -11247,6 +11797,15 @@
       "CHARM",
       "DISARMING_VOICE",
       "ICY_WIND"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 61,
+     "score": 86.7,
+     "moveset": [
+      "CHARM",
+      "ICY_WIND",
+      "SWIFT"
      ]
     },
     "catch-1500": {
@@ -11441,6 +12000,15 @@
       "HIGH_HORSEPOWER"
      ]
     },
+    "holiday-1500": {
+     "rank": 28,
+     "score": 89.4,
+     "moveset": [
+      "ROLLOUT",
+      "BODY_SLAM",
+      "HIGH_HORSEPOWER"
+     ]
+    },
     "catch-1500": {
      "rank": 155,
      "score": 85.1,
@@ -11621,6 +12189,15 @@
       "AURA_SPHERE"
      ]
     },
+    "holiday-1500": {
+     "rank": 92,
+     "score": 84.4,
+     "moveset": [
+      "PECK",
+      "PSYSHOCK",
+      "AURA_SPHERE"
+     ]
+    },
     "catch-1500": {
      "rank": 146,
      "score": 85.5,
@@ -11780,6 +12357,15 @@
       "LUNGE"
      ]
     },
+    "holiday-1500": {
+     "rank": 21,
+     "score": 90.4,
+     "moveset": [
+      "VOLT_SWITCH",
+      "AQUA_TAIL",
+      "LUNGE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 11,
      "score": 88.8,
@@ -11879,6 +12465,15 @@
       "HIGH_HORSEPOWER"
      ]
     },
+    "holiday-1500": {
+     "rank": 37,
+     "score": 88.4,
+     "moveset": [
+      "POWDER_SNOW",
+      "ICICLE_SPEAR",
+      "HIGH_HORSEPOWER"
+     ]
+    },
     "catch-1500": {
      "rank": 143,
      "score": 85.5,
@@ -11957,6 +12552,15 @@
     "mountain-1500": {
      "rank": 19,
      "score": 88.5,
+     "moveset": [
+      "POWDER_SNOW",
+      "SURF",
+      "BODY_SLAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 54,
+     "score": 87,
      "moveset": [
       "POWDER_SNOW",
       "SURF",
@@ -12425,6 +13029,15 @@
       "EARTHQUAKE"
      ]
     },
+    "holiday-1500": {
+     "rank": 25,
+     "score": 89.9,
+     "moveset": [
+      "POWDER_SNOW",
+      "ICICLE_SPEAR",
+      "EARTHQUAKE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 47,
      "score": 84.1,
@@ -12869,6 +13482,15 @@
       "PARABOLIC_CHARGE"
      ]
     },
+    "holiday-1500": {
+     "rank": 23,
+     "score": 90.3,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "ZAP_CANNON",
+      "PARABOLIC_CHARGE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 7,
      "score": 89.4,
@@ -13037,6 +13659,15 @@
     "mega-2500": {
      "rank": 102,
      "score": 86.3,
+     "moveset": [
+      "SHADOW_CLAW",
+      "SHADOW_BALL",
+      "ENERGY_BALL"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 212,
+     "score": 77.8,
      "moveset": [
       "SHADOW_CLAW",
       "SHADOW_BALL",
@@ -13215,6 +13846,15 @@
       "SUCKER_PUNCH",
       "SHADOW_BALL",
       "ROCK_TOMB"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 24,
+     "score": 90.2,
+     "moveset": [
+      "SUCKER_PUNCH",
+      "ROCK_TOMB",
+      "SHADOW_BALL"
      ]
     },
     "euic2027-1500": {
@@ -13523,6 +14163,15 @@
     "mega-2500": {
      "rank": 98,
      "score": 86.4,
+     "moveset": [
+      "SHADOW_CLAW",
+      "SHADOW_BALL",
+      "ENERGY_BALL"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 181,
+     "score": 79.8,
      "moveset": [
       "SHADOW_CLAW",
       "SHADOW_BALL",
@@ -14078,6 +14727,15 @@
       "POWER_GEM"
      ]
     },
+    "holiday-1500": {
+     "rank": 69,
+     "score": 86.1,
+     "moveset": [
+      "ROLLOUT",
+      "ACROBATICS",
+      "POWER_GEM"
+     ]
+    },
     "catch-1500": {
      "rank": 156,
      "score": 85.1,
@@ -14129,6 +14787,15 @@
     "mega-1500": {
      "rank": 138,
      "score": 85.7,
+     "moveset": [
+      "PECK",
+      "DRILL_PECK",
+      "FOUL_PLAY"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 76,
+     "score": 85.4,
      "moveset": [
       "PECK",
       "DRILL_PECK",
@@ -14226,6 +14893,15 @@
       "FAIRY_WIND",
       "HEAT_WAVE",
       "PSYSHOCK"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 124,
+     "score": 82.7,
+     "moveset": [
+      "FAIRY_WIND",
+      "HEAT_WAVE",
+      "DRAINING_KISS"
      ]
     },
     "catch-1500": {
@@ -14501,6 +15177,15 @@
       "SHADOW_BALL"
      ]
     },
+    "holiday-1500": {
+     "rank": 44,
+     "score": 87.9,
+     "moveset": [
+      "POWDER_SNOW",
+      "TRIPLE_AXEL",
+      "SHADOW_BALL"
+     ]
+    },
     "euic2027-1500": {
      "rank": 30,
      "score": 85.4,
@@ -14768,6 +15453,15 @@
       "DRILL_PECK"
      ]
     },
+    "holiday-1500": {
+     "rank": 128,
+     "score": 82.6,
+     "moveset": [
+      "PECK",
+      "BEAK_BLAST",
+      "DRILL_PECK"
+     ]
+    },
     "catch-1500": {
      "rank": 149,
      "score": 85.3,
@@ -15011,6 +15705,15 @@
       "POWER_GEM"
      ]
     },
+    "holiday-1500": {
+     "rank": 29,
+     "score": 89.4,
+     "moveset": [
+      "SCRATCH",
+      "NIGHT_SLASH",
+      "POWER_GEM"
+     ]
+    },
     "catch-1500": {
      "rank": 174,
      "score": 84.5,
@@ -15221,6 +15924,15 @@
       "EARTHQUAKE"
      ]
     },
+    "holiday-1500": {
+     "rank": 59,
+     "score": 86.8,
+     "moveset": [
+      "POWDER_SNOW",
+      "ICICLE_SPEAR",
+      "EARTHQUAKE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 32,
      "score": 85.1,
@@ -15305,6 +16017,15 @@
     "mega-2500": {
      "rank": 67,
      "score": 88.3,
+     "moveset": [
+      "PECK",
+      "BEAK_BLAST",
+      "DRILL_PECK"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 110,
+     "score": 83.6,
      "moveset": [
       "PECK",
       "BEAK_BLAST",
@@ -15503,6 +16224,15 @@
       "METEOR_BEAM"
      ]
     },
+    "holiday-1500": {
+     "rank": 14,
+     "score": 91.2,
+     "moveset": [
+      "POWDER_SNOW",
+      "WEATHER_BALL_ICE",
+      "METEOR_BEAM"
+     ]
+    },
     "euic2027-1500": {
      "rank": 28,
      "score": 85.7,
@@ -15662,6 +16392,15 @@
     "mega-10000": {
      "rank": 442,
      "score": 31.4,
+     "moveset": [
+      "ROLLOUT",
+      "BODY_SLAM",
+      "SHADOW_BALL"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 19,
+     "score": 90.5,
      "moveset": [
       "ROLLOUT",
       "BODY_SLAM",
@@ -15935,6 +16674,15 @@
       "WILD_CHARGE"
      ]
     },
+    "holiday-1500": {
+     "rank": 154,
+     "score": 81.3,
+     "moveset": [
+      "TAKE_DOWN",
+      "BODY_SLAM",
+      "WILD_CHARGE"
+     ]
+    },
     "catch-1500": {
      "rank": 204,
      "score": 83.6,
@@ -16093,6 +16841,15 @@
      "score": 67.4,
      "moveset": [
       "HEX",
+      "SHADOW_BONE",
+      "BONE_CLUB"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 32,
+     "score": 88.9,
+     "moveset": [
+      "FIRE_SPIN",
       "SHADOW_BONE",
       "BONE_CLUB"
      ]
@@ -16613,6 +17370,15 @@
       "ENERGY_BALL"
      ]
     },
+    "holiday-1500": {
+     "rank": 148,
+     "score": 81.6,
+     "moveset": [
+      "ASTONISH",
+      "WEATHER_BALL_WATER",
+      "ENERGY_BALL"
+     ]
+    },
     "catch-1500": {
      "rank": 201,
      "score": 83.8,
@@ -16692,6 +17458,15 @@
       "HEX",
       "SHADOW_BONE",
       "BONE_CLUB"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 17,
+     "score": 90.8,
+     "moveset": [
+      "FIRE_SPIN",
+      "BONE_CLUB",
+      "SHADOW_BONE"
      ]
     },
     "catch-1500": {
@@ -17162,6 +17937,15 @@
       "THUNDER_PUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 63,
+     "score": 86.4,
+     "moveset": [
+      "VOLT_SWITCH",
+      "BRUTAL_SWING",
+      "TRAILBLAZE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 77,
      "score": 81.4,
@@ -17267,6 +18051,15 @@
     "mountain-1500": {
      "rank": 54,
      "score": 82.2,
+     "moveset": [
+      "POWDER_SNOW",
+      "TRIPLE_AXEL",
+      "HURRICANE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 103,
+     "score": 83.7,
      "moveset": [
       "POWDER_SNOW",
       "TRIPLE_AXEL",
@@ -17660,6 +18453,15 @@
       "POWER_GEM"
      ]
     },
+    "holiday-1500": {
+     "rank": 33,
+     "score": 88.9,
+     "moveset": [
+      "SCRATCH",
+      "NIGHT_SLASH",
+      "POWER_GEM"
+     ]
+    },
     "catch-1500": {
      "rank": 214,
      "score": 83.3,
@@ -17951,6 +18753,15 @@
       "DRAGON_CLAW"
      ]
     },
+    "holiday-1500": {
+     "rank": 36,
+     "score": 88.4,
+     "moveset": [
+      "EMBER",
+      "BLAST_BURN",
+      "AIR_CUTTER"
+     ]
+    },
     "catch-1500": {
      "rank": 191,
      "score": 84,
@@ -18020,6 +18831,15 @@
     "mega-1500": {
      "rank": 196,
      "score": 83.9,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "ACROBATICS",
+      "DISCHARGE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 222,
+     "score": 77.4,
      "moveset": [
       "THUNDER_SHOCK",
       "ACROBATICS",
@@ -18209,6 +19029,15 @@
       "HEAT_WAVE"
      ]
     },
+    "holiday-1500": {
+     "rank": 55,
+     "score": 86.9,
+     "moveset": [
+      "DRAGON_BREATH",
+      "SWIFT",
+      "HEAT_WAVE"
+     ]
+    },
     "catch-1500": {
      "rank": 217,
      "score": 83.2,
@@ -18278,6 +19107,15 @@
     "mega-2500": {
      "rank": 251,
      "score": 81.3,
+     "moveset": [
+      "FURY_CUTTER",
+      "LEAF_BLADE",
+      "SUPER_POWER"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 151,
+     "score": 81.5,
      "moveset": [
       "FURY_CUTTER",
       "LEAF_BLADE",
@@ -18542,6 +19380,15 @@
       "SWIFT"
      ]
     },
+    "holiday-1500": {
+     "rank": 38,
+     "score": 88.4,
+     "moveset": [
+      "ACID",
+      "WILD_CHARGE",
+      "SWIFT"
+     ]
+    },
     "euic2027-1500": {
      "rank": 59,
      "score": 82.7,
@@ -18737,6 +19584,15 @@
     "mountain-1500": {
      "rank": 39,
      "score": 84.3,
+     "moveset": [
+      "POWDER_SNOW",
+      "ICICLE_SPEAR",
+      "SUPER_POWER"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 13,
+     "score": 91.5,
      "moveset": [
       "POWDER_SNOW",
       "ICICLE_SPEAR",
@@ -19076,6 +19932,15 @@
       "BRICK_BREAK"
      ]
     },
+    "holiday-1500": {
+     "rank": 138,
+     "score": 81.9,
+     "moveset": [
+      "VINE_WHIP",
+      "LEAF_BLADE",
+      "ROCK_SLIDE"
+     ]
+    },
     "catch-1500": {
      "rank": 206,
      "score": 83.6,
@@ -19166,6 +20031,15 @@
       "HIGH_HORSEPOWER"
      ]
     },
+    "holiday-1500": {
+     "rank": 50,
+     "score": 87.4,
+     "moveset": [
+      "POWDER_SNOW",
+      "ICICLE_SPEAR",
+      "HIGH_HORSEPOWER"
+     ]
+    },
     "catch-1500": {
      "rank": 202,
      "score": 83.7,
@@ -19244,6 +20118,15 @@
     "mountain-1500": {
      "rank": 34,
      "score": 85.1,
+     "moveset": [
+      "POWDER_SNOW",
+      "SURF",
+      "BODY_SLAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 83,
+     "score": 84.8,
      "moveset": [
       "POWDER_SNOW",
       "SURF",
@@ -19337,6 +20220,15 @@
     "mountain-1500": {
      "rank": 33,
      "score": 85.5,
+     "moveset": [
+      "AIR_SLASH",
+      "BRAVE_BIRD",
+      "DRILL_RUN"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 227,
+     "score": 77.2,
      "moveset": [
       "AIR_SLASH",
       "BRAVE_BIRD",
@@ -19616,6 +20508,15 @@
       "CRUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 144,
+     "score": 81.7,
+     "moveset": [
+      "TAKE_DOWN",
+      "SWIFT",
+      "CRUNCH"
+     ]
+    },
     "catch-1500": {
      "rank": 238,
      "score": 82.7,
@@ -19695,6 +20596,15 @@
       "VOLT_SWITCH",
       "TRAILBLAZE",
       "VOLT_TACKLE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 87,
+     "score": 84.7,
+     "moveset": [
+      "VOLT_SWITCH",
+      "VOLT_TACKLE",
+      "TRAILBLAZE"
      ]
     },
     "euic2027-1500": {
@@ -19787,6 +20697,15 @@
     "mega-2500": {
      "rank": 200,
      "score": 82.7,
+     "moveset": [
+      "SUCKER_PUNCH",
+      "LEAF_BLADE",
+      "ACID_SPRAY"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 117,
+     "score": 83,
      "moveset": [
       "SUCKER_PUNCH",
       "LEAF_BLADE",
@@ -19898,6 +20817,15 @@
       "WILD_CHARGE"
      ]
     },
+    "holiday-1500": {
+     "rank": 89,
+     "score": 84.6,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "WILD_CHARGE",
+      "AURA_SPHERE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 25,
      "score": 86.3,
@@ -19985,6 +20913,15 @@
     "mountain-1500": {
      "rank": 43,
      "score": 84,
+     "moveset": [
+      "POWDER_SNOW",
+      "ICE_PUNCH",
+      "DRILL_RUN"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 68,
+     "score": 86.2,
      "moveset": [
       "POWDER_SNOW",
       "ICE_PUNCH",
@@ -20090,6 +21027,15 @@
       "SUPER_POWER"
      ]
     },
+    "holiday-1500": {
+     "rank": 221,
+     "score": 77.4,
+     "moveset": [
+      "DRAGON_BREATH",
+      "THUNDER_PUNCH",
+      "SUPER_POWER"
+     ]
+    },
     "catch-1500": {
      "rank": 251,
      "score": 82.4,
@@ -20171,6 +21117,15 @@
       "AERIAL_ACE"
      ]
     },
+    "holiday-1500": {
+     "rank": 180,
+     "score": 79.9,
+     "moveset": [
+      "LOW_KICK",
+      "FLYING_PRESS",
+      "AERIAL_ACE"
+     ]
+    },
     "catch-1500": {
      "rank": 269,
      "score": 81.9,
@@ -20222,6 +21177,15 @@
     "mega-1500": {
      "rank": 226,
      "score": 83,
+     "moveset": [
+      "SHADOW_CLAW",
+      "SWIFT",
+      "DIG"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 120,
+     "score": 82.8,
      "moveset": [
       "SHADOW_CLAW",
       "SWIFT",
@@ -20312,6 +21276,15 @@
     "mountain-1500": {
      "rank": 42,
      "score": 84.2,
+     "moveset": [
+      "ASTONISH",
+      "CHILLING_WATER",
+      "EARTH_POWER"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 276,
+     "score": 74.4,
      "moveset": [
       "ASTONISH",
       "CHILLING_WATER",
@@ -20492,6 +21465,15 @@
     "mountain-1500": {
      "rank": 64,
      "score": 81.3,
+     "moveset": [
+      "POWDER_SNOW",
+      "TRIPLE_AXEL",
+      "AVALANCHE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 74,
+     "score": 85.6,
      "moveset": [
       "POWDER_SNOW",
       "TRIPLE_AXEL",
@@ -20939,6 +21921,15 @@
       "SWIFT"
      ]
     },
+    "holiday-1500": {
+     "rank": 171,
+     "score": 80.4,
+     "moveset": [
+      "SCRATCH",
+      "CROSS_CHOP",
+      "SWIFT"
+     ]
+    },
     "little-500": {
      "rank": 30,
      "score": 86,
@@ -21017,6 +22008,15 @@
     "mega-2500": {
      "rank": 176,
      "score": 83.6,
+     "moveset": [
+      "SUCKER_PUNCH",
+      "LEAF_BLADE",
+      "SLUDGE_BOMB"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 137,
+     "score": 82.1,
      "moveset": [
       "SUCKER_PUNCH",
       "LEAF_BLADE",
@@ -21119,6 +22119,15 @@
       "ENERGY_BALL"
      ]
     },
+    "holiday-1500": {
+     "rank": 75,
+     "score": 85.5,
+     "moveset": [
+      "POWDER_SNOW",
+      "WEATHER_BALL_ICE",
+      "ENERGY_BALL"
+     ]
+    },
     "catch-1500": {
      "rank": 226,
      "score": 82.9,
@@ -21200,6 +22209,15 @@
       "GRASS_KNOT"
      ]
     },
+    "holiday-1500": {
+     "rank": 215,
+     "score": 77.6,
+     "moveset": [
+      "ASTONISH",
+      "FOUL_PLAY",
+      "GRASS_KNOT"
+     ]
+    },
     "catch-1500": {
      "rank": 264,
      "score": 82,
@@ -21275,6 +22293,15 @@
       "ENERGY_BALL"
      ]
     },
+    "holiday-1500": {
+     "rank": 266,
+     "score": 74.8,
+     "moveset": [
+      "PECK",
+      "BRAVE_BIRD",
+      "ENERGY_BALL"
+     ]
+    },
     "catch-1500": {
      "rank": 211,
      "score": 83.3,
@@ -21338,6 +22365,15 @@
     "mega-1500": {
      "rank": 250,
      "score": 82.5,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "DISCHARGE",
+      "TRAILBLAZE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 142,
+     "score": 81.8,
      "moveset": [
       "THUNDER_SHOCK",
       "DISCHARGE",
@@ -21533,6 +22569,15 @@
       "THUNDER_PUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 93,
+     "score": 84.3,
+     "moveset": [
+      "VOLT_SWITCH",
+      "BRUTAL_SWING",
+      "TRAILBLAZE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 76,
      "score": 81.5,
@@ -21719,6 +22764,15 @@
     "mountain-1500": {
      "rank": 35,
      "score": 85,
+     "moveset": [
+      "POWDER_SNOW",
+      "WEATHER_BALL_ICE",
+      "ENERGY_BALL"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 78,
+     "score": 85.2,
      "moveset": [
       "POWDER_SNOW",
       "WEATHER_BALL_ICE",
@@ -21980,6 +23034,15 @@
       "MAGNET_BOMB"
      ]
     },
+    "holiday-1500": {
+     "rank": 62,
+     "score": 86.6,
+     "moveset": [
+      "VOLT_SWITCH",
+      "WILD_CHARGE",
+      "MAGNET_BOMB"
+     ]
+    },
     "catch-1500": {
      "rank": 249,
      "score": 82.5,
@@ -22187,6 +23250,15 @@
       "METEOR_BEAM"
      ]
     },
+    "holiday-1500": {
+     "rank": 35,
+     "score": 88.8,
+     "moveset": [
+      "POWDER_SNOW",
+      "WEATHER_BALL_ICE",
+      "METEOR_BEAM"
+     ]
+    },
     "euic2027-1500": {
      "rank": 67,
      "score": 82.1,
@@ -22262,6 +23334,15 @@
     "mountain-1500": {
      "rank": 17,
      "score": 88.8,
+     "moveset": [
+      "MUD_SHOT",
+      "DIG",
+      "FIRE_PUNCH"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 111,
+     "score": 83.5,
      "moveset": [
       "MUD_SHOT",
       "DIG",
@@ -22502,6 +23583,15 @@
       "BRAVE_BIRD"
      ]
     },
+    "holiday-1500": {
+     "rank": 204,
+     "score": 78.3,
+     "moveset": [
+      "GUST",
+      "TWISTER",
+      "BRAVE_BIRD"
+     ]
+    },
     "catch-1500": {
      "rank": 215,
      "score": 83.3,
@@ -22583,6 +23673,15 @@
     "mega-2500": {
      "rank": 183,
      "score": 83.3,
+     "moveset": [
+      "BITE",
+      "BODY_SLAM",
+      "TRAILBLAZE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 71,
+     "score": 85.7,
      "moveset": [
       "BITE",
       "BODY_SLAM",
@@ -22949,6 +24048,15 @@
     "mega-2500": {
      "rank": 185,
      "score": 83.2,
+     "moveset": [
+      "ACID",
+      "LEAF_BLADE",
+      "DAZZLING_GLEAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 201,
+     "score": 78.3,
      "moveset": [
       "ACID",
       "LEAF_BLADE",
@@ -23330,6 +24438,15 @@
       "FOUL_PLAY"
      ]
     },
+    "holiday-1500": {
+     "rank": 99,
+     "score": 84.1,
+     "moveset": [
+      "SCRATCH",
+      "POISON_FANG",
+      "FOUL_PLAY"
+     ]
+    },
     "euic2027-1500": {
      "rank": 129,
      "score": 76.6,
@@ -23414,6 +24531,15 @@
     "mega-2500": {
      "rank": 224,
      "score": 82.1,
+     "moveset": [
+      "VOLT_SWITCH",
+      "VOLT_TACKLE",
+      "PSYSHOCK"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 116,
+     "score": 83,
      "moveset": [
       "VOLT_SWITCH",
       "VOLT_TACKLE",
@@ -23678,6 +24804,15 @@
       "CROSS_CHOP"
      ]
     },
+    "holiday-1500": {
+     "rank": 41,
+     "score": 88,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "WILD_CHARGE",
+      "CROSS_CHOP"
+     ]
+    },
     "euic2027-1500": {
      "rank": 14,
      "score": 87.9,
@@ -23744,6 +24879,15 @@
     "mega-1500": {
      "rank": 260,
      "score": 82.2,
+     "moveset": [
+      "ROLLOUT",
+      "DYNAMIC_PUNCH",
+      "ACROBATICS"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 131,
+     "score": 82.5,
      "moveset": [
       "ROLLOUT",
       "DYNAMIC_PUNCH",
@@ -23835,6 +24979,15 @@
       "GUST",
       "BRAVE_BIRD",
       "TWISTER"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 226,
+     "score": 77.2,
+     "moveset": [
+      "GUST",
+      "TWISTER",
+      "BRAVE_BIRD"
      ]
     },
     "catch-1500": {
@@ -23933,6 +25086,15 @@
       "DRILL_RUN"
      ]
     },
+    "holiday-1500": {
+     "rank": 269,
+     "score": 74.7,
+     "moveset": [
+      "AIR_SLASH",
+      "BRAVE_BIRD",
+      "DRILL_RUN"
+     ]
+    },
     "catch-1500": {
      "rank": 279,
      "score": 81.8,
@@ -24020,6 +25182,15 @@
     "mega-10000": {
      "rank": 151,
      "score": 60.6,
+     "moveset": [
+      "VOLT_SWITCH",
+      "PLASMA_FISTS",
+      "DYNAMIC_PUNCH"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 73,
+     "score": 85.7,
      "moveset": [
       "VOLT_SWITCH",
       "PLASMA_FISTS",
@@ -24335,6 +25506,15 @@
       "AURA_SPHERE"
      ]
     },
+    "holiday-1500": {
+     "rank": 64,
+     "score": 86.4,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "WILD_CHARGE",
+      "AURA_SPHERE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 61,
      "score": 82.5,
@@ -24422,6 +25602,15 @@
     "mountain-1500": {
      "rank": 73,
      "score": 80.4,
+     "moveset": [
+      "POWDER_SNOW",
+      "ICE_PUNCH",
+      "DRILL_RUN"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 100,
+     "score": 84,
      "moveset": [
       "POWDER_SNOW",
       "ICE_PUNCH",
@@ -24899,6 +26088,15 @@
       "FLY"
      ]
     },
+    "holiday-1500": {
+     "rank": 192,
+     "score": 78.7,
+     "moveset": [
+      "PECK",
+      "BRAVE_BIRD",
+      "FLY"
+     ]
+    },
     "little-500": {
      "rank": 210,
      "score": 74.7,
@@ -24983,6 +26181,15 @@
       "FOUL_PLAY"
      ]
     },
+    "holiday-1500": {
+     "rank": 40,
+     "score": 88.1,
+     "moveset": [
+      "SUCKER_PUNCH",
+      "THUNDER_PUNCH",
+      "DYNAMIC_PUNCH"
+     ]
+    },
     "catch-1500": {
      "rank": 315,
      "score": 80.9,
@@ -25052,6 +26259,15 @@
     "mega-2500": {
      "rank": 313,
      "score": 79.6,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "BRICK_BREAK",
+      "WILD_CHARGE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 95,
+     "score": 84.2,
      "moveset": [
       "THUNDER_SHOCK",
       "BRICK_BREAK",
@@ -25139,6 +26355,15 @@
     "mega-2500": {
      "rank": 146,
      "score": 84.7,
+     "moveset": [
+      "PECK",
+      "DRILL_PECK",
+      "BRAVE_BIRD"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 170,
+     "score": 80.4,
      "moveset": [
       "PECK",
       "DRILL_PECK",
@@ -25328,6 +26553,15 @@
       "FIRE_PUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 167,
+     "score": 80.8,
+     "moveset": [
+      "SCRATCH",
+      "SWIFT",
+      "FIRE_PUNCH"
+     ]
+    },
     "catch-1500": {
      "rank": 305,
      "score": 81.1,
@@ -25436,6 +26670,15 @@
     "mountain-1500": {
      "rank": 56,
      "score": 81.9,
+     "moveset": [
+      "POWDER_SNOW",
+      "TRIPLE_AXEL",
+      "HURRICANE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 141,
+     "score": 81.8,
      "moveset": [
       "POWDER_SNOW",
       "TRIPLE_AXEL",
@@ -25553,6 +26796,15 @@
     "mountain-1500": {
      "rank": 72,
      "score": 80.5,
+     "moveset": [
+      "WING_ATTACK",
+      "NIGHT_SLASH",
+      "ACROBATICS"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 193,
+     "score": 78.6,
      "moveset": [
       "WING_ATTACK",
       "NIGHT_SLASH",
@@ -25740,6 +26992,15 @@
       "DRAGON_TAIL",
       "BRUTAL_SWING",
       "FLY"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 198,
+     "score": 78.4,
+     "moveset": [
+      "DRAGON_TAIL",
+      "FLY",
+      "BRUTAL_SWING"
      ]
     },
     "catch-1500": {
@@ -25952,6 +27213,15 @@
       "MAGNET_BOMB"
      ]
     },
+    "holiday-1500": {
+     "rank": 52,
+     "score": 87.1,
+     "moveset": [
+      "VOLT_SWITCH",
+      "WILD_CHARGE",
+      "MAGNET_BOMB"
+     ]
+    },
     "catch-1500": {
      "rank": 307,
      "score": 81,
@@ -26132,6 +27402,15 @@
       "SEED_BOMB"
      ]
     },
+    "holiday-1500": {
+     "rank": 189,
+     "score": 79,
+     "moveset": [
+      "SHADOW_CLAW",
+      "SHADOW_BALL",
+      "FOUL_PLAY"
+     ]
+    },
     "catch-1500": {
      "rank": 311,
      "score": 81,
@@ -26221,6 +27500,15 @@
      "score": 47.9,
      "moveset": [
       "DRAGON_BREATH",
+      "BLAST_BURN",
+      "AIR_CUTTER"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 60,
+     "score": 86.7,
+     "moveset": [
+      "EMBER",
       "BLAST_BURN",
       "AIR_CUTTER"
      ]
@@ -26606,6 +27894,15 @@
       "SUPER_POWER"
      ]
     },
+    "holiday-1500": {
+     "rank": 196,
+     "score": 78.4,
+     "moveset": [
+      "FURY_CUTTER",
+      "LEAF_BLADE",
+      "SUPER_POWER"
+     ]
+    },
     "catch-1500": {
      "rank": 292,
      "score": 81.4,
@@ -26789,6 +28086,15 @@
       "RETURN"
      ]
     },
+    "holiday-1500": {
+     "rank": 197,
+     "score": 78.4,
+     "moveset": [
+      "WING_ATTACK",
+      "SHADOW_BALL",
+      "RETURN"
+     ]
+    },
     "catch-1500": {
      "rank": 271,
      "score": 81.9,
@@ -26840,6 +28146,15 @@
     "mega-1500": {
      "rank": 341,
      "score": 80.4,
+     "moveset": [
+      "SCRATCH",
+      "CROSS_CHOP",
+      "SWIFT"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 159,
+     "score": 81.2,
      "moveset": [
       "SCRATCH",
       "CROSS_CHOP",
@@ -26906,6 +28221,15 @@
     "mega-1500": {
      "rank": 328,
      "score": 80.6,
+     "moveset": [
+      "SCRATCH",
+      "SWIFT",
+      "AERIAL_ACE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 183,
+     "score": 79.6,
      "moveset": [
       "SCRATCH",
       "SWIFT",
@@ -27023,6 +28347,15 @@
       "CHILLING_WATER"
      ]
     },
+    "holiday-1500": {
+     "rank": 67,
+     "score": 86.2,
+     "moveset": [
+      "ICE_FANG",
+      "AVALANCHE",
+      "CHILLING_WATER"
+     ]
+    },
     "euic2027-1500": {
      "rank": 65,
      "score": 82.2,
@@ -27101,6 +28434,15 @@
     "mega-2500": {
      "rank": 83,
      "score": 87.5,
+     "moveset": [
+      "SUCKER_PUNCH",
+      "FLY",
+      "DRILL_RUN"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 188,
+     "score": 79.2,
      "moveset": [
       "SUCKER_PUNCH",
       "FLY",
@@ -27320,6 +28662,15 @@
       "ENERGY_BALL"
      ]
     },
+    "holiday-1500": {
+     "rank": 80,
+     "score": 85,
+     "moveset": [
+      "HEX",
+      "WEATHER_BALL_ROCK",
+      "ENERGY_BALL"
+     ]
+    },
     "catch-1500": {
      "rank": 312,
      "score": 80.9,
@@ -27371,6 +28722,15 @@
     "mega-1500": {
      "rank": 279,
      "score": 81.8,
+     "moveset": [
+      "LICK",
+      "BODY_SLAM",
+      "POWER_WHIP"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 133,
+     "score": 82.4,
      "moveset": [
       "LICK",
       "BODY_SLAM",
@@ -27758,6 +29118,15 @@
       "TWISTER"
      ]
     },
+    "holiday-1500": {
+     "rank": 230,
+     "score": 77.1,
+     "moveset": [
+      "DRAGON_BREATH",
+      "AQUA_TAIL",
+      "TWISTER"
+     ]
+    },
     "catch-1500": {
      "rank": 334,
      "score": 80.4,
@@ -27983,6 +29352,15 @@
       "AERIAL_ACE"
      ]
     },
+    "holiday-1500": {
+     "rank": 175,
+     "score": 80.2,
+     "moveset": [
+      "SCRATCH",
+      "SWIFT",
+      "AERIAL_ACE"
+     ]
+    },
     "little-500": {
      "rank": 39,
      "score": 84.7,
@@ -28081,6 +29459,15 @@
      "score": 32.8,
      "moveset": [
       "ROLLOUT",
+      "DRILL_RUN",
+      "ROCK_SLIDE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 147,
+     "score": 81.6,
+     "moveset": [
+      "ASTONISH",
       "DRILL_RUN",
       "ROCK_SLIDE"
      ]
@@ -28241,6 +29628,15 @@
     "mega-1500": {
      "rank": 326,
      "score": 80.7,
+     "moveset": [
+      "PECK",
+      "HEAT_WAVE",
+      "FLY"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 182,
+     "score": 79.7,
      "moveset": [
       "PECK",
       "HEAT_WAVE",
@@ -28544,6 +29940,15 @@
       "DARK_PULSE"
      ]
     },
+    "holiday-1500": {
+     "rank": 5,
+     "score": 92.9,
+     "moveset": [
+      "INCINERATE",
+      "DARK_PULSE",
+      "SWIFT"
+     ]
+    },
     "catch-1500": {
      "rank": 304,
      "score": 81.1,
@@ -28712,6 +30117,15 @@
       "CROSS_CHOP"
      ]
     },
+    "holiday-1500": {
+     "rank": 79,
+     "score": 85.1,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "WILD_CHARGE",
+      "CROSS_CHOP"
+     ]
+    },
     "euic2027-1500": {
      "rank": 4,
      "score": 90.4,
@@ -28796,6 +30210,15 @@
     "mega-2500": {
      "rank": 771,
      "score": 62.6,
+     "moveset": [
+      "TACKLE",
+      "BODY_SLAM",
+      "BULLDOZE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 207,
+     "score": 78.1,
      "moveset": [
       "TACKLE",
       "BODY_SLAM",
@@ -28952,6 +30375,15 @@
       "SEED_BOMB"
      ]
     },
+    "holiday-1500": {
+     "rank": 295,
+     "score": 73.5,
+     "moveset": [
+      "SHADOW_CLAW",
+      "SEED_BOMB",
+      "SHADOW_BALL"
+     ]
+    },
     "catch-1500": {
      "rank": 371,
      "score": 79.6,
@@ -29003,6 +30435,15 @@
     "mega-1500": {
      "rank": 276,
      "score": 81.9,
+     "moveset": [
+      "PECK",
+      "DRILL_PECK",
+      "ROCK_BLAST"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 162,
+     "score": 81,
      "moveset": [
       "PECK",
       "DRILL_PECK",
@@ -29102,6 +30543,15 @@
       "SLUDGE"
      ]
     },
+    "holiday-1500": {
+     "rank": 228,
+     "score": 77.2,
+     "moveset": [
+      "VINE_WHIP",
+      "FRENZY_PLANT",
+      "SLUDGE"
+     ]
+    },
     "catch-1500": {
      "rank": 352,
      "score": 80,
@@ -29175,6 +30625,15 @@
       "ASTONISH",
       "FOUL_PLAY",
       "GRASS_KNOT"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 246,
+     "score": 76.1,
+     "moveset": [
+      "ASTONISH",
+      "GRASS_KNOT",
+      "FOUL_PLAY"
      ]
     },
     "catch-1500": {
@@ -29354,6 +30813,15 @@
     "mountain-1500": {
      "rank": 70,
      "score": 80.6,
+     "moveset": [
+      "DRAGON_BREATH",
+      "AVALANCHE",
+      "DRAGON_CLAW"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 161,
+     "score": 81,
      "moveset": [
       "DRAGON_BREATH",
       "AVALANCHE",
@@ -29546,6 +31014,15 @@
       "DRILL_RUN"
      ]
     },
+    "holiday-1500": {
+     "rank": 146,
+     "score": 81.6,
+     "moveset": [
+      "ICE_SHARD",
+      "ICY_WIND",
+      "DRILL_RUN"
+     ]
+    },
     "euic2027-1500": {
      "rank": 118,
      "score": 77.4,
@@ -29636,6 +31113,15 @@
       "THUNDERBOLT"
      ]
     },
+    "holiday-1500": {
+     "rank": 164,
+     "score": 80.9,
+     "moveset": [
+      "SPARK",
+      "SURF",
+      "THUNDERBOLT"
+     ]
+    },
     "catch-1500": {
      "rank": 364,
      "score": 79.7,
@@ -29693,6 +31179,15 @@
     "mega-1500": {
      "rank": 319,
      "score": 80.9,
+     "moveset": [
+      "INCINERATE",
+      "FLAME_CHARGE",
+      "SWIFT"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 10,
+     "score": 91.8,
      "moveset": [
       "INCINERATE",
       "FLAME_CHARGE",
@@ -30194,6 +31689,15 @@
       "HEAT_WAVE"
      ]
     },
+    "holiday-1500": {
+     "rank": 140,
+     "score": 81.9,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "DRILL_PECK",
+      "HEAT_WAVE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 183,
      "score": 70.7,
@@ -30263,6 +31767,15 @@
     "mountain-1500": {
      "rank": 116,
      "score": 74.3,
+     "moveset": [
+      "POWDER_SNOW",
+      "WEATHER_BALL_ICE",
+      "BLIZZARD"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 70,
+     "score": 85.7,
      "moveset": [
       "POWDER_SNOW",
       "WEATHER_BALL_ICE",
@@ -30369,6 +31882,15 @@
       "LOW_KICK",
       "SUPER_POWER",
       "FRENZY_PLANT"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 224,
+     "score": 77.3,
+     "moveset": [
+      "LOW_KICK",
+      "FRENZY_PLANT",
+      "SUPER_POWER"
      ]
     },
     "catch-1500": {
@@ -30638,6 +32160,15 @@
       "DAZZLING_GLEAM"
      ]
     },
+    "holiday-1500": {
+     "rank": 220,
+     "score": 77.4,
+     "moveset": [
+      "ACID",
+      "LEAF_BLADE",
+      "DAZZLING_GLEAM"
+     ]
+    },
     "catch-1500": {
      "rank": 322,
      "score": 80.7,
@@ -30743,6 +32274,15 @@
       "DIG"
      ]
     },
+    "holiday-1500": {
+     "rank": 208,
+     "score": 78.1,
+     "moveset": [
+      "TAKE_DOWN",
+      "BODY_SLAM",
+      "TRAILBLAZE"
+     ]
+    },
     "catch-1500": {
      "rank": 413,
      "score": 78.8,
@@ -30800,6 +32340,15 @@
     "mega-1500": {
      "rank": 320,
      "score": 80.9,
+     "moveset": [
+      "PECK",
+      "DRILL_PECK",
+      "ROCK_BLAST"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 177,
+     "score": 80,
      "moveset": [
       "PECK",
       "DRILL_PECK",
@@ -31172,6 +32721,15 @@
       "SEED_BOMB"
      ]
     },
+    "holiday-1500": {
+     "rank": 237,
+     "score": 76.8,
+     "moveset": [
+      "FAIRY_WIND",
+      "SEED_BOMB",
+      "MOONBLAST"
+     ]
+    },
     "catch-1500": {
      "rank": 263,
      "score": 82.1,
@@ -31251,6 +32809,15 @@
       "THUNDER_SHOCK",
       "DISCHARGE",
       "PARABOLIC_CHARGE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 185,
+     "score": 79.5,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "DISCHARGE",
+      "PLAY_ROUGH"
      ]
     },
     "catch-1500": {
@@ -31460,6 +33027,15 @@
       "HIGH_HORSEPOWER"
      ]
     },
+    "holiday-1500": {
+     "rank": 88,
+     "score": 84.6,
+     "moveset": [
+      "POWDER_SNOW",
+      "ICICLE_SPEAR",
+      "HIGH_HORSEPOWER"
+     ]
+    },
     "catch-1500": {
      "rank": 335,
      "score": 80.4,
@@ -31601,6 +33177,15 @@
       "FOUL_PLAY"
      ]
     },
+    "holiday-1500": {
+     "rank": 136,
+     "score": 82.1,
+     "moveset": [
+      "PECK",
+      "DRILL_PECK",
+      "FOUL_PLAY"
+     ]
+    },
     "euic2027-1500": {
      "rank": 188,
      "score": 69.5,
@@ -31703,6 +33288,15 @@
       "SHADOW_BALL"
      ]
     },
+    "holiday-1500": {
+     "rank": 292,
+     "score": 73.7,
+     "moveset": [
+      "ASTONISH",
+      "CHILLING_WATER",
+      "SHADOW_BALL"
+     ]
+    },
     "catch-1500": {
      "rank": 439,
      "score": 78.3,
@@ -31780,6 +33374,15 @@
      "score": 82.2,
      "moveset": [
       "GUST",
+      "FLY",
+      "BLAZE_KICK"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 153,
+     "score": 81.4,
+     "moveset": [
+      "WING_ATTACK",
       "FLY",
       "BLAZE_KICK"
      ]
@@ -31889,6 +33492,15 @@
       "FUSION_BOLT"
      ]
     },
+    "holiday-1500": {
+     "rank": 210,
+     "score": 78,
+     "moveset": [
+      "DRAGON_BREATH",
+      "FUSION_BOLT",
+      "CRUNCH"
+     ]
+    },
     "euic2027-1500": {
      "rank": 96,
      "score": 79.7,
@@ -31958,6 +33570,15 @@
     "mountain-1500": {
      "rank": 139,
      "score": 72.2,
+     "moveset": [
+      "POWDER_SNOW",
+      "WEATHER_BALL_ICE",
+      "THUNDERBOLT"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 84,
+     "score": 84.7,
      "moveset": [
       "POWDER_SNOW",
       "WEATHER_BALL_ICE",
@@ -32039,6 +33660,15 @@
       "FLY"
      ]
     },
+    "holiday-1500": {
+     "rank": 156,
+     "score": 81.2,
+     "moveset": [
+      "PECK",
+      "HEAT_WAVE",
+      "FLY"
+     ]
+    },
     "catch-1500": {
      "rank": 348,
      "score": 80.1,
@@ -32096,6 +33726,15 @@
     "mega-1500": {
      "rank": 381,
      "score": 79.5,
+     "moveset": [
+      "EMBER",
+      "HEAT_WAVE",
+      "ENERGY_BALL"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 126,
+     "score": 82.6,
      "moveset": [
       "EMBER",
       "HEAT_WAVE",
@@ -32312,6 +33951,15 @@
       "EARTH_POWER"
      ]
     },
+    "holiday-1500": {
+     "rank": 364,
+     "score": 68.4,
+     "moveset": [
+      "MUD_SLAP",
+      "SEED_BOMB",
+      "EARTH_POWER"
+     ]
+    },
     "catch-1500": {
      "rank": 386,
      "score": 79.3,
@@ -32504,6 +34152,15 @@
       "SLUDGE"
      ]
     },
+    "holiday-1500": {
+     "rank": 234,
+     "score": 76.9,
+     "moveset": [
+      "VINE_WHIP",
+      "FRENZY_PLANT",
+      "SLUDGE"
+     ]
+    },
     "catch-1500": {
      "rank": 363,
      "score": 79.8,
@@ -32564,6 +34221,15 @@
     "mountain-1500": {
      "rank": 93,
      "score": 76.6,
+     "moveset": [
+      "POWDER_SNOW",
+      "AVALANCHE",
+      "BODY_SLAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 97,
+     "score": 84.1,
      "moveset": [
       "POWDER_SNOW",
       "AVALANCHE",
@@ -32669,6 +34335,15 @@
       "ICY_WIND"
      ]
     },
+    "holiday-1500": {
+     "rank": 351,
+     "score": 69.1,
+     "moveset": [
+      "ASTONISH",
+      "ICY_WIND",
+      "SHADOW_BALL"
+     ]
+    },
     "catch-1500": {
      "rank": 451,
      "score": 78.1,
@@ -32742,6 +34417,15 @@
       "VOLT_SWITCH",
       "PSYCHIC_FANGS",
       "LUNGE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 115,
+     "score": 83,
+     "moveset": [
+      "VOLT_SWITCH",
+      "LUNGE",
+      "PSYCHIC_FANGS"
      ]
     },
     "euic2027-1500": {
@@ -32945,6 +34629,15 @@
       "SWIFT"
      ]
     },
+    "holiday-1500": {
+     "rank": 102,
+     "score": 83.8,
+     "moveset": [
+      "SHADOW_CLAW",
+      "CLOSE_COMBAT",
+      "SWIFT"
+     ]
+    },
     "catch-1500": {
      "rank": 368,
      "score": 79.7,
@@ -33101,6 +34794,15 @@
       "TRAILBLAZE"
      ]
     },
+    "holiday-1500": {
+     "rank": 206,
+     "score": 78.2,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "DISCHARGE",
+      "TRAILBLAZE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 97,
      "score": 79.6,
@@ -33212,6 +34914,15 @@
     "mountain-1500": {
      "rank": 91,
      "score": 77.3,
+     "moveset": [
+      "WING_ATTACK",
+      "NIGHT_SLASH",
+      "ACROBATICS"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 219,
+     "score": 77.5,
      "moveset": [
       "WING_ATTACK",
       "NIGHT_SLASH",
@@ -33423,6 +35134,15 @@
       "SHADOW_CLAW",
       "BRUTAL_SWING",
       "SHADOW_BALL"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 216,
+     "score": 77.6,
+     "moveset": [
+      "SHADOW_CLAW",
+      "POWER_WHIP",
+      "BRUTAL_SWING"
      ]
     },
     "catch-1500": {
@@ -33683,6 +35403,15 @@
       "SHADOW_BALL"
      ]
     },
+    "holiday-1500": {
+     "rank": 46,
+     "score": 87.6,
+     "moveset": [
+      "INCINERATE",
+      "MIND_BLOWN",
+      "SHADOW_BALL"
+     ]
+    },
     "catch-1500": {
      "rank": 393,
      "score": 79,
@@ -33774,6 +35503,15 @@
       "DRAGON_BREATH",
       "AQUA_TAIL",
       "CRUNCH"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 260,
+     "score": 75.3,
+     "moveset": [
+      "DRAGON_BREATH",
+      "AQUA_TAIL",
+      "TWISTER"
      ]
     },
     "catch-1500": {
@@ -34367,6 +36105,15 @@
       "WRAP"
      ]
     },
+    "holiday-1500": {
+     "rank": 297,
+     "score": 73.4,
+     "moveset": [
+      "VINE_WHIP",
+      "GRASS_KNOT",
+      "WRAP"
+     ]
+    },
     "catch-1500": {
      "rank": 406,
      "score": 78.9,
@@ -34583,6 +36330,15 @@
       "ICE_PUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 122,
+     "score": 82.7,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "ICE_PUNCH",
+      "WILD_CHARGE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 155,
      "score": 74.9,
@@ -34665,6 +36421,15 @@
       "WING_ATTACK",
       "AIR_CUTTER",
       "POISON_FANG"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 218,
+     "score": 77.6,
+     "moveset": [
+      "WING_ATTACK",
+      "POISON_FANG",
+      "SHADOW_BALL"
      ]
     },
     "euic2027-1500": {
@@ -34967,6 +36732,15 @@
       "HEAT_WAVE"
      ]
     },
+    "holiday-1500": {
+     "rank": 205,
+     "score": 78.3,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "DRILL_PECK",
+      "HEAT_WAVE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 195,
      "score": 68.8,
@@ -35067,6 +36841,15 @@
       "PSYCHO_CUT",
       "AURA_SPHERE",
       "TRAILBLAZE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 209,
+     "score": 78,
+     "moveset": [
+      "PSYCHO_CUT",
+      "ENERGY_BALL",
+      "AURA_SPHERE"
      ]
     },
     "catch-1500": {
@@ -35171,6 +36954,15 @@
       "DYNAMIC_PUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 231,
+     "score": 77,
+     "moveset": [
+      "MUD_SLAP",
+      "SHADOW_PUNCH",
+      "DYNAMIC_PUNCH"
+     ]
+    },
     "catch-1500": {
      "rank": 445,
      "score": 78.2,
@@ -35222,6 +37014,15 @@
     "mega-1500": {
      "rank": 390,
      "score": 79.3,
+     "moveset": [
+      "ROLLOUT",
+      "DYNAMIC_PUNCH",
+      "ACROBATICS"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 233,
+     "score": 76.9,
      "moveset": [
       "ROLLOUT",
       "DYNAMIC_PUNCH",
@@ -35372,6 +37173,15 @@
       "SHADOW_BALL"
      ]
     },
+    "holiday-1500": {
+     "rank": 340,
+     "score": 69.8,
+     "moveset": [
+      "HEX",
+      "ICY_WIND",
+      "SHADOW_BALL"
+     ]
+    },
     "catch-1500": {
      "rank": 432,
      "score": 78.4,
@@ -35445,6 +37255,15 @@
       "CONFUSION",
       "PSYCHIC_FANGS",
       "MIRROR_COAT"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 155,
+     "score": 81.3,
+     "moveset": [
+      "CONFUSION",
+      "PSYCHIC_FANGS",
+      "TRAILBLAZE"
      ]
     },
     "little-500": {
@@ -35720,6 +37539,15 @@
       "EARTHQUAKE"
      ]
     },
+    "holiday-1500": {
+     "rank": 329,
+     "score": 70.8,
+     "moveset": [
+      "VINE_WHIP",
+      "FRENZY_PLANT",
+      "EARTHQUAKE"
+     ]
+    },
     "catch-1500": {
      "rank": 434,
      "score": 78.4,
@@ -35930,6 +37758,15 @@
       "SHADOW_BALL"
      ]
     },
+    "holiday-1500": {
+     "rank": 306,
+     "score": 72.5,
+     "moveset": [
+      "GUST",
+      "AIR_CUTTER",
+      "POISON_FANG"
+     ]
+    },
     "euic2027-1500": {
      "rank": 231,
      "score": 63.4,
@@ -36071,6 +37908,15 @@
     "mountain-1500": {
      "rank": 191,
      "score": 68.1,
+     "moveset": [
+      "VOLT_SWITCH",
+      "MAGNET_BOMB",
+      "DISCHARGE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 127,
+     "score": 82.6,
      "moveset": [
       "VOLT_SWITCH",
       "MAGNET_BOMB",
@@ -36245,6 +38091,15 @@
       "ENERGY_BALL"
      ]
     },
+    "holiday-1500": {
+     "rank": 150,
+     "score": 81.5,
+     "moveset": [
+      "EMBER",
+      "HEAT_WAVE",
+      "ENERGY_BALL"
+     ]
+    },
     "catch-1500": {
      "rank": 446,
      "score": 78.2,
@@ -36305,6 +38160,15 @@
     "mountain-1500": {
      "rank": 129,
      "score": 72.9,
+     "moveset": [
+      "ACID",
+      "GRASS_KNOT",
+      "ANCIENT_POWER"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 203,
+     "score": 78.3,
      "moveset": [
       "ACID",
       "GRASS_KNOT",
@@ -36503,6 +38367,15 @@
       "AERIAL_ACE"
      ]
     },
+    "holiday-1500": {
+     "rank": 288,
+     "score": 73.9,
+     "moveset": [
+      "VINE_WHIP",
+      "FRENZY_PLANT",
+      "AERIAL_ACE"
+     ]
+    },
     "catch-1500": {
      "rank": 441,
      "score": 78.3,
@@ -36686,6 +38559,15 @@
       "BRUTAL_SWING"
      ]
     },
+    "holiday-1500": {
+     "rank": 113,
+     "score": 83.3,
+     "moveset": [
+      "DRAGON_BREATH",
+      "ROCK_SLIDE",
+      "BRUTAL_SWING"
+     ]
+    },
     "euic2027-1500": {
      "rank": 75,
      "score": 81.6,
@@ -36782,6 +38664,15 @@
       "DIG"
      ]
     },
+    "holiday-1500": {
+     "rank": 145,
+     "score": 81.6,
+     "moveset": [
+      "VOLT_SWITCH",
+      "PSYCHIC_FANGS",
+      "DIG"
+     ]
+    },
     "euic2027-1500": {
      "rank": 19,
      "score": 87.3,
@@ -36870,6 +38761,15 @@
       "WING_ATTACK",
       "AIR_CUTTER",
       "POISON_FANG"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 253,
+     "score": 75.7,
+     "moveset": [
+      "WING_ATTACK",
+      "POISON_FANG",
+      "SHADOW_BALL"
      ]
     },
     "euic2027-1500": {
@@ -36974,6 +38874,15 @@
       "SUPER_POWER"
      ]
     },
+    "holiday-1500": {
+     "rank": 245,
+     "score": 76.2,
+     "moveset": [
+      "DRAGON_BREATH",
+      "THUNDER_PUNCH",
+      "SUPER_POWER"
+     ]
+    },
     "catch-1500": {
      "rank": 462,
      "score": 77.9,
@@ -37053,6 +38962,15 @@
       "VOLT_SWITCH",
       "FOUL_PLAY",
       "DISCHARGE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 179,
+     "score": 79.9,
+     "moveset": [
+      "VOLT_SWITCH",
+      "DISCHARGE",
+      "FOUL_PLAY"
      ]
     },
     "euic2027-1500": {
@@ -37154,6 +39072,15 @@
       "MAGNET_BOMB"
      ]
     },
+    "holiday-1500": {
+     "rank": 139,
+     "score": 81.9,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "DISCHARGE",
+      "MAGNET_BOMB"
+     ]
+    },
     "catch-1500": {
      "rank": 429,
      "score": 78.5,
@@ -37241,6 +39168,15 @@
     "mega-2500": {
      "rank": 471,
      "score": 75,
+     "moveset": [
+      "GUST",
+      "AQUA_JET",
+      "FLY"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 271,
+     "score": 74.6,
      "moveset": [
       "GUST",
       "AQUA_JET",
@@ -37344,6 +39280,15 @@
       "LOW_KICK",
       "SUPER_POWER",
       "FRENZY_PLANT"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 242,
+     "score": 76.4,
+     "moveset": [
+      "LOW_KICK",
+      "FRENZY_PLANT",
+      "SUPER_POWER"
      ]
     },
     "catch-1500": {
@@ -37928,6 +39873,15 @@
       "ICY_WIND"
      ]
     },
+    "holiday-1500": {
+     "rank": 53,
+     "score": 87,
+     "moveset": [
+      "POWDER_SNOW",
+      "ROCK_SLIDE",
+      "ICY_WIND"
+     ]
+    },
     "euic2027-1500": {
      "rank": 106,
      "score": 78.7,
@@ -38016,6 +39970,15 @@
       "CONFUSION",
       "PSYCHIC_FANGS",
       "MIRROR_COAT"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 176,
+     "score": 80,
+     "moveset": [
+      "CONFUSION",
+      "PSYCHIC_FANGS",
+      "TRAILBLAZE"
      ]
     },
     "little-500": {
@@ -38306,6 +40269,15 @@
       "SHADOW_BALL"
      ]
     },
+    "holiday-1500": {
+     "rank": 118,
+     "score": 82.9,
+     "moveset": [
+      "INCINERATE",
+      "TORCH_SONG",
+      "SHADOW_BALL"
+     ]
+    },
     "catch-1500": {
      "rank": 481,
      "score": 77.6,
@@ -38363,6 +40335,15 @@
     "mega-1500": {
      "rank": 449,
      "score": 78.3,
+     "moveset": [
+      "SUCKER_PUNCH",
+      "ICY_WIND",
+      "ROCK_TOMB"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 77,
+     "score": 85.4,
      "moveset": [
       "SUCKER_PUNCH",
       "ICY_WIND",
@@ -38543,6 +40524,15 @@
       "MYSTICAL_FIRE"
      ]
     },
+    "holiday-1500": {
+     "rank": 254,
+     "score": 75.7,
+     "moveset": [
+      "PSYWAVE",
+      "SHADOW_BALL",
+      "MYSTICAL_FIRE"
+     ]
+    },
     "catch-1500": {
      "rank": 524,
      "score": 76.4,
@@ -38687,6 +40677,15 @@
       "FOUL_PLAY"
      ]
     },
+    "holiday-1500": {
+     "rank": 319,
+     "score": 71.4,
+     "moveset": [
+      "ASTONISH",
+      "GRASS_KNOT",
+      "FOUL_PLAY"
+     ]
+    },
     "little-500": {
      "rank": 124,
      "score": 78.7,
@@ -38769,6 +40768,15 @@
       "BITE",
       "CRUNCH",
       "HYPER_FANG"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 105,
+     "score": 83.7,
+     "moveset": [
+      "BITE",
+      "CRUNCH",
+      "RETURN"
      ]
     },
     "euic2027-1500": {
@@ -38867,6 +40875,15 @@
     "mega-10000": {
      "rank": 290,
      "score": 46.5,
+     "moveset": [
+      "POISON_STING",
+      "WEATHER_BALL_FIRE",
+      "LEAF_STORM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 214,
+     "score": 77.7,
      "moveset": [
       "POISON_STING",
       "WEATHER_BALL_FIRE",
@@ -39149,6 +41166,15 @@
       "GRASS_KNOT"
      ]
     },
+    "holiday-1500": {
+     "rank": 232,
+     "score": 76.9,
+     "moveset": [
+      "TAKE_DOWN",
+      "DARK_PULSE",
+      "GRASS_KNOT"
+     ]
+    },
     "catch-1500": {
      "rank": 504,
      "score": 76.9,
@@ -39221,6 +41247,15 @@
     "mountain-1500": {
      "rank": 186,
      "score": 68.6,
+     "moveset": [
+      "POWDER_SNOW",
+      "WEATHER_BALL_ICE",
+      "THUNDERBOLT"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 119,
+     "score": 82.8,
      "moveset": [
       "POWDER_SNOW",
       "WEATHER_BALL_ICE",
@@ -39359,6 +41394,15 @@
       "AIR_CUTTER"
      ]
     },
+    "holiday-1500": {
+     "rank": 290,
+     "score": 73.8,
+     "moveset": [
+      "FURY_CUTTER",
+      "LEAF_BLADE",
+      "AIR_CUTTER"
+     ]
+    },
     "catch-1500": {
      "rank": 374,
      "score": 79.5,
@@ -39434,6 +41478,15 @@
     "mega-2500": {
      "rank": 291,
      "score": 80.2,
+     "moveset": [
+      "SHADOW_CLAW",
+      "SHADOW_PUNCH",
+      "DARK_PULSE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 223,
+     "score": 77.4,
      "moveset": [
       "SHADOW_CLAW",
       "SHADOW_PUNCH",
@@ -39626,6 +41679,15 @@
       "SEED_BOMB"
      ]
     },
+    "holiday-1500": {
+     "rank": 279,
+     "score": 74.3,
+     "moveset": [
+      "ASTONISH",
+      "MOONBLAST",
+      "SEED_BOMB"
+     ]
+    },
     "catch-1500": {
      "rank": 379,
      "score": 79.4,
@@ -39713,6 +41775,15 @@
       "DISCHARGE"
      ]
     },
+    "holiday-1500": {
+     "rank": 187,
+     "score": 79.3,
+     "moveset": [
+      "VOLT_SWITCH",
+      "DISCHARGE",
+      "X_SCISSOR"
+     ]
+    },
     "euic2027-1500": {
      "rank": 82,
      "score": 80.9,
@@ -39785,6 +41856,15 @@
     "mega-1500": {
      "rank": 514,
      "score": 76.8,
+     "moveset": [
+      "HEX",
+      "NIGHT_SHADE",
+      "ICE_BEAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 342,
+     "score": 69.8,
      "moveset": [
       "HEX",
       "NIGHT_SHADE",
@@ -39896,6 +41976,15 @@
     "mountain-1500": {
      "rank": 237,
      "score": 62.5,
+     "moveset": [
+      "VOLT_SWITCH",
+      "ROCK_SLIDE",
+      "WILD_CHARGE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 82,
+     "score": 84.8,
      "moveset": [
       "VOLT_SWITCH",
       "ROCK_SLIDE",
@@ -40058,6 +42147,15 @@
     "mega-2500": {
      "rank": 678,
      "score": 68,
+     "moveset": [
+      "PECK",
+      "BRAVE_BIRD",
+      "FLY"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 264,
+     "score": 74.9,
      "moveset": [
       "PECK",
       "BRAVE_BIRD",
@@ -40385,6 +42483,15 @@
       "DISCHARGE"
      ]
     },
+    "holiday-1500": {
+     "rank": 172,
+     "score": 80.3,
+     "moveset": [
+      "VOLT_SWITCH",
+      "DISCHARGE",
+      "FOUL_PLAY"
+     ]
+    },
     "euic2027-1500": {
      "rank": 124,
      "score": 76.9,
@@ -40607,6 +42714,15 @@
       "DYNAMIC_PUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 270,
+     "score": 74.6,
+     "moveset": [
+      "MUD_SLAP",
+      "SHADOW_PUNCH",
+      "DYNAMIC_PUNCH"
+     ]
+    },
     "catch-1500": {
      "rank": 514,
      "score": 76.6,
@@ -40769,6 +42885,15 @@
     "mega-10000": {
      "rank": 342,
      "score": 41.5,
+     "moveset": [
+      "LOW_KICK",
+      "BRICK_BREAK",
+      "CRUNCH"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 107,
+     "score": 83.6,
      "moveset": [
       "LOW_KICK",
       "BRICK_BREAK",
@@ -41246,6 +43371,15 @@
       "FLY"
      ]
     },
+    "holiday-1500": {
+     "rank": 305,
+     "score": 72.8,
+     "moveset": [
+      "DRAGON_TAIL",
+      "FLY",
+      "BRUTAL_SWING"
+     ]
+    },
     "catch-1500": {
      "rank": 487,
      "score": 77.4,
@@ -41402,6 +43536,15 @@
       "FLY"
      ]
     },
+    "holiday-1500": {
+     "rank": 284,
+     "score": 74.1,
+     "moveset": [
+      "GUST",
+      "AQUA_JET",
+      "FLY"
+     ]
+    },
     "catch-1500": {
      "rank": 464,
      "score": 77.9,
@@ -41477,6 +43620,15 @@
     "mega-2500": {
      "rank": 522,
      "score": 73.7,
+     "moveset": [
+      "FURY_CUTTER",
+      "X_SCISSOR",
+      "POWER_GEM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 244,
+     "score": 76.3,
      "moveset": [
       "FURY_CUTTER",
       "X_SCISSOR",
@@ -41573,6 +43725,15 @@
     "mountain-1500": {
      "rank": 230,
      "score": 63,
+     "moveset": [
+      "VOLT_SWITCH",
+      "ROCK_SLIDE",
+      "EARTH_POWER"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 106,
+     "score": 83.6,
      "moveset": [
       "VOLT_SWITCH",
       "ROCK_SLIDE",
@@ -41753,6 +43914,15 @@
       "BLAZE_KICK"
      ]
     },
+    "holiday-1500": {
+     "rank": 186,
+     "score": 79.4,
+     "moveset": [
+      "WING_ATTACK",
+      "FLY",
+      "BLAZE_KICK"
+     ]
+    },
     "catch-1500": {
      "rank": 418,
      "score": 78.7,
@@ -41834,6 +44004,15 @@
     "mega-2500": {
      "rank": 907,
      "score": 45.4,
+     "moveset": [
+      "CHARGE_BEAM",
+      "BODY_SLAM",
+      "DISARMING_VOICE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 160,
+     "score": 81.1,
      "moveset": [
       "CHARGE_BEAM",
       "BODY_SLAM",
@@ -41937,6 +44116,15 @@
       "GUST",
       "AIR_CUTTER",
       "SHADOW_BALL"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 293,
+     "score": 73.5,
+     "moveset": [
+      "GUST",
+      "AIR_CUTTER",
+      "POISON_FANG"
      ]
     },
     "euic2027-1500": {
@@ -42110,6 +44298,15 @@
       "BREAKING_SWIPE"
      ]
     },
+    "holiday-1500": {
+     "rank": 251,
+     "score": 75.9,
+     "moveset": [
+      "FURY_CUTTER",
+      "LEAF_BLADE",
+      "BREAKING_SWIPE"
+     ]
+    },
     "catch-1500": {
      "rank": 488,
      "score": 77.4,
@@ -42266,6 +44463,15 @@
     "mega-2500": {
      "rank": 718,
      "score": 65.7,
+     "moveset": [
+      "AIR_SLASH",
+      "LEAF_BLADE",
+      "BRUTAL_SWING"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 327,
+     "score": 70.9,
      "moveset": [
       "AIR_SLASH",
       "LEAF_BLADE",
@@ -42575,6 +44781,15 @@
       "WILD_CHARGE"
      ]
     },
+    "holiday-1500": {
+     "rank": 86,
+     "score": 84.7,
+     "moveset": [
+      "VOLT_SWITCH",
+      "ROCK_SLIDE",
+      "WILD_CHARGE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 107,
      "score": 78.7,
@@ -42681,6 +44896,15 @@
       "THUNDER_SHOCK",
       "WILD_CHARGE",
       "ICE_PUNCH"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 190,
+     "score": 78.8,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "ICE_PUNCH",
+      "WILD_CHARGE"
      ]
     },
     "euic2027-1500": {
@@ -42794,6 +45018,15 @@
       "SACRED_SWORD"
      ]
     },
+    "holiday-1500": {
+     "rank": 236,
+     "score": 76.8,
+     "moveset": [
+      "FURY_CUTTER",
+      "LEAF_BLADE",
+      "SACRED_SWORD"
+     ]
+    },
     "catch-1500": {
      "rank": 479,
      "score": 77.6,
@@ -42900,6 +45133,15 @@
       "MUD_SHOT",
       "EARTH_POWER",
       "ROCK_SLIDE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 313,
+     "score": 71.9,
+     "moveset": [
+      "MUD_SHOT",
+      "ROCK_SLIDE",
+      "EARTH_POWER"
      ]
     },
     "catch-1500": {
@@ -43079,6 +45321,15 @@
     "mountain-1500": {
      "rank": 105,
      "score": 75.4,
+     "moveset": [
+      "ROLLOUT",
+      "AVALANCHE",
+      "SHADOW_BALL"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 104,
+     "score": 83.7,
      "moveset": [
       "ROLLOUT",
       "AVALANCHE",
@@ -43268,6 +45519,15 @@
     "mountain-1500": {
      "rank": 67,
      "score": 80.9,
+     "moveset": [
+      "LOCK_ON",
+      "ICE_BEAM",
+      "THUNDER"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 184,
+     "score": 79.6,
      "moveset": [
       "LOCK_ON",
       "ICE_BEAM",
@@ -43952,6 +46212,15 @@
       "HIGH_HORSEPOWER"
      ]
     },
+    "holiday-1500": {
+     "rank": 158,
+     "score": 81.2,
+     "moveset": [
+      "POWDER_SNOW",
+      "ICICLE_SPEAR",
+      "HIGH_HORSEPOWER"
+     ]
+    },
     "catch-1500": {
      "rank": 499,
      "score": 77.1,
@@ -44141,6 +46410,15 @@
       "SEED_BOMB"
      ]
     },
+    "holiday-1500": {
+     "rank": 298,
+     "score": 73.3,
+     "moveset": [
+      "ASTONISH",
+      "MOONBLAST",
+      "SEED_BOMB"
+     ]
+    },
     "catch-1500": {
      "rank": 471,
      "score": 77.8,
@@ -44226,6 +46504,15 @@
       "THUNDER_SHOCK",
       "BRICK_BREAK",
       "THUNDER_PUNCH"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 199,
+     "score": 78.4,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "THUNDER_PUNCH",
+      "BRICK_BREAK"
      ]
     },
     "euic2027-1500": {
@@ -44345,6 +46632,15 @@
     "mega-1500": {
      "rank": 517,
      "score": 76.8,
+     "moveset": [
+      "VINE_WHIP",
+      "GRASS_KNOT",
+      "WRAP"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 309,
+     "score": 72.1,
      "moveset": [
       "VINE_WHIP",
       "GRASS_KNOT",
@@ -44525,6 +46821,15 @@
       "HEAT_WAVE"
      ]
     },
+    "holiday-1500": {
+     "rank": 96,
+     "score": 84.1,
+     "moveset": [
+      "EMBER",
+      "HEAT_WAVE",
+      "SHADOW_BALL"
+     ]
+    },
     "catch-1500": {
      "rank": 513,
      "score": 76.6,
@@ -44681,6 +46986,15 @@
       "MYSTICAL_FIRE"
      ]
     },
+    "holiday-1500": {
+     "rank": 261,
+     "score": 75.2,
+     "moveset": [
+      "PSYWAVE",
+      "SHADOW_BALL",
+      "MYSTICAL_FIRE"
+     ]
+    },
     "catch-1500": {
      "rank": 589,
      "score": 74.9,
@@ -44784,6 +47098,15 @@
       "LOW_KICK",
       "FLY",
       "BRAVE_BIRD"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 328,
+     "score": 70.9,
+     "moveset": [
+      "LOW_KICK",
+      "FLY",
+      "CLOSE_COMBAT"
      ]
     },
     "catch-1500": {
@@ -44954,6 +47277,15 @@
     "mountain-1500": {
      "rank": 217,
      "score": 64.4,
+     "moveset": [
+      "VOLT_SWITCH",
+      "MAGNET_BOMB",
+      "DISCHARGE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 135,
+     "score": 82.2,
      "moveset": [
       "VOLT_SWITCH",
       "MAGNET_BOMB",
@@ -45170,6 +47502,15 @@
       "EARTH_POWER"
      ]
     },
+    "holiday-1500": {
+     "rank": 91,
+     "score": 84.4,
+     "moveset": [
+      "VOLT_SWITCH",
+      "ROCK_SLIDE",
+      "EARTH_POWER"
+     ]
+    },
     "euic2027-1500": {
      "rank": 72,
      "score": 81.9,
@@ -45254,6 +47595,15 @@
       "FRENZY_PLANT"
      ]
     },
+    "holiday-1500": {
+     "rank": 243,
+     "score": 76.4,
+     "moveset": [
+      "LEAFAGE",
+      "NIGHT_SLASH",
+      "FRENZY_PLANT"
+     ]
+    },
     "catch-1500": {
      "rank": 523,
      "score": 76.4,
@@ -45305,6 +47655,15 @@
     "mega-1500": {
      "rank": 603,
      "score": 74.8,
+     "moveset": [
+      "CONFUSION",
+      "FLY",
+      "PSYCHIC_FANGS"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 338,
+     "score": 70.1,
      "moveset": [
       "CONFUSION",
       "FLY",
@@ -45614,6 +47973,15 @@
       "EARTH_POWER"
      ]
     },
+    "holiday-1500": {
+     "rank": 325,
+     "score": 71,
+     "moveset": [
+      "MUD_SHOT",
+      "ROCK_SLIDE",
+      "EARTH_POWER"
+     ]
+    },
     "catch-1500": {
      "rank": 559,
      "score": 75.7,
@@ -45692,6 +48060,15 @@
     "mountain-1500": {
      "rank": 253,
      "score": 59.6,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "FELL_STINGER",
+      "WILD_CHARGE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 57,
+     "score": 86.9,
      "moveset": [
       "THUNDER_SHOCK",
       "FELL_STINGER",
@@ -45785,6 +48162,15 @@
     "mega-10000": {
      "rank": 369,
      "score": 39.4,
+     "moveset": [
+      "SHADOW_CLAW",
+      "CLOSE_COMBAT",
+      "SWIFT"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 130,
+     "score": 82.6,
      "moveset": [
       "SHADOW_CLAW",
       "CLOSE_COMBAT",
@@ -46112,6 +48498,15 @@
       "FOUL_PLAY"
      ]
     },
+    "holiday-1500": {
+     "rank": 344,
+     "score": 69.8,
+     "moveset": [
+      "ASTONISH",
+      "GRASS_KNOT",
+      "FOUL_PLAY"
+     ]
+    },
     "little-500": {
      "rank": 170,
      "score": 77,
@@ -46289,6 +48684,15 @@
       "FOUL_PLAY"
      ]
     },
+    "holiday-1500": {
+     "rank": 248,
+     "score": 76.1,
+     "moveset": [
+      "FEINT_ATTACK",
+      "BRAVE_BIRD",
+      "FOUL_PLAY"
+     ]
+    },
     "euic2027-1500": {
      "rank": 247,
      "score": 60,
@@ -46403,6 +48807,15 @@
     "mountain-1500": {
      "rank": 103,
      "score": 75.7,
+     "moveset": [
+      "DRAGON_BREATH",
+      "ROCK_SLIDE",
+      "BRUTAL_SWING"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 174,
+     "score": 80.2,
      "moveset": [
       "DRAGON_BREATH",
       "ROCK_SLIDE",
@@ -46586,6 +48999,15 @@
       "ANCIENT_POWER"
      ]
     },
+    "holiday-1500": {
+     "rank": 195,
+     "score": 78.4,
+     "moveset": [
+      "ACID",
+      "GRASS_KNOT",
+      "ANCIENT_POWER"
+     ]
+    },
     "little-500": {
      "rank": 245,
      "score": 72.6,
@@ -46661,6 +49083,15 @@
     "mountain-1500": {
      "rank": 130,
      "score": 72.9,
+     "moveset": [
+      "POWDER_SNOW",
+      "NIGHT_SLASH",
+      "GYRO_BALL"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 108,
+     "score": 83.6,
      "moveset": [
       "POWDER_SNOW",
       "NIGHT_SLASH",
@@ -46745,6 +49176,15 @@
     "mega-2500": {
      "rank": 426,
      "score": 76.6,
+     "moveset": [
+      "PECK",
+      "PSYSHOCK",
+      "SHADOW_BALL"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 263,
+     "score": 75,
      "moveset": [
       "PECK",
       "PSYSHOCK",
@@ -47450,6 +49890,15 @@
       "SHADOW_BALL"
      ]
     },
+    "holiday-1500": {
+     "rank": 252,
+     "score": 75.9,
+     "moveset": [
+      "SHADOW_CLAW",
+      "SWIFT",
+      "SHADOW_BALL"
+     ]
+    },
     "catch-1500": {
      "rank": 536,
      "score": 76.2,
@@ -47717,6 +50166,15 @@
       "POWER_WHIP"
      ]
     },
+    "holiday-1500": {
+     "rank": 265,
+     "score": 74.9,
+     "moveset": [
+      "VINE_WHIP",
+      "POWER_WHIP",
+      "ROCK_SLIDE"
+     ]
+    },
     "catch-1500": {
      "rank": 570,
      "score": 75.5,
@@ -47786,6 +50244,15 @@
     "mega-2500": {
      "rank": 237,
      "score": 81.6,
+     "moveset": [
+      "VOLT_SWITCH",
+      "DISCHARGE",
+      "LUNGE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 213,
+     "score": 77.8,
      "moveset": [
       "VOLT_SWITCH",
       "DISCHARGE",
@@ -48149,6 +50616,15 @@
       "POWER_WHIP"
      ]
     },
+    "holiday-1500": {
+     "rank": 294,
+     "score": 73.5,
+     "moveset": [
+      "VINE_WHIP",
+      "POWER_WHIP",
+      "ROCK_SLIDE"
+     ]
+    },
     "catch-1500": {
      "rank": 561,
      "score": 75.6,
@@ -48238,6 +50714,15 @@
      "score": 42.1,
      "moveset": [
       "ASTONISH",
+      "FRENZY_PLANT",
+      "SPIRIT_SHACKLE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 333,
+     "score": 70.5,
+     "moveset": [
+      "LEAFAGE",
       "FRENZY_PLANT",
       "SPIRIT_SHACKLE"
      ]
@@ -48518,6 +51003,15 @@
       "GYRO_BALL"
      ]
     },
+    "holiday-1500": {
+     "rank": 121,
+     "score": 82.8,
+     "moveset": [
+      "POWDER_SNOW",
+      "NIGHT_SLASH",
+      "GYRO_BALL"
+     ]
+    },
     "little-500": {
      "rank": 33,
      "score": 85.5,
@@ -48746,6 +51240,15 @@
     "mountain-1500": {
      "rank": 218,
      "score": 64.3,
+     "moveset": [
+      "VOLT_SWITCH",
+      "MAGNET_BOMB",
+      "DISCHARGE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 169,
+     "score": 80.5,
      "moveset": [
       "VOLT_SWITCH",
       "MAGNET_BOMB",
@@ -49097,6 +51600,15 @@
       "ICE_PUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 275,
+     "score": 74.4,
+     "moveset": [
+      "SHADOW_CLAW",
+      "SHADOW_PUNCH",
+      "ICE_PUNCH"
+     ]
+    },
     "euic2027-1500": {
      "rank": 153,
      "score": 75,
@@ -49268,6 +51780,15 @@
     "mega-2500": {
      "rank": 477,
      "score": 74.8,
+     "moveset": [
+      "PECK",
+      "PSYSHOCK",
+      "SHADOW_BALL"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 310,
+     "score": 72.1,
      "moveset": [
       "PECK",
       "PSYSHOCK",
@@ -49703,6 +52224,15 @@
       "BREAKING_SWIPE"
      ]
     },
+    "holiday-1500": {
+     "rank": 316,
+     "score": 71.6,
+     "moveset": [
+      "FURY_CUTTER",
+      "LEAF_BLADE",
+      "BREAKING_SWIPE"
+     ]
+    },
     "catch-1500": {
      "rank": 547,
      "score": 76,
@@ -49976,6 +52506,15 @@
     "mountain-1500": {
      "rank": 83,
      "score": 78.6,
+     "moveset": [
+      "POWDER_SNOW",
+      "ICE_PUNCH",
+      "BRICK_BREAK"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 163,
+     "score": 80.9,
      "moveset": [
       "POWDER_SNOW",
       "ICE_PUNCH",
@@ -50300,6 +52839,15 @@
     "mountain-1500": {
      "rank": 29,
      "score": 86.3,
+     "moveset": [
+      "BULLET_SEED",
+      "POWER_WHIP",
+      "THUNDER"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 301,
+     "score": 72.9,
      "moveset": [
       "BULLET_SEED",
       "POWER_WHIP",
@@ -50891,6 +53439,15 @@
       "AVALANCHE"
      ]
     },
+    "holiday-1500": {
+     "rank": 200,
+     "score": 78.3,
+     "moveset": [
+      "DRAGON_BREATH",
+      "GLAIVE_RUSH",
+      "AVALANCHE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 136,
      "score": 76.2,
@@ -51071,6 +53628,15 @@
     "mega-2500": {
      "rank": 638,
      "score": 69.8,
+     "moveset": [
+      "WING_ATTACK",
+      "SKY_ATTACK",
+      "SHADOW_BALL"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 308,
+     "score": 72.1,
      "moveset": [
       "WING_ATTACK",
       "SKY_ATTACK",
@@ -51446,6 +54012,15 @@
       "OMINOUS_WIND"
      ]
     },
+    "holiday-1500": {
+     "rank": 384,
+     "score": 66.6,
+     "moveset": [
+      "DRAGON_TAIL",
+      "OMINOUS_WIND",
+      "SHADOW_BALL"
+     ]
+    },
     "catch-1500": {
      "rank": 640,
      "score": 73.7,
@@ -51497,6 +54072,15 @@
     "mega-1500": {
      "rank": 630,
      "score": 74.1,
+     "moveset": [
+      "LOW_KICK",
+      "ENERGY_BALL",
+      "BODY_SLAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 337,
+     "score": 70.1,
      "moveset": [
       "LOW_KICK",
       "ENERGY_BALL",
@@ -51686,6 +54270,15 @@
       "SAND_TOMB"
      ]
     },
+    "holiday-1500": {
+     "rank": 413,
+     "score": 64.2,
+     "moveset": [
+      "MUD_SLAP",
+      "FRENZY_PLANT",
+      "SAND_TOMB"
+     ]
+    },
     "catch-1500": {
      "rank": 601,
      "score": 74.7,
@@ -51783,6 +54376,15 @@
       "VOLT_SWITCH",
       "DISCHARGE",
       "X_SCISSOR"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 239,
+     "score": 76.7,
+     "moveset": [
+      "VOLT_SWITCH",
+      "X_SCISSOR",
+      "FLY"
      ]
     },
     "euic2027-1500": {
@@ -52559,6 +55161,15 @@
       "THUNDERBOLT"
      ]
     },
+    "holiday-1500": {
+     "rank": 315,
+     "score": 71.6,
+     "moveset": [
+      "TAKE_DOWN",
+      "DIG",
+      "THUNDERBOLT"
+     ]
+    },
     "catch-1500": {
      "rank": 654,
      "score": 73.5,
@@ -53189,6 +55800,15 @@
       "THUNDERBOLT"
      ]
     },
+    "holiday-1500": {
+     "rank": 125,
+     "score": 82.6,
+     "moveset": [
+      "VOLT_SWITCH",
+      "ROCK_SLIDE",
+      "THUNDERBOLT"
+     ]
+    },
     "euic2027-1500": {
      "rank": 151,
      "score": 75.2,
@@ -53477,6 +56097,15 @@
       "X_SCISSOR"
      ]
     },
+    "holiday-1500": {
+     "rank": 331,
+     "score": 70.6,
+     "moveset": [
+      "SHADOW_CLAW",
+      "LEAF_BLADE",
+      "X_SCISSOR"
+     ]
+    },
     "catch-1500": {
      "rank": 577,
      "score": 75.3,
@@ -53534,6 +56163,15 @@
     "mega-1500": {
      "rank": 662,
      "score": 73.5,
+     "moveset": [
+      "ASTONISH",
+      "GRASS_KNOT",
+      "FOUL_PLAY"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 355,
+     "score": 68.9,
      "moveset": [
       "ASTONISH",
       "GRASS_KNOT",
@@ -53679,6 +56317,15 @@
       "DRAGON_BREATH",
       "FLY",
       "SEED_BOMB"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 326,
+     "score": 70.9,
+     "moveset": [
+      "DRAGON_BREATH",
+      "SEED_BOMB",
+      "DRAGON_PULSE"
      ]
     },
     "catch-1500": {
@@ -53948,6 +56595,15 @@
       "EARTH_POWER"
      ]
     },
+    "holiday-1500": {
+     "rank": 420,
+     "score": 63.5,
+     "moveset": [
+      "DRAGON_TAIL",
+      "FLY",
+      "EARTH_POWER"
+     ]
+    },
     "catch-1500": {
      "rank": 649,
      "score": 73.6,
@@ -54008,6 +56664,15 @@
     "mountain-1500": {
      "rank": 136,
      "score": 72.4,
+     "moveset": [
+      "ASTONISH",
+      "SHADOW_PUNCH",
+      "BRICK_BREAK"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 247,
+     "score": 76.1,
      "moveset": [
       "ASTONISH",
       "SHADOW_PUNCH",
@@ -54239,6 +56904,15 @@
     "mega-1500": {
      "rank": 670,
      "score": 73.4,
+     "moveset": [
+      "LOW_KICK",
+      "ENERGY_BALL",
+      "BODY_SLAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 345,
+     "score": 69.8,
      "moveset": [
       "LOW_KICK",
       "ENERGY_BALL",
@@ -54515,6 +57189,15 @@
       "STOMP"
      ]
     },
+    "holiday-1500": {
+     "rank": 262,
+     "score": 75,
+     "moveset": [
+      "LOW_KICK",
+      "SUPER_POWER",
+      "STOMP"
+     ]
+    },
     "catch-1500": {
      "rank": 686,
      "score": 72.8,
@@ -54596,6 +57279,15 @@
       "OUTRAGE"
      ]
     },
+    "holiday-1500": {
+     "rank": 346,
+     "score": 69.6,
+     "moveset": [
+      "DRAGON_TAIL",
+      "SEED_BOMB",
+      "OUTRAGE"
+     ]
+    },
     "catch-1500": {
      "rank": 639,
      "score": 73.7,
@@ -54671,6 +57363,15 @@
     "mega-2500": {
      "rank": 340,
      "score": 79,
+     "moveset": [
+      "VOLT_SWITCH",
+      "DISCHARGE",
+      "LUNGE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 241,
+     "score": 76.5,
      "moveset": [
       "VOLT_SWITCH",
       "DISCHARGE",
@@ -55013,6 +57714,15 @@
       "EARTHQUAKE"
      ]
     },
+    "holiday-1500": {
+     "rank": 385,
+     "score": 66.3,
+     "moveset": [
+      "VINE_WHIP",
+      "FRENZY_PLANT",
+      "EARTHQUAKE"
+     ]
+    },
     "catch-1500": {
      "rank": 661,
      "score": 73.4,
@@ -55110,6 +57820,15 @@
       "THUNDER_SHOCK",
       "CRUNCH",
       "THUNDER"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 280,
+     "score": 74.3,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "THUNDER_PUNCH",
+      "BRICK_BREAK"
      ]
     },
     "euic2027-1500": {
@@ -55598,6 +58317,15 @@
       "DARK_PULSE"
      ]
     },
+    "holiday-1500": {
+     "rank": 302,
+     "score": 72.9,
+     "moveset": [
+      "SHADOW_CLAW",
+      "SHADOW_PUNCH",
+      "DARK_PULSE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 134,
      "score": 76.3,
@@ -55688,6 +58416,15 @@
     "mega-2500": {
      "rank": 527,
      "score": 73.6,
+     "moveset": [
+      "LOW_KICK",
+      "WILD_CHARGE",
+      "DISCHARGE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 194,
+     "score": 78.6,
      "moveset": [
       "LOW_KICK",
       "WILD_CHARGE",
@@ -55853,6 +58590,15 @@
       "THUNDER"
      ]
     },
+    "holiday-1500": {
+     "rank": 352,
+     "score": 69.1,
+     "moveset": [
+      "BULLET_SEED",
+      "POWER_WHIP",
+      "THUNDER"
+     ]
+    },
     "catch-1500": {
      "rank": 724,
      "score": 71.9,
@@ -55988,6 +58734,15 @@
     "mountain-1500": {
      "rank": 259,
      "score": 58.2,
+     "moveset": [
+      "VOLT_SWITCH",
+      "ROCK_SLIDE",
+      "THUNDERBOLT"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 149,
+     "score": 81.5,
      "moveset": [
       "VOLT_SWITCH",
       "ROCK_SLIDE",
@@ -56138,6 +58893,15 @@
     "mega-2500": {
      "rank": 489,
      "score": 74.4,
+     "moveset": [
+      "FURY_CUTTER",
+      "NIGHT_SLASH",
+      "X_SCISSOR"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 267,
+     "score": 74.8,
      "moveset": [
       "FURY_CUTTER",
       "NIGHT_SLASH",
@@ -56819,6 +59583,15 @@
       "STOMP"
      ]
     },
+    "holiday-1500": {
+     "rank": 272,
+     "score": 74.5,
+     "moveset": [
+      "LOW_KICK",
+      "SUPER_POWER",
+      "STOMP"
+     ]
+    },
     "catch-1500": {
      "rank": 711,
      "score": 72.1,
@@ -56978,6 +59751,15 @@
     "mega-10000": {
      "rank": 155,
      "score": 60.3,
+     "moveset": [
+      "DRAGON_TAIL",
+      "BREAKING_SWIPE",
+      "DRAGON_ASCENT"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 396,
+     "score": 65.6,
      "moveset": [
       "DRAGON_TAIL",
       "BREAKING_SWIPE",
@@ -57350,6 +60132,15 @@
       "SHADOW_BALL"
      ]
     },
+    "holiday-1500": {
+     "rank": 217,
+     "score": 77.6,
+     "moveset": [
+      "ROLLOUT",
+      "AVALANCHE",
+      "SHADOW_BALL"
+     ]
+    },
     "euic2027-1500": {
      "rank": 115,
      "score": 77.7,
@@ -57464,6 +60255,15 @@
       "FIRE_PUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 258,
+     "score": 75.4,
+     "moveset": [
+      "EMBER",
+      "SHADOW_BALL",
+      "WILD_CHARGE"
+     ]
+    },
     "catch-1500": {
      "rank": 721,
      "score": 72,
@@ -57535,6 +60335,15 @@
      "score": 53.1,
      "moveset": [
       "ROLLOUT",
+      "SURF",
+      "HYPER_FANG"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 335,
+     "score": 70.3,
+     "moveset": [
+      "TAKE_DOWN",
       "SURF",
       "HYPER_FANG"
      ]
@@ -57637,6 +60446,15 @@
       "AURA_SPHERE",
       "LEAF_STORM"
      ]
+    },
+    "holiday-1500": {
+     "rank": 380,
+     "score": 66.7,
+     "moveset": [
+      "CONFUSION",
+      "AURA_SPHERE",
+      "LEAF_STORM"
+     ]
     }
    },
    "recommended": {
@@ -57706,6 +60524,15 @@
      "score": 59.1,
      "moveset": [
       "ASTONISH",
+      "DARK_PULSE",
+      "SHADOW_SNEAK"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 300,
+     "score": 73,
+     "moveset": [
+      "PSYWAVE",
       "DARK_PULSE",
       "SHADOW_SNEAK"
      ]
@@ -57944,6 +60771,15 @@
       "SAND_TOMB"
      ]
     },
+    "holiday-1500": {
+     "rank": 440,
+     "score": 62,
+     "moveset": [
+      "MUD_SLAP",
+      "FRENZY_PLANT",
+      "SAND_TOMB"
+     ]
+    },
     "catch-1500": {
      "rank": 690,
      "score": 72.8,
@@ -58019,6 +60855,15 @@
     "mega-2500": {
      "rank": 628,
      "score": 70.2,
+     "moveset": [
+      "SNARL",
+      "LEAF_BLADE",
+      "FOUL_PLAY"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 274,
+     "score": 74.5,
      "moveset": [
       "SNARL",
       "LEAF_BLADE",
@@ -58337,6 +61182,15 @@
     "mega-2500": {
      "rank": 301,
      "score": 79.9,
+     "moveset": [
+      "PECK",
+      "BRAVE_BIRD",
+      "DARK_PULSE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 336,
+     "score": 70.2,
      "moveset": [
       "PECK",
       "BRAVE_BIRD",
@@ -58664,6 +61518,15 @@
       "BUG_BUZZ"
      ]
     },
+    "holiday-1500": {
+     "rank": 299,
+     "score": 73.1,
+     "moveset": [
+      "SUCKER_PUNCH",
+      "ENERGY_BALL",
+      "BUG_BUZZ"
+     ]
+    },
     "catch-1500": {
      "rank": 658,
      "score": 73.5,
@@ -58796,6 +61659,15 @@
     "mega-1500": {
      "rank": 705,
      "score": 72.5,
+     "moveset": [
+      "SHADOW_CLAW",
+      "ICE_PUNCH",
+      "SHADOW_BALL"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 286,
+     "score": 73.9,
      "moveset": [
       "SHADOW_CLAW",
       "ICE_PUNCH",
@@ -59010,6 +61882,15 @@
       "CONFUSION",
       "WILD_CHARGE",
       "STOMP"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 296,
+     "score": 73.5,
+     "moveset": [
+      "CONFUSION",
+      "STOMP",
+      "WILD_CHARGE"
      ]
     },
     "catch-1500": {
@@ -59327,6 +62208,15 @@
       "DARK_PULSE"
      ]
     },
+    "holiday-1500": {
+     "rank": 323,
+     "score": 71.1,
+     "moveset": [
+      "PECK",
+      "BRAVE_BIRD",
+      "DARK_PULSE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 243,
      "score": 61.8,
@@ -59624,6 +62514,15 @@
       "SEED_BOMB"
      ]
     },
+    "holiday-1500": {
+     "rank": 330,
+     "score": 70.8,
+     "moveset": [
+      "ACID",
+      "POWER_WHIP",
+      "SEED_BOMB"
+     ]
+    },
     "catch-1500": {
      "rank": 706,
      "score": 72.3,
@@ -59805,6 +62704,15 @@
       "DRAGON_TAIL",
       "AEROBLAST",
       "EARTH_POWER"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 451,
+     "score": 61.2,
+     "moveset": [
+      "DRAGON_TAIL",
+      "EARTH_POWER",
+      "AEROBLAST"
      ]
     },
     "catch-1500": {
@@ -60137,6 +63045,15 @@
       "NIGHT_SLASH"
      ]
     },
+    "holiday-1500": {
+     "rank": 211,
+     "score": 77.9,
+     "moveset": [
+      "ICE_SHARD",
+      "TRIPLE_AXEL",
+      "NIGHT_SLASH"
+     ]
+    },
     "euic2027-1500": {
      "rank": 167,
      "score": 73.5,
@@ -60206,6 +63123,15 @@
     "mountain-1500": {
      "rank": 135,
      "score": 72.5,
+     "moveset": [
+      "ASTONISH",
+      "SHADOW_PUNCH",
+      "BRICK_BREAK"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 281,
+     "score": 74.2,
      "moveset": [
       "ASTONISH",
       "SHADOW_PUNCH",
@@ -60554,6 +63480,15 @@
     "mega-1500": {
      "rank": 682,
      "score": 73,
+     "moveset": [
+      "PECK",
+      "SKY_ATTACK",
+      "PAYBACK"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 407,
+     "score": 64.5,
      "moveset": [
       "PECK",
       "SKY_ATTACK",
@@ -60917,6 +63852,15 @@
       "THUNDER_PUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 277,
+     "score": 74.4,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "WILD_CHARGE",
+      "THUNDER_PUNCH"
+     ]
+    },
     "catch-1500": {
      "rank": 740,
      "score": 71.6,
@@ -61172,6 +64116,15 @@
       "PSYCHIC_FANGS"
      ]
     },
+    "holiday-1500": {
+     "rank": 311,
+     "score": 72,
+     "moveset": [
+      "THUNDER_FANG",
+      "PSYCHIC_FANGS",
+      "WILD_CHARGE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 181,
      "score": 71.1,
@@ -61358,6 +64311,15 @@
       "NIGHT_SLASH"
      ]
     },
+    "holiday-1500": {
+     "rank": 152,
+     "score": 81.5,
+     "moveset": [
+      "SHADOW_CLAW",
+      "CLOSE_COMBAT",
+      "NIGHT_SLASH"
+     ]
+    },
     "catch-1500": {
      "rank": 685,
      "score": 72.9,
@@ -61431,6 +64393,15 @@
       "SUCKER_PUNCH",
       "DARK_PULSE",
       "TRAILBLAZE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 278,
+     "score": 74.3,
+     "moveset": [
+      "SUCKER_PUNCH",
+      "TRAILBLAZE",
+      "DARK_PULSE"
      ]
     },
     "catch-1500": {
@@ -61616,6 +64587,15 @@
       "AERIAL_ACE"
      ]
     },
+    "holiday-1500": {
+     "rank": 347,
+     "score": 69.5,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "ACROBATICS",
+      "AERIAL_ACE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 262,
      "score": 57.1,
@@ -61718,6 +64698,15 @@
       "HEAT_WAVE"
      ]
     },
+    "holiday-1500": {
+     "rank": 318,
+     "score": 71.4,
+     "moveset": [
+      "WING_ATTACK",
+      "FLY",
+      "HEAT_WAVE"
+     ]
+    },
     "catch-1500": {
      "rank": 727,
      "score": 71.9,
@@ -61811,6 +64800,15 @@
       "BRAVE_BIRD"
      ]
     },
+    "holiday-1500": {
+     "rank": 375,
+     "score": 67,
+     "moveset": [
+      "PSYCHO_CUT",
+      "FLY",
+      "BRAVE_BIRD"
+     ]
+    },
     "catch-1500": {
      "rank": 756,
      "score": 71.2,
@@ -61880,6 +64878,15 @@
     "mega-2500": {
      "rank": 840,
      "score": 57.5,
+     "moveset": [
+      "ASTONISH",
+      "DARK_PULSE",
+      "SHADOW_SNEAK"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 334,
+     "score": 70.5,
      "moveset": [
       "ASTONISH",
       "DARK_PULSE",
@@ -62240,6 +65247,15 @@
       "PSYCHIC_FANGS"
      ]
     },
+    "holiday-1500": {
+     "rank": 307,
+     "score": 72.1,
+     "moveset": [
+      "BITE",
+      "SHADOW_BALL",
+      "PSYCHIC_FANGS"
+     ]
+    },
     "catch-1500": {
      "rank": 762,
      "score": 71,
@@ -62336,6 +65352,15 @@
     "mountain-1500": {
      "rank": 107,
      "score": 75,
+     "moveset": [
+      "LOCK_ON",
+      "ICE_BEAM",
+      "THUNDER"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 268,
+     "score": 74.7,
      "moveset": [
       "LOCK_ON",
       "ICE_BEAM",
@@ -62696,6 +65721,15 @@
       "IRON_HEAD"
      ]
     },
+    "holiday-1500": {
+     "rank": 357,
+     "score": 68.8,
+     "moveset": [
+      "AIR_SLASH",
+      "BODY_SLAM",
+      "IRON_HEAD"
+     ]
+    },
     "catch-1500": {
      "rank": 694,
      "score": 72.6,
@@ -62769,6 +65803,15 @@
       "ZEN_HEADBUTT",
       "DAZZLING_GLEAM",
       "PSYCHIC"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 282,
+     "score": 74.1,
+     "moveset": [
+      "ZEN_HEADBUTT",
+      "DAZZLING_GLEAM",
+      "HYPER_BEAM"
      ]
     },
     "catch-1500": {
@@ -62978,6 +66021,15 @@
       "LEAF_TORNADO"
      ]
     },
+    "holiday-1500": {
+     "rank": 373,
+     "score": 67.4,
+     "moveset": [
+      "VINE_WHIP",
+      "FRENZY_PLANT",
+      "LEAF_TORNADO"
+     ]
+    },
     "catch-1500": {
      "rank": 754,
      "score": 71.3,
@@ -63137,6 +66189,15 @@
       "ENERGY_BALL"
      ]
     },
+    "holiday-1500": {
+     "rank": 386,
+     "score": 66.2,
+     "moveset": [
+      "MAGICAL_LEAF",
+      "ANCIENT_POWER",
+      "ENERGY_BALL"
+     ]
+    },
     "catch-1500": {
      "rank": 764,
      "score": 70.9,
@@ -63230,6 +66291,15 @@
     "mega-10000": {
      "rank": 243,
      "score": 50.9,
+     "moveset": [
+      "WING_ATTACK",
+      "FLY",
+      "HEAT_WAVE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 324,
+     "score": 71.1,
      "moveset": [
       "WING_ATTACK",
       "FLY",
@@ -63375,6 +66445,15 @@
       "LOW_KICK",
       "WILD_CHARGE",
       "DISCHARGE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 229,
+     "score": 77.2,
+     "moveset": [
+      "LOW_KICK",
+      "WILD_CHARGE",
+      "FLAME_CHARGE"
      ]
     },
     "euic2027-1500": {
@@ -63785,6 +66864,15 @@
       "DRAGON_CLAW"
      ]
     },
+    "holiday-1500": {
+     "rank": 291,
+     "score": 73.7,
+     "moveset": [
+      "DRAGON_BREATH",
+      "AVALANCHE",
+      "DRAGON_CLAW"
+     ]
+    },
     "euic2027-1500": {
      "rank": 168,
      "score": 73.4,
@@ -63977,6 +67065,15 @@
       "OUTRAGE"
      ]
     },
+    "holiday-1500": {
+     "rank": 376,
+     "score": 67,
+     "moveset": [
+      "DRAGON_TAIL",
+      "SEED_BOMB",
+      "OUTRAGE"
+     ]
+    },
     "catch-1500": {
      "rank": 733,
      "score": 71.7,
@@ -64034,6 +67131,15 @@
     "mega-1500": {
      "rank": 779,
      "score": 70.7,
+     "moveset": [
+      "ASTONISH",
+      "GRASS_KNOT",
+      "FOUL_PLAY"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 374,
+     "score": 67.2,
      "moveset": [
       "ASTONISH",
       "GRASS_KNOT",
@@ -64106,6 +67212,15 @@
       "FLY"
      ]
     },
+    "holiday-1500": {
+     "rank": 360,
+     "score": 68.7,
+     "moveset": [
+      "WING_ATTACK",
+      "BRAVE_BIRD",
+      "FLY"
+     ]
+    },
     "catch-1500": {
      "rank": 715,
      "score": 72.1,
@@ -64163,6 +67278,15 @@
     "mega-1500": {
      "rank": 768,
      "score": 71.1,
+     "moveset": [
+      "ACID",
+      "POWER_WHIP",
+      "SEED_BOMB"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 356,
+     "score": 68.9,
      "moveset": [
       "ACID",
       "POWER_WHIP",
@@ -64277,6 +67401,15 @@
       "POWER_GEM"
      ]
     },
+    "holiday-1500": {
+     "rank": 285,
+     "score": 73.9,
+     "moveset": [
+      "HEX",
+      "SHADOW_BALL",
+      "POWER_GEM"
+     ]
+    },
     "catch-1500": {
      "rank": 775,
      "score": 70.6,
@@ -64328,6 +67461,15 @@
     "mega-1500": {
      "rank": 800,
      "score": 70,
+     "moveset": [
+      "HEX",
+      "SHADOW_BALL",
+      "ICY_WIND"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 452,
+     "score": 61.1,
      "moveset": [
       "HEX",
       "SHADOW_BALL",
@@ -64502,6 +67644,15 @@
       "CROSS_CHOP"
      ]
     },
+    "holiday-1500": {
+     "rank": 225,
+     "score": 77.3,
+     "moveset": [
+      "COUNTER",
+      "CROSS_CHOP",
+      "NIGHT_SLASH"
+     ]
+    },
     "euic2027-1500": {
      "rank": 141,
      "score": 75.9,
@@ -64661,6 +67812,15 @@
       "SKY_ATTACK"
      ]
     },
+    "holiday-1500": {
+     "rank": 322,
+     "score": 71.1,
+     "moveset": [
+      "PECK",
+      "HEAT_WAVE",
+      "SKY_ATTACK"
+     ]
+    },
     "catch-1500": {
      "rank": 731,
      "score": 71.7,
@@ -64730,6 +67890,15 @@
     "mega-2500": {
      "rank": 896,
      "score": 49.5,
+     "moveset": [
+      "BITE",
+      "CRUNCH",
+      "HYPER_FANG"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 238,
+     "score": 76.7,
      "moveset": [
       "BITE",
       "CRUNCH",
@@ -65090,6 +68259,15 @@
       "FOUL_PLAY"
      ]
     },
+    "holiday-1500": {
+     "rank": 304,
+     "score": 72.9,
+     "moveset": [
+      "SNARL",
+      "LEAF_BLADE",
+      "FOUL_PLAY"
+     ]
+    },
     "catch-1500": {
      "rank": 783,
      "score": 70.4,
@@ -65252,6 +68430,15 @@
     "mega-1500": {
      "rank": 735,
      "score": 71.9,
+     "moveset": [
+      "BUG_BITE",
+      "ENERGY_BALL",
+      "SILVER_WIND"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 371,
+     "score": 67.7,
      "moveset": [
       "BUG_BITE",
       "ENERGY_BALL",
@@ -65555,6 +68742,15 @@
       "HYPER_FANG"
      ]
     },
+    "holiday-1500": {
+     "rank": 321,
+     "score": 71.1,
+     "moveset": [
+      "TAKE_DOWN",
+      "SURF",
+      "HYPER_FANG"
+     ]
+    },
     "catch-1500": {
      "rank": 786,
      "score": 70.3,
@@ -65612,6 +68808,15 @@
     "mega-1500": {
      "rank": 759,
      "score": 71.3,
+     "moveset": [
+      "PECK",
+      "SKY_ATTACK",
+      "PAYBACK"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 434,
+     "score": 62.3,
      "moveset": [
       "PECK",
       "SKY_ATTACK",
@@ -65693,6 +68898,15 @@
     "mega-2500": {
      "rank": 496,
      "score": 74.2,
+     "moveset": [
+      "VOLT_SWITCH",
+      "THUNDER_CAGE",
+      "HYPER_BEAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 287,
+     "score": 73.9,
      "moveset": [
       "VOLT_SWITCH",
       "THUNDER_CAGE",
@@ -65889,6 +69103,15 @@
       "SUCKER_PUNCH",
       "DARK_PULSE",
       "TRAILBLAZE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 273,
+     "score": 74.5,
+     "moveset": [
+      "SUCKER_PUNCH",
+      "TRAILBLAZE",
+      "DARK_PULSE"
      ]
     },
     "catch-1500": {
@@ -66143,6 +69366,15 @@
       "THUNDER"
      ]
     },
+    "holiday-1500": {
+     "rank": 314,
+     "score": 71.8,
+     "moveset": [
+      "SCRATCH",
+      "AERIAL_ACE",
+      "THUNDER"
+     ]
+    },
     "catch-1500": {
      "rank": 796,
      "score": 69.9,
@@ -66203,6 +69435,15 @@
     "mountain-1500": {
      "rank": 201,
      "score": 66.7,
+     "moveset": [
+      "POWDER_SNOW",
+      "PSYSHOCK",
+      "ICE_PUNCH"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 283,
+     "score": 74.1,
      "moveset": [
       "POWDER_SNOW",
       "PSYSHOCK",
@@ -66527,6 +69768,15 @@
       "STOMP"
      ]
     },
+    "holiday-1500": {
+     "rank": 361,
+     "score": 68.7,
+     "moveset": [
+      "TAKE_DOWN",
+      "SUPER_POWER",
+      "STOMP"
+     ]
+    },
     "little-500": {
      "rank": 338,
      "score": 68.9,
@@ -66609,6 +69859,15 @@
       "BITE",
       "ENERGY_BALL",
       "BODY_SLAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 368,
+     "score": 67.9,
+     "moveset": [
+      "BITE",
+      "BODY_SLAM",
+      "ENERGY_BALL"
      ]
     },
     "catch-1500": {
@@ -66947,6 +70206,15 @@
       "CROSS_POISON"
      ]
     },
+    "holiday-1500": {
+     "rank": 372,
+     "score": 67.6,
+     "moveset": [
+      "FURY_CUTTER",
+      "X_SCISSOR",
+      "CROSS_POISON"
+     ]
+    },
     "catch-1500": {
      "rank": 748,
      "score": 71.4,
@@ -67004,6 +70272,15 @@
     "mega-1500": {
      "rank": 813,
      "score": 69.4,
+     "moveset": [
+      "HEX",
+      "SHADOW_BALL",
+      "ICY_WIND"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 446,
+     "score": 61.5,
      "moveset": [
       "HEX",
       "SHADOW_BALL",
@@ -67403,6 +70680,15 @@
       "EARTHQUAKE"
      ]
     },
+    "holiday-1500": {
+     "rank": 370,
+     "score": 67.7,
+     "moveset": [
+      "MUD_SHOT",
+      "STOMP",
+      "EARTHQUAKE"
+     ]
+    },
     "catch-1500": {
      "rank": 813,
      "score": 69,
@@ -67472,6 +70758,15 @@
     "mega-2500": {
      "rank": 524,
      "score": 73.6,
+     "moveset": [
+      "TAKE_DOWN",
+      "WILD_CHARGE",
+      "TRAILBLAZE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 401,
+     "score": 65.2,
      "moveset": [
       "TAKE_DOWN",
       "WILD_CHARGE",
@@ -67655,6 +70950,15 @@
       "OBSTRUCT"
      ]
     },
+    "holiday-1500": {
+     "rank": 249,
+     "score": 76,
+     "moveset": [
+      "COUNTER",
+      "NIGHT_SLASH",
+      "CROSS_CHOP"
+     ]
+    },
     "euic2027-1500": {
      "rank": 140,
      "score": 75.9,
@@ -67733,6 +71037,15 @@
     "mega-2500": {
      "rank": 575,
      "score": 72.2,
+     "moveset": [
+      "FURY_CUTTER",
+      "NIGHT_SLASH",
+      "X_SCISSOR"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 339,
+     "score": 69.9,
      "moveset": [
       "FURY_CUTTER",
       "NIGHT_SLASH",
@@ -67913,6 +71226,15 @@
       "HIGH_JUMP_KICK"
      ]
     },
+    "holiday-1500": {
+     "rank": 405,
+     "score": 64.8,
+     "moveset": [
+      "MAGICAL_LEAF",
+      "TRIPLE_AXEL",
+      "GRASS_KNOT"
+     ]
+    },
     "catch-1500": {
      "rank": 804,
      "score": 69.5,
@@ -67970,6 +71292,15 @@
     "mega-1500": {
      "rank": 839,
      "score": 68.2,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "THUNDER_PUNCH",
+      "BRICK_BREAK"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 341,
+     "score": 69.8,
      "moveset": [
       "THUNDER_SHOCK",
       "THUNDER_PUNCH",
@@ -68348,6 +71679,15 @@
       "PSYCHIC"
      ]
     },
+    "holiday-1500": {
+     "rank": 303,
+     "score": 72.9,
+     "moveset": [
+      "CONFUSION",
+      "TRIPLE_AXEL",
+      "PSYCHIC"
+     ]
+    },
     "euic2027-1500": {
      "rank": 189,
      "score": 69.4,
@@ -68438,6 +71778,15 @@
       "GRASS_KNOT"
      ]
     },
+    "holiday-1500": {
+     "rank": 448,
+     "score": 61.3,
+     "moveset": [
+      "SCRATCH",
+      "ENERGY_BALL",
+      "GRASS_KNOT"
+     ]
+    },
     "catch-1500": {
      "rank": 821,
      "score": 68.8,
@@ -68489,6 +71838,15 @@
     "mega-1500": {
      "rank": 835,
      "score": 68.4,
+     "moveset": [
+      "QUICK_ATTACK",
+      "LEAF_BLADE",
+      "AERIAL_ACE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 411,
+     "score": 64.2,
      "moveset": [
       "QUICK_ATTACK",
       "LEAF_BLADE",
@@ -68645,6 +72003,15 @@
     "mega-1500": {
      "rank": 825,
      "score": 68.9,
+     "moveset": [
+      "MAGICAL_LEAF",
+      "ANCIENT_POWER",
+      "ENERGY_BALL"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 423,
+     "score": 63,
      "moveset": [
       "MAGICAL_LEAF",
       "ANCIENT_POWER",
@@ -69021,6 +72388,15 @@
       "QUICK_ATTACK",
       "LEAF_BLADE",
       "LAST_RESORT"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 439,
+     "score": 62,
+     "moveset": [
+      "QUICK_ATTACK",
+      "LEAF_BLADE",
+      "ENERGY_BALL"
      ]
     },
     "catch-1500": {
@@ -69596,6 +72972,15 @@
       "BODY_SLAM"
      ]
     },
+    "holiday-1500": {
+     "rank": 402,
+     "score": 65.1,
+     "moveset": [
+      "BITE",
+      "ENERGY_BALL",
+      "BODY_SLAM"
+     ]
+    },
     "catch-1500": {
      "rank": 840,
      "score": 67.9,
@@ -69687,6 +73072,15 @@
       "SNARL",
       "WILD_CHARGE",
       "CRUNCH"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 354,
+     "score": 68.9,
+     "moveset": [
+      "SPARK",
+      "WILD_CHARGE",
+      "PSYCHIC_FANGS"
      ]
     },
     "euic2027-1500": {
@@ -70133,6 +73527,15 @@
       "STOMP"
      ]
     },
+    "holiday-1500": {
+     "rank": 387,
+     "score": 66.1,
+     "moveset": [
+      "TAKE_DOWN",
+      "SUPER_POWER",
+      "STOMP"
+     ]
+    },
     "little-500": {
      "rank": 275,
      "score": 71.7,
@@ -70382,6 +73785,15 @@
       "ENERGY_BALL"
      ]
     },
+    "holiday-1500": {
+     "rank": 257,
+     "score": 75.4,
+     "moveset": [
+      "INCINERATE",
+      "SHADOW_BALL",
+      "ENERGY_BALL"
+     ]
+    },
     "catch-1500": {
      "rank": 849,
      "score": 67.6,
@@ -70526,6 +73938,15 @@
     "mega-1500": {
      "rank": 860,
      "score": 67.5,
+     "moveset": [
+      "BUBBLE",
+      "WATER_PULSE",
+      "AERIAL_ACE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 412,
+     "score": 64.2,
      "moveset": [
       "BUBBLE",
       "WATER_PULSE",
@@ -70715,6 +74136,15 @@
       "SLUDGE_BOMB"
      ]
     },
+    "holiday-1500": {
+     "rank": 416,
+     "score": 63.6,
+     "moveset": [
+      "VINE_WHIP",
+      "POWER_WHIP",
+      "SLUDGE_BOMB"
+     ]
+    },
     "catch-1500": {
      "rank": 871,
      "score": 66.9,
@@ -70886,6 +74316,15 @@
       "PLAY_ROUGH"
      ]
     },
+    "holiday-1500": {
+     "rank": 436,
+     "score": 62.1,
+     "moveset": [
+      "LEAFAGE",
+      "ENERGY_BALL",
+      "PLAY_ROUGH"
+     ]
+    },
     "catch-1500": {
      "rank": 843,
      "score": 67.8,
@@ -70937,6 +74376,15 @@
     "mega-1500": {
      "rank": 843,
      "score": 68.1,
+     "moveset": [
+      "ACID",
+      "SEED_BOMB",
+      "MOONBLAST"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 379,
+     "score": 66.8,
      "moveset": [
       "ACID",
       "SEED_BOMB",
@@ -71021,6 +74469,15 @@
     "mega-2500": {
      "rank": 784,
      "score": 61.8,
+     "moveset": [
+      "ASTONISH",
+      "THUNDERBOLT",
+      "OMINOUS_WIND"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 367,
+     "score": 68,
      "moveset": [
       "ASTONISH",
       "THUNDERBOLT",
@@ -71264,6 +74721,15 @@
       "MOONBLAST"
      ]
     },
+    "holiday-1500": {
+     "rank": 377,
+     "score": 67,
+     "moveset": [
+      "ACID",
+      "SEED_BOMB",
+      "MOONBLAST"
+     ]
+    },
     "little-500": {
      "rank": 331,
      "score": 69.2,
@@ -71324,6 +74790,15 @@
     "mega-1500": {
      "rank": 833,
      "score": 68.6,
+     "moveset": [
+      "WING_ATTACK",
+      "BRAVE_BIRD",
+      "FLY"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 391,
+     "score": 65.9,
      "moveset": [
       "WING_ATTACK",
       "BRAVE_BIRD",
@@ -71522,6 +74997,15 @@
     "mega-2500": {
      "rank": 860,
      "score": 55.4,
+     "moveset": [
+      "SCRATCH",
+      "AERIAL_ACE",
+      "THUNDER"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 350,
+     "score": 69.2,
      "moveset": [
       "SCRATCH",
       "AERIAL_ACE",
@@ -71804,6 +75288,15 @@
       "GRASS_KNOT"
      ]
     },
+    "holiday-1500": {
+     "rank": 455,
+     "score": 60.7,
+     "moveset": [
+      "BULLET_SEED",
+      "ENERGY_BALL",
+      "GRASS_KNOT"
+     ]
+    },
     "catch-1500": {
      "rank": 870,
      "score": 66.9,
@@ -71972,6 +75465,15 @@
       "OUTRAGE"
      ]
     },
+    "holiday-1500": {
+     "rank": 430,
+     "score": 62.5,
+     "moveset": [
+      "ASTONISH",
+      "ENERGY_BALL",
+      "OUTRAGE"
+     ]
+    },
     "catch-1500": {
      "rank": 859,
      "score": 67.1,
@@ -72023,6 +75525,15 @@
     "mega-1500": {
      "rank": 873,
      "score": 67,
+     "moveset": [
+      "QUICK_ATTACK",
+      "SWIFT",
+      "FIRE_PUNCH"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 365,
+     "score": 68.3,
      "moveset": [
       "QUICK_ATTACK",
       "SWIFT",
@@ -72260,6 +75771,15 @@
       "SOLAR_BEAM"
      ]
     },
+    "holiday-1500": {
+     "rank": 394,
+     "score": 65.6,
+     "moveset": [
+      "BULLET_SEED",
+      "WEATHER_BALL_FIRE",
+      "SOLAR_BEAM"
+     ]
+    },
     "catch-1500": {
      "rank": 866,
      "score": 67,
@@ -72392,6 +75912,15 @@
       "AERIAL_ACE"
      ]
     },
+    "holiday-1500": {
+     "rank": 398,
+     "score": 65.5,
+     "moveset": [
+      "WING_ATTACK",
+      "BRAVE_BIRD",
+      "AERIAL_ACE"
+     ]
+    },
     "catch-1500": {
      "rank": 837,
      "score": 68.1,
@@ -72470,6 +75999,15 @@
     "mountain-1500": {
      "rank": 227,
      "score": 63.3,
+     "moveset": [
+      "CONFUSION",
+      "TRIPLE_AXEL",
+      "ICE_PUNCH"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 343,
+     "score": 69.8,
      "moveset": [
       "CONFUSION",
       "TRIPLE_AXEL",
@@ -72728,6 +76266,15 @@
       "HURRICANE"
      ]
     },
+    "holiday-1500": {
+     "rank": 422,
+     "score": 63.1,
+     "moveset": [
+      "BITE",
+      "HEAT_WAVE",
+      "HURRICANE"
+     ]
+    },
     "catch-1500": {
      "rank": 878,
      "score": 66.5,
@@ -72779,6 +76326,15 @@
     "mega-1500": {
      "rank": 857,
      "score": 67.7,
+     "moveset": [
+      "WING_ATTACK",
+      "AIR_CUTTER",
+      "TWISTER"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 389,
+     "score": 66,
      "moveset": [
       "WING_ATTACK",
       "AIR_CUTTER",
@@ -72842,6 +76398,15 @@
       "TRAILBLAZE"
      ]
     },
+    "holiday-1500": {
+     "rank": 438,
+     "score": 62,
+     "moveset": [
+      "MAGICAL_LEAF",
+      "EARTH_POWER",
+      "TRAILBLAZE"
+     ]
+    },
     "catch-1500": {
      "rank": 884,
      "score": 66.2,
@@ -72899,6 +76464,15 @@
     "mega-1500": {
      "rank": 890,
      "score": 66.4,
+     "moveset": [
+      "BULLET_SEED",
+      "LEAF_BLADE",
+      "AERIAL_ACE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 415,
+     "score": 63.8,
      "moveset": [
       "BULLET_SEED",
       "LEAF_BLADE",
@@ -73217,6 +76791,15 @@
       "LOW_SWEEP"
      ]
     },
+    "holiday-1500": {
+     "rank": 382,
+     "score": 66.6,
+     "moveset": [
+      "SCRATCH",
+      "AERIAL_ACE",
+      "LOW_SWEEP"
+     ]
+    },
     "catch-1500": {
      "rank": 880,
      "score": 66.4,
@@ -73358,6 +76941,15 @@
       "OUTRAGE"
      ]
     },
+    "holiday-1500": {
+     "rank": 454,
+     "score": 60.7,
+     "moveset": [
+      "DRAGON_TAIL",
+      "SHADOW_BALL",
+      "OUTRAGE"
+     ]
+    },
     "catch-1500": {
      "rank": 933,
      "score": 64.5,
@@ -73409,6 +77001,15 @@
     "mega-1500": {
      "rank": 899,
      "score": 66,
+     "moveset": [
+      "LOW_KICK",
+      "CRUNCH",
+      "HYPER_FANG"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 317,
+     "score": 71.6,
      "moveset": [
       "LOW_KICK",
       "CRUNCH",
@@ -73715,6 +77316,15 @@
       "CRUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 359,
+     "score": 68.7,
+     "moveset": [
+      "SPARK",
+      "WILD_CHARGE",
+      "PSYCHIC_FANGS"
+     ]
+    },
     "euic2027-1500": {
      "rank": 232,
      "score": 63.2,
@@ -73961,6 +77571,15 @@
       "GRASS_KNOT"
      ]
     },
+    "holiday-1500": {
+     "rank": 332,
+     "score": 70.6,
+     "moveset": [
+      "LOW_KICK",
+      "CRUNCH",
+      "GRASS_KNOT"
+     ]
+    },
     "catch-1500": {
      "rank": 892,
      "score": 65.9,
@@ -74052,6 +77671,15 @@
       "INCINERATE",
       "SHADOW_BALL",
       "FLAME_CHARGE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 312,
+     "score": 71.9,
+     "moveset": [
+      "INCINERATE",
+      "SHADOW_BALL",
+      "ENERGY_BALL"
      ]
     },
     "catch-1500": {
@@ -74420,6 +78048,15 @@
       "TWISTER"
      ]
     },
+    "holiday-1500": {
+     "rank": 390,
+     "score": 65.9,
+     "moveset": [
+      "WING_ATTACK",
+      "AIR_CUTTER",
+      "TWISTER"
+     ]
+    },
     "catch-1500": {
      "rank": 868,
      "score": 67,
@@ -74507,6 +78144,15 @@
     "mega-10000": {
      "rank": 26,
      "score": 83.3,
+     "moveset": [
+      "INCINERATE",
+      "BRAVE_BIRD",
+      "SACRED_FIRE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 320,
+     "score": 71.2,
      "moveset": [
       "INCINERATE",
       "BRAVE_BIRD",
@@ -74741,6 +78387,15 @@
     "mountain-1500": {
      "rank": 200,
      "score": 66.7,
+     "moveset": [
+      "ASTONISH",
+      "SHADOW_BALL",
+      "EARTH_POWER"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 433,
+     "score": 62.4,
      "moveset": [
       "ASTONISH",
       "SHADOW_BALL",
@@ -75098,6 +78753,15 @@
       "DARK_PULSE"
      ]
     },
+    "holiday-1500": {
+     "rank": 421,
+     "score": 63.4,
+     "moveset": [
+      "HEX",
+      "SHADOW_BALL",
+      "DARK_PULSE"
+     ]
+    },
     "catch-1500": {
      "rank": 904,
      "score": 65.5,
@@ -75419,6 +79083,15 @@
       "POWER_WHIP"
      ]
     },
+    "holiday-1500": {
+     "rank": 450,
+     "score": 61.2,
+     "moveset": [
+      "HEX",
+      "POWER_WHIP",
+      "NIGHT_SHADE"
+     ]
+    },
     "catch-1500": {
      "rank": 909,
      "score": 65.2,
@@ -75596,6 +79269,15 @@
       "LUNGE"
      ]
     },
+    "holiday-1500": {
+     "rank": 447,
+     "score": 61.4,
+     "moveset": [
+      "INFESTATION",
+      "AIR_CUTTER",
+      "LUNGE"
+     ]
+    },
     "catch-1500": {
      "rank": 860,
      "score": 67.1,
@@ -75647,6 +79329,15 @@
     "mega-1500": {
      "rank": 938,
      "score": 64.8,
+     "moveset": [
+      "QUICK_ATTACK",
+      "DISCHARGE",
+      "HYPER_BEAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 400,
+     "score": 65.2,
      "moveset": [
       "QUICK_ATTACK",
       "DISCHARGE",
@@ -75830,6 +79521,15 @@
     "mountain-1500": {
      "rank": 166,
      "score": 69.9,
+     "moveset": [
+      "BITE",
+      "ICY_WIND",
+      "CRUNCH"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 289,
+     "score": 73.8,
      "moveset": [
       "BITE",
       "ICY_WIND",
@@ -76082,6 +79782,15 @@
     "mega-2500": {
      "rank": 733,
      "score": 64.4,
+     "moveset": [
+      "TAKE_DOWN",
+      "ROCK_TOMB",
+      "CRUNCH"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 403,
+     "score": 64.9,
      "moveset": [
       "TAKE_DOWN",
       "ROCK_TOMB",
@@ -76748,6 +80457,15 @@
       "LAST_RESORT"
      ]
     },
+    "holiday-1500": {
+     "rank": 388,
+     "score": 66,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "DISCHARGE",
+      "LAST_RESORT"
+     ]
+    },
     "euic2027-1500": {
      "rank": 209,
      "score": 66.3,
@@ -76814,6 +80532,15 @@
       "STOMP"
      ]
     },
+    "holiday-1500": {
+     "rank": 348,
+     "score": 69.3,
+     "moveset": [
+      "BITE",
+      "DISARMING_VOICE",
+      "STOMP"
+     ]
+    },
     "catch-1500": {
      "rank": 900,
      "score": 65.6,
@@ -76874,6 +80601,15 @@
     "mountain-1500": {
      "rank": 235,
      "score": 62.7,
+     "moveset": [
+      "MUD_SHOT",
+      "SHADOW_BALL",
+      "EARTH_POWER"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 460,
+     "score": 60.1,
      "moveset": [
       "MUD_SHOT",
       "SHADOW_BALL",
@@ -76973,6 +80709,15 @@
     "mountain-1500": {
      "rank": 212,
      "score": 65.4,
+     "moveset": [
+      "ICE_SHARD",
+      "TRIPLE_AXEL",
+      "AVALANCHE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 362,
+     "score": 68.5,
      "moveset": [
       "ICE_SHARD",
       "TRIPLE_AXEL",
@@ -77390,6 +81135,15 @@
       "PSYCHIC"
      ]
     },
+    "holiday-1500": {
+     "rank": 467,
+     "score": 59.3,
+     "moveset": [
+      "CONFUSION",
+      "SEED_BOMB",
+      "PSYCHIC"
+     ]
+    },
     "catch-1500": {
      "rank": 948,
      "score": 64,
@@ -77570,6 +81324,15 @@
       "DRACO_METEOR"
      ]
     },
+    "holiday-1500": {
+     "rank": 458,
+     "score": 60.2,
+     "moveset": [
+      "DRAGON_TAIL",
+      "SEED_BOMB",
+      "DRACO_METEOR"
+     ]
+    },
     "catch-1500": {
      "rank": 931,
      "score": 64.6,
@@ -77621,6 +81384,15 @@
     "mega-1500": {
      "rank": 916,
      "score": 65.3,
+     "moveset": [
+      "SNARL",
+      "BODY_SLAM",
+      "DIG"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 395,
+     "score": 65.6,
      "moveset": [
       "SNARL",
       "BODY_SLAM",
@@ -77729,6 +81501,15 @@
       "CRUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 397,
+     "score": 65.5,
+     "moveset": [
+      "SAND_ATTACK",
+      "WILD_CHARGE",
+      "CRUNCH"
+     ]
+    },
     "catch-1500": {
      "rank": 925,
      "score": 64.9,
@@ -77792,6 +81573,15 @@
     "mega-1500": {
      "rank": 903,
      "score": 65.8,
+     "moveset": [
+      "CHARM",
+      "WILD_CHARGE",
+      "DISARMING_VOICE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 393,
+     "score": 65.7,
      "moveset": [
       "CHARM",
       "WILD_CHARGE",
@@ -77888,6 +81678,15 @@
       "BUG_BUZZ"
      ]
     },
+    "holiday-1500": {
+     "rank": 349,
+     "score": 69.2,
+     "moveset": [
+      "POWDER_SNOW",
+      "ICY_WIND",
+      "BUG_BUZZ"
+     ]
+    },
     "euic2027-1500": {
      "rank": 207,
      "score": 66.7,
@@ -77948,6 +81747,15 @@
     "mega-1500": {
      "rank": 923,
      "score": 65.1,
+     "moveset": [
+      "ACID",
+      "MOONBLAST",
+      "SLUDGE_BOMB"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 404,
+     "score": 64.8,
      "moveset": [
       "ACID",
       "MOONBLAST",
@@ -78155,6 +81963,15 @@
     "mega-1500": {
      "rank": 944,
      "score": 64.5,
+     "moveset": [
+      "SNARL",
+      "BODY_SLAM",
+      "DIG"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 369,
+     "score": 67.8,
      "moveset": [
       "SNARL",
       "BODY_SLAM",
@@ -78395,6 +82212,15 @@
       "SLUDGE_BOMB"
      ]
     },
+    "holiday-1500": {
+     "rank": 472,
+     "score": 58.9,
+     "moveset": [
+      "VINE_WHIP",
+      "POWER_WHIP",
+      "SLUDGE_BOMB"
+     ]
+    },
     "catch-1500": {
      "rank": 954,
      "score": 63.7,
@@ -78446,6 +82272,15 @@
     "mega-1500": {
      "rank": 951,
      "score": 64.2,
+     "moveset": [
+      "QUICK_ATTACK",
+      "DIG",
+      "HYPER_FANG"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 425,
+     "score": 62.9,
      "moveset": [
       "QUICK_ATTACK",
       "DIG",
@@ -78785,6 +82620,15 @@
       "GYRO_BALL"
      ]
     },
+    "holiday-1500": {
+     "rank": 358,
+     "score": 68.7,
+     "moveset": [
+      "PSYCHO_CUT",
+      "IRON_HEAD",
+      "GYRO_BALL"
+     ]
+    },
     "little-500": {
      "rank": 449,
      "score": 61,
@@ -78887,6 +82731,15 @@
       "DRACO_METEOR"
      ]
     },
+    "holiday-1500": {
+     "rank": 477,
+     "score": 58.3,
+     "moveset": [
+      "DRAGON_TAIL",
+      "SEED_BOMB",
+      "DRACO_METEOR"
+     ]
+    },
     "catch-1500": {
      "rank": 951,
      "score": 63.8,
@@ -78956,6 +82809,15 @@
     "mega-2500": {
      "rank": 641,
      "score": 69.6,
+     "moveset": [
+      "ASTONISH",
+      "CRUNCH",
+      "DISARMING_VOICE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 378,
+     "score": 66.8,
      "moveset": [
       "ASTONISH",
       "CRUNCH",
@@ -79040,6 +82902,15 @@
     "mountain-1500": {
      "rank": 215,
      "score": 64.6,
+     "moveset": [
+      "ICE_SHARD",
+      "ICY_WIND",
+      "LIQUIDATION"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 383,
+     "score": 66.6,
      "moveset": [
       "ICE_SHARD",
       "ICY_WIND",
@@ -79244,6 +83115,15 @@
       "SIGNAL_BEAM"
      ]
     },
+    "holiday-1500": {
+     "rank": 353,
+     "score": 69.1,
+     "moveset": [
+      "ASTONISH",
+      "ICY_WIND",
+      "SIGNAL_BEAM"
+     ]
+    },
     "euic2027-1500": {
      "rank": 238,
      "score": 62.8,
@@ -79403,6 +83283,15 @@
       "HORN_ATTACK"
      ]
     },
+    "holiday-1500": {
+     "rank": 414,
+     "score": 63.9,
+     "moveset": [
+      "TACKLE",
+      "TRAILBLAZE",
+      "HORN_ATTACK"
+     ]
+    },
     "catch-1500": {
      "rank": 964,
      "score": 63.1,
@@ -79490,6 +83379,15 @@
     "mega-10000": {
      "rank": 445,
      "score": 31.2,
+     "moveset": [
+      "CONFUSION",
+      "SEED_BOMB",
+      "PSYCHIC"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 476,
+     "score": 58.6,
      "moveset": [
       "CONFUSION",
       "SEED_BOMB",
@@ -79658,6 +83556,15 @@
       "GRASS_KNOT"
      ]
     },
+    "holiday-1500": {
+     "rank": 453,
+     "score": 60.8,
+     "moveset": [
+      "QUICK_ATTACK",
+      "THUNDERBOLT",
+      "GRASS_KNOT"
+     ]
+    },
     "euic2027-1500": {
      "rank": 219,
      "score": 65,
@@ -79745,6 +83652,15 @@
     "mountain-1500": {
      "rank": 232,
      "score": 62.9,
+     "moveset": [
+      "ICE_SHARD",
+      "TRIPLE_AXEL",
+      "AVALANCHE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 392,
+     "score": 65.8,
      "moveset": [
       "ICE_SHARD",
       "TRIPLE_AXEL",
@@ -79928,6 +83844,15 @@
       "SLUDGE_BOMB"
      ]
     },
+    "holiday-1500": {
+     "rank": 410,
+     "score": 64.2,
+     "moveset": [
+      "ACID",
+      "MOONBLAST",
+      "SLUDGE_BOMB"
+     ]
+    },
     "catch-1500": {
      "rank": 955,
      "score": 63.6,
@@ -80054,6 +83979,15 @@
     "mega-1500": {
      "rank": 955,
      "score": 64,
+     "moveset": [
+      "INFESTATION",
+      "AIR_CUTTER",
+      "SILVER_WIND"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 456,
+     "score": 60.6,
      "moveset": [
       "INFESTATION",
       "AIR_CUTTER",
@@ -80723,6 +84657,15 @@
       "GRASS_KNOT"
      ]
     },
+    "holiday-1500": {
+     "rank": 445,
+     "score": 61.5,
+     "moveset": [
+      "FORCE_PALM",
+      "DYNAMIC_PUNCH",
+      "GRASS_KNOT"
+     ]
+    },
     "catch-1500": {
      "rank": 986,
      "score": 62,
@@ -80954,6 +84897,15 @@
       "CRUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 482,
+     "score": 56.7,
+     "moveset": [
+      "VINE_WHIP",
+      "ENERGY_BALL",
+      "CRUNCH"
+     ]
+    },
     "catch-1500": {
      "rank": 983,
      "score": 62.1,
@@ -81095,6 +85047,15 @@
       "ICE_BEAM"
      ]
     },
+    "holiday-1500": {
+     "rank": 381,
+     "score": 66.7,
+     "moveset": [
+      "ICE_FANG",
+      "ICE_PUNCH",
+      "ICE_BEAM"
+     ]
+    },
     "euic2027-1500": {
      "rank": 246,
      "score": 60,
@@ -81206,6 +85167,15 @@
       "HURRICANE"
      ]
     },
+    "holiday-1500": {
+     "rank": 473,
+     "score": 58.8,
+     "moveset": [
+      "BITE",
+      "HEAT_WAVE",
+      "HURRICANE"
+     ]
+    },
     "catch-1500": {
      "rank": 977,
      "score": 62.6,
@@ -81275,6 +85245,15 @@
     "mega-2500": {
      "rank": 704,
      "score": 66.4,
+     "moveset": [
+      "ASTONISH",
+      "CRUNCH",
+      "DISARMING_VOICE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 406,
+     "score": 64.7,
      "moveset": [
       "ASTONISH",
       "CRUNCH",
@@ -81404,6 +85383,15 @@
       "HYPER_FANG"
      ]
     },
+    "holiday-1500": {
+     "rank": 463,
+     "score": 59.8,
+     "moveset": [
+      "QUICK_ATTACK",
+      "DIG",
+      "HYPER_FANG"
+     ]
+    },
     "catch-1500": {
      "rank": 991,
      "score": 61.8,
@@ -81464,6 +85452,15 @@
     "mountain-1500": {
      "rank": 189,
      "score": 68.5,
+     "moveset": [
+      "POWDER_SNOW",
+      "ENERGY_BALL",
+      "ICE_BEAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 432,
+     "score": 62.5,
      "moveset": [
       "POWDER_SNOW",
       "ENERGY_BALL",
@@ -81677,6 +85674,15 @@
       "POWER_GEM"
      ]
     },
+    "holiday-1500": {
+     "rank": 431,
+     "score": 62.5,
+     "moveset": [
+      "ASTONISH",
+      "NIGHT_SHADE",
+      "POWER_GEM"
+     ]
+    },
     "catch-1500": {
      "rank": 997,
      "score": 61.5,
@@ -81818,6 +85824,15 @@
       "LEAF_STORM"
      ]
     },
+    "holiday-1500": {
+     "rank": 468,
+     "score": 59.3,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "OMINOUS_WIND",
+      "LEAF_STORM"
+     ]
+    },
     "catch-1500": {
      "rank": 981,
      "score": 62.3,
@@ -81869,6 +85884,15 @@
     "mega-1500": {
      "rank": 968,
      "score": 63.4,
+     "moveset": [
+      "FURY_CUTTER",
+      "SHADOW_BALL",
+      "AERIAL_ACE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 459,
+     "score": 60.2,
      "moveset": [
       "FURY_CUTTER",
       "SHADOW_BALL",
@@ -82043,6 +86067,15 @@
     "mega-10000": {
      "rank": 160,
      "score": 59.7,
+     "moveset": [
+      "INCINERATE",
+      "BRAVE_BIRD",
+      "SACRED_FIRE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 366,
+     "score": 68,
      "moveset": [
       "INCINERATE",
       "BRAVE_BIRD",
@@ -82301,6 +86334,15 @@
       "SLUDGE_BOMB"
      ]
     },
+    "holiday-1500": {
+     "rank": 461,
+     "score": 60.1,
+     "moveset": [
+      "ACID",
+      "SLUDGE_BOMB",
+      "PETAL_BLIZZARD"
+     ]
+    },
     "catch-1500": {
      "rank": 994,
      "score": 61.7,
@@ -82541,6 +86583,15 @@
       "DAZZLING_GLEAM"
      ]
     },
+    "holiday-1500": {
+     "rank": 449,
+     "score": 61.2,
+     "moveset": [
+      "SHADOW_CLAW",
+      "SHADOW_BALL",
+      "DAZZLING_GLEAM"
+     ]
+    },
     "catch-1500": {
      "rank": 1001,
      "score": 61.4,
@@ -82610,6 +86661,15 @@
     "mega-2500": {
      "rank": 621,
      "score": 70.6,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "OVERHEAT",
+      "THUNDERBOLT"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 363,
+     "score": 68.4,
      "moveset": [
       "THUNDER_SHOCK",
       "OVERHEAT",
@@ -83057,6 +87117,15 @@
       "RETURN"
      ]
     },
+    "holiday-1500": {
+     "rank": 437,
+     "score": 62.1,
+     "moveset": [
+      "LOCK_ON",
+      "TRI_ATTACK",
+      "ZAP_CANNON"
+     ]
+    },
     "catch-1500": {
      "rank": 1029,
      "score": 60,
@@ -83357,6 +87426,15 @@
       "SLUDGE_BOMB"
      ]
     },
+    "holiday-1500": {
+     "rank": 444,
+     "score": 61.6,
+     "moveset": [
+      "ACID",
+      "MOONBLAST",
+      "SLUDGE_BOMB"
+     ]
+    },
     "catch-1500": {
      "rank": 1000,
      "score": 61.5,
@@ -83585,6 +87663,15 @@
       "OMINOUS_WIND"
      ]
     },
+    "holiday-1500": {
+     "rank": 489,
+     "score": 55.5,
+     "moveset": [
+      "ASTONISH",
+      "THUNDERBOLT",
+      "OMINOUS_WIND"
+     ]
+    },
     "euic2027-1500": {
      "rank": 281,
      "score": 49.6,
@@ -83654,6 +87741,15 @@
     "mountain-1500": {
      "rank": 213,
      "score": 65,
+     "moveset": [
+      "POWDER_SNOW",
+      "ENERGY_BALL",
+      "ICE_BEAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 427,
+     "score": 62.8,
      "moveset": [
       "POWDER_SNOW",
       "ENERGY_BALL",
@@ -83735,6 +87831,15 @@
     "mountain-1500": {
      "rank": 194,
      "score": 67.5,
+     "moveset": [
+      "MUD_SLAP",
+      "EARTH_POWER",
+      "WRAP"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 505,
+     "score": 52.1,
      "moveset": [
       "MUD_SLAP",
       "EARTH_POWER",
@@ -83948,6 +88053,15 @@
     "mega-1500": {
      "rank": 1008,
      "score": 61.5,
+     "moveset": [
+      "BITE",
+      "WILD_CHARGE",
+      "CRUNCH"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 418,
+     "score": 63.6,
      "moveset": [
       "BITE",
       "WILD_CHARGE",
@@ -84197,6 +88311,15 @@
       "CRUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 495,
+     "score": 54.5,
+     "moveset": [
+      "VINE_WHIP",
+      "GRASS_KNOT",
+      "CRUNCH"
+     ]
+    },
     "catch-1500": {
      "rank": 1023,
      "score": 60.2,
@@ -84350,6 +88473,15 @@
     "mega-1500": {
      "rank": 1004,
      "score": 61.6,
+     "moveset": [
+      "BITE",
+      "STOMP",
+      "DISARMING_VOICE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 399,
+     "score": 65.3,
      "moveset": [
       "BITE",
       "STOMP",
@@ -84728,6 +88860,15 @@
       "DAZZLING_GLEAM"
      ]
     },
+    "holiday-1500": {
+     "rank": 435,
+     "score": 62.1,
+     "moveset": [
+      "ZEN_HEADBUTT",
+      "WILD_CHARGE",
+      "DAZZLING_GLEAM"
+     ]
+    },
     "catch-1500": {
      "rank": 1027,
      "score": 60,
@@ -84779,6 +88920,15 @@
     "mega-1500": {
      "rank": 1023,
      "score": 60.6,
+     "moveset": [
+      "BITE",
+      "WILD_CHARGE",
+      "CRUNCH"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 424,
+     "score": 62.9,
      "moveset": [
       "BITE",
       "WILD_CHARGE",
@@ -84863,6 +89013,15 @@
     "mega-2500": {
      "rank": 736,
      "score": 64.2,
+     "moveset": [
+      "VOLT_SWITCH",
+      "BREAKING_SWIPE",
+      "PARABOLIC_CHARGE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 409,
+     "score": 64.4,
      "moveset": [
       "VOLT_SWITCH",
       "BREAKING_SWIPE",
@@ -85016,6 +89175,15 @@
       "ANCIENT_POWER"
      ]
     },
+    "holiday-1500": {
+     "rank": 496,
+     "score": 54.3,
+     "moveset": [
+      "CONFUSION",
+      "SEED_BOMB",
+      "ANCIENT_POWER"
+     ]
+    },
     "little-500": {
      "rank": 452,
      "score": 60.2,
@@ -85100,6 +89268,15 @@
       "PETAL_BLIZZARD"
      ]
     },
+    "holiday-1500": {
+     "rank": 493,
+     "score": 54.7,
+     "moveset": [
+      "BULLET_SEED",
+      "UPPER_HAND",
+      "PETAL_BLIZZARD"
+     ]
+    },
     "catch-1500": {
      "rank": 1045,
      "score": 58.9,
@@ -85178,6 +89355,15 @@
     "mountain-1500": {
      "rank": 242,
      "score": 61,
+     "moveset": [
+      "ICE_SHARD",
+      "ICY_WIND",
+      "LIQUIDATION"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 419,
+     "score": 63.5,
      "moveset": [
       "ICE_SHARD",
       "ICY_WIND",
@@ -85376,6 +89562,15 @@
       "AVALANCHE"
      ]
     },
+    "holiday-1500": {
+     "rank": 429,
+     "score": 62.6,
+     "moveset": [
+      "SNARL",
+      "TRIPLE_AXEL",
+      "AVALANCHE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 253,
      "score": 58.7,
@@ -85541,6 +89736,15 @@
       "FOUL_PLAY"
      ]
     },
+    "holiday-1500": {
+     "rank": 442,
+     "score": 61.8,
+     "moveset": [
+      "FEINT_ATTACK",
+      "LEAF_BLADE",
+      "FOUL_PLAY"
+     ]
+    },
     "catch-1500": {
      "rank": 1028,
      "score": 60,
@@ -85634,6 +89838,15 @@
       "ENERGY_BALL"
      ]
     },
+    "holiday-1500": {
+     "rank": 479,
+     "score": 57.8,
+     "moveset": [
+      "MAGICAL_LEAF",
+      "EARTH_POWER",
+      "TRAILBLAZE"
+     ]
+    },
     "catch-1500": {
      "rank": 1032,
      "score": 59.6,
@@ -85691,6 +89904,15 @@
     "mega-1500": {
      "rank": 1050,
      "score": 59.2,
+     "moveset": [
+      "FEINT_ATTACK",
+      "LEAF_BLADE",
+      "FOUL_PLAY"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 441,
+     "score": 61.9,
      "moveset": [
       "FEINT_ATTACK",
       "LEAF_BLADE",
@@ -85955,6 +90177,15 @@
       "AVALANCHE"
      ]
     },
+    "holiday-1500": {
+     "rank": 428,
+     "score": 62.8,
+     "moveset": [
+      "SNARL",
+      "TRIPLE_AXEL",
+      "AVALANCHE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 249,
      "score": 59.5,
@@ -86048,6 +90279,15 @@
     "mountain-1500": {
      "rank": 274,
      "score": 55.8,
+     "moveset": [
+      "CONFUSION",
+      "AVALANCHE",
+      "PSYSHOCK"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 417,
+     "score": 63.6,
      "moveset": [
       "CONFUSION",
       "AVALANCHE",
@@ -86285,6 +90525,15 @@
       "HYDRO_PUMP"
      ]
     },
+    "holiday-1500": {
+     "rank": 464,
+     "score": 59.6,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "THUNDERBOLT",
+      "HYDRO_PUMP"
+     ]
+    },
     "euic2027-1500": {
      "rank": 257,
      "score": 58.1,
@@ -86381,6 +90630,15 @@
     "mega-10000": {
      "rank": 337,
      "score": 42.1,
+     "moveset": [
+      "DRAGON_TAIL",
+      "SHADOW_BALL",
+      "OUTRAGE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 485,
+     "score": 56.2,
      "moveset": [
       "DRAGON_TAIL",
       "SHADOW_BALL",
@@ -86537,6 +90795,15 @@
       "PSYCHIC_FANGS"
      ]
     },
+    "holiday-1500": {
+     "rank": 443,
+     "score": 61.7,
+     "moveset": [
+      "SNARL",
+      "WILD_CHARGE",
+      "PSYCHIC_FANGS"
+     ]
+    },
     "euic2027-1500": {
      "rank": 260,
      "score": 57.9,
@@ -86627,6 +90894,15 @@
       "SLUDGE_BOMB"
      ]
     },
+    "holiday-1500": {
+     "rank": 490,
+     "score": 55.4,
+     "moveset": [
+      "VINE_WHIP",
+      "GRASS_KNOT",
+      "SLUDGE_BOMB"
+     ]
+    },
     "little-500": {
      "rank": 509,
      "score": 44.2,
@@ -86687,6 +90963,15 @@
     "mega-1500": {
      "rank": 1069,
      "score": 58.2,
+     "moveset": [
+      "CONFUSION",
+      "SEED_BOMB",
+      "ANCIENT_POWER"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 509,
+     "score": 51.3,
      "moveset": [
       "CONFUSION",
       "SEED_BOMB",
@@ -86849,6 +91134,15 @@
       "SLUDGE_BOMB"
      ]
     },
+    "holiday-1500": {
+     "rank": 494,
+     "score": 54.7,
+     "moveset": [
+      "VINE_WHIP",
+      "GRASS_KNOT",
+      "SLUDGE_BOMB"
+     ]
+    },
     "little-500": {
      "rank": 510,
      "score": 44.1,
@@ -86909,6 +91203,15 @@
     "mega-1500": {
      "rank": 1034,
      "score": 60.2,
+     "moveset": [
+      "WING_ATTACK",
+      "SILVER_WIND",
+      "AERIAL_ACE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 488,
+     "score": 55.6,
      "moveset": [
       "WING_ATTACK",
       "SILVER_WIND",
@@ -86984,6 +91287,15 @@
     "mountain-1500": {
      "rank": 284,
      "score": 53,
+     "moveset": [
+      "WING_ATTACK",
+      "ANCIENT_POWER",
+      "CRUNCH"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 470,
+     "score": 59.2,
      "moveset": [
       "WING_ATTACK",
       "ANCIENT_POWER",
@@ -87305,6 +91617,15 @@
       "RETURN"
      ]
     },
+    "holiday-1500": {
+     "rank": 465,
+     "score": 59.4,
+     "moveset": [
+      "SCRATCH",
+      "AERIAL_ACE",
+      "RETURN"
+     ]
+    },
     "catch-1500": {
      "rank": 1057,
      "score": 58.2,
@@ -87407,6 +91728,15 @@
       "ICE_PUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 408,
+     "score": 64.5,
+     "moveset": [
+      "ICE_FANG",
+      "AVALANCHE",
+      "ICE_PUNCH"
+     ]
+    },
     "euic2027-1500": {
      "rank": 271,
      "score": 54.5,
@@ -87467,6 +91797,15 @@
     "mega-1500": {
      "rank": 1053,
      "score": 59.1,
+     "moveset": [
+      "AIR_SLASH",
+      "HEAT_WAVE",
+      "AERIAL_ACE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 483,
+     "score": 56.5,
      "moveset": [
       "AIR_SLASH",
       "HEAT_WAVE",
@@ -87569,6 +91908,15 @@
     "mountain-1500": {
      "rank": 279,
      "score": 54.3,
+     "moveset": [
+      "WING_ATTACK",
+      "ANCIENT_POWER",
+      "CRUNCH"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 474,
+     "score": 58.6,
      "moveset": [
       "WING_ATTACK",
       "ANCIENT_POWER",
@@ -87797,6 +92145,15 @@
       "DAZZLING_GLEAM"
      ]
     },
+    "holiday-1500": {
+     "rank": 475,
+     "score": 58.6,
+     "moveset": [
+      "SHADOW_CLAW",
+      "SHADOW_BALL",
+      "DAZZLING_GLEAM"
+     ]
+    },
     "catch-1500": {
      "rank": 1048,
      "score": 58.7,
@@ -88019,6 +92376,15 @@
       "HURRICANE"
      ]
     },
+    "holiday-1500": {
+     "rank": 501,
+     "score": 53.4,
+     "moveset": [
+      "AIR_SLASH",
+      "AIR_CUTTER",
+      "HURRICANE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 289,
      "score": 41.9,
@@ -88117,6 +92483,15 @@
      "score": 13.7,
      "moveset": [
       "ZEN_HEADBUTT",
+      "GRASS_KNOT",
+      "SEED_FLARE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 506,
+     "score": 51.9,
+     "moveset": [
+      "MAGICAL_LEAF",
       "GRASS_KNOT",
       "SEED_FLARE"
      ]
@@ -88259,6 +92634,15 @@
     "mega-1500": {
      "rank": 1064,
      "score": 58.4,
+     "moveset": [
+      "WING_ATTACK",
+      "BRAVE_BIRD",
+      "SKY_ATTACK"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 469,
+     "score": 59.3,
      "moveset": [
       "WING_ATTACK",
       "BRAVE_BIRD",
@@ -88580,6 +92964,15 @@
       "THUNDERBOLT"
      ]
     },
+    "holiday-1500": {
+     "rank": 486,
+     "score": 56,
+     "moveset": [
+      "BUBBLE",
+      "WATER_PULSE",
+      "THUNDERBOLT"
+     ]
+    },
     "euic2027-1500": {
      "rank": 267,
      "score": 55.8,
@@ -88685,6 +93078,15 @@
     "mega-10000": {
      "rank": 465,
      "score": 26,
+     "moveset": [
+      "LOCK_ON",
+      "TRI_ATTACK",
+      "ZAP_CANNON"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 478,
+     "score": 58.3,
      "moveset": [
       "LOCK_ON",
       "TRI_ATTACK",
@@ -88838,6 +93240,15 @@
     "mega-1500": {
      "rank": 1086,
      "score": 56.8,
+     "moveset": [
+      "QUICK_ATTACK",
+      "SWIFT",
+      "DIG"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 491,
+     "score": 55.3,
      "moveset": [
       "QUICK_ATTACK",
       "SWIFT",
@@ -89174,6 +93585,15 @@
       "BRICK_BREAK"
      ]
     },
+    "holiday-1500": {
+     "rank": 426,
+     "score": 62.8,
+     "moveset": [
+      "BUBBLE",
+      "ICE_PUNCH",
+      "BRICK_BREAK"
+     ]
+    },
     "catch-1500": {
      "rank": 1080,
      "score": 56.3,
@@ -89399,6 +93819,15 @@
     "mountain-1500": {
      "rank": 293,
      "score": 50.9,
+     "moveset": [
+      "WING_ATTACK",
+      "ANCIENT_POWER",
+      "CRUNCH"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 466,
+     "score": 59.4,
      "moveset": [
       "WING_ATTACK",
       "ANCIENT_POWER",
@@ -89690,6 +94119,15 @@
       "CRUNCH"
      ]
     },
+    "holiday-1500": {
+     "rank": 471,
+     "score": 59.2,
+     "moveset": [
+      "WING_ATTACK",
+      "ANCIENT_POWER",
+      "CRUNCH"
+     ]
+    },
     "euic2027-1500": {
      "rank": 285,
      "score": 46.8,
@@ -89960,6 +94398,15 @@
       "GRASS_KNOT"
      ]
     },
+    "holiday-1500": {
+     "rank": 512,
+     "score": 50.2,
+     "moveset": [
+      "BUBBLE",
+      "SCALD",
+      "GRASS_KNOT"
+     ]
+    },
     "catch-1500": {
      "rank": 1089,
      "score": 55.6,
@@ -90011,6 +94458,15 @@
     "mega-1500": {
      "rank": 1104,
      "score": 55.4,
+     "moveset": [
+      "TAKE_DOWN",
+      "WILD_CHARGE",
+      "ENERGY_BALL"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 508,
+     "score": 51.3,
      "moveset": [
       "TAKE_DOWN",
       "WILD_CHARGE",
@@ -90443,6 +94899,15 @@
       "PSYCHIC"
      ]
     },
+    "holiday-1500": {
+     "rank": 499,
+     "score": 53.8,
+     "moveset": [
+      "EXTRASENSORY",
+      "ENERGY_BALL",
+      "PSYCHIC"
+     ]
+    },
     "catch-1500": {
      "rank": 1103,
      "score": 54.6,
@@ -90524,6 +94989,15 @@
     "mega-10000": {
      "rank": 464,
      "score": 27.1,
+     "moveset": [
+      "WING_ATTACK",
+      "AERIAL_ACE",
+      "ANCIENT_POWER"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 492,
+     "score": 55.2,
      "moveset": [
       "WING_ATTACK",
       "AERIAL_ACE",
@@ -90621,6 +95095,15 @@
       "AIR_SLASH",
       "CLOSE_COMBAT",
       "BRAVE_BIRD"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 504,
+     "score": 52.6,
+     "moveset": [
+      "AIR_SLASH",
+      "FLY",
+      "CLOSE_COMBAT"
      ]
     },
     "catch-1500": {
@@ -90758,6 +95241,15 @@
     "mega-2500": {
      "rank": 794,
      "score": 61,
+     "moveset": [
+      "VOLT_SWITCH",
+      "BREAKING_SWIPE",
+      "PARABOLIC_CHARGE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 457,
+     "score": 60.6,
      "moveset": [
       "VOLT_SWITCH",
       "BREAKING_SWIPE",
@@ -90929,6 +95421,15 @@
       "HURRICANE"
      ]
     },
+    "holiday-1500": {
+     "rank": 487,
+     "score": 56,
+     "moveset": [
+      "AIR_SLASH",
+      "AIR_CUTTER",
+      "HURRICANE"
+     ]
+    },
     "catch-1500": {
      "rank": 1090,
      "score": 55.6,
@@ -91070,6 +95571,15 @@
       "HURRICANE"
      ]
     },
+    "holiday-1500": {
+     "rank": 503,
+     "score": 52.8,
+     "moveset": [
+      "GUST",
+      "ENERGY_BALL",
+      "HURRICANE"
+     ]
+    },
     "catch-1500": {
      "rank": 1092,
      "score": 55.5,
@@ -91121,6 +95631,15 @@
     "mega-1500": {
      "rank": 1120,
      "score": 54.3,
+     "moveset": [
+      "VINE_WHIP",
+      "POWER_WHIP",
+      "SEED_BOMB"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 518,
+     "score": 48.9,
      "moveset": [
       "VINE_WHIP",
       "POWER_WHIP",
@@ -91325,6 +95844,15 @@
       "SEED_BOMB"
      ]
     },
+    "holiday-1500": {
+     "rank": 525,
+     "score": 45.7,
+     "moveset": [
+      "LEAFAGE",
+      "ENERGY_BALL",
+      "SEED_BOMB"
+     ]
+    },
     "little-500": {
      "rank": 333,
      "score": 69.1,
@@ -91463,6 +95991,15 @@
     "mega-1500": {
      "rank": 1125,
      "score": 53.7,
+     "moveset": [
+      "VINE_WHIP",
+      "POWER_WHIP",
+      "SEED_BOMB"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 523,
+     "score": 46.7,
      "moveset": [
       "VINE_WHIP",
       "POWER_WHIP",
@@ -91682,6 +96219,15 @@
       "AERIAL_ACE"
      ]
     },
+    "holiday-1500": {
+     "rank": 497,
+     "score": 54.2,
+     "moveset": [
+      "AIR_SLASH",
+      "HEAT_WAVE",
+      "AERIAL_ACE"
+     ]
+    },
     "catch-1500": {
      "rank": 1091,
      "score": 55.5,
@@ -91733,6 +96279,15 @@
     "mega-1500": {
      "rank": 1127,
      "score": 53.6,
+     "moveset": [
+      "QUICK_ATTACK",
+      "THUNDERBOLT",
+      "GRASS_KNOT"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 498,
+     "score": 54,
      "moveset": [
       "QUICK_ATTACK",
       "THUNDERBOLT",
@@ -91889,6 +96444,15 @@
     "mega-2500": {
      "rank": 848,
      "score": 56.8,
+     "moveset": [
+      "CHARM",
+      "AQUA_TAIL",
+      "THUNDERBOLT"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 480,
+     "score": 57.8,
      "moveset": [
       "CHARM",
       "AQUA_TAIL",
@@ -92159,6 +96723,15 @@
       "HURRICANE"
      ]
     },
+    "holiday-1500": {
+     "rank": 520,
+     "score": 48.5,
+     "moveset": [
+      "AIR_SLASH",
+      "AIR_CUTTER",
+      "HURRICANE"
+     ]
+    },
     "catch-1500": {
      "rank": 1118,
      "score": 53.1,
@@ -92303,6 +96876,15 @@
     "mega-1500": {
      "rank": 1131,
      "score": 52.9,
+     "moveset": [
+      "TACKLE",
+      "DISCHARGE",
+      "SIGNAL_BEAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 502,
+     "score": 53.3,
      "moveset": [
       "TACKLE",
       "DISCHARGE",
@@ -92588,6 +97170,15 @@
       "FLASH_CANNON"
      ]
     },
+    "holiday-1500": {
+     "rank": 462,
+     "score": 59.9,
+     "moveset": [
+      "ASTONISH",
+      "AVALANCHE",
+      "FLASH_CANNON"
+     ]
+    },
     "euic2027-1500": {
      "rank": 273,
      "score": 54.4,
@@ -92762,6 +97353,15 @@
       "BUG_BUZZ"
      ]
     },
+    "holiday-1500": {
+     "rank": 507,
+     "score": 51.5,
+     "moveset": [
+      "BUG_BITE",
+      "AERIAL_ACE",
+      "BUG_BUZZ"
+     ]
+    },
     "catch-1500": {
      "rank": 1104,
      "score": 54.6,
@@ -92831,6 +97431,15 @@
     "mega-2500": {
      "rank": 878,
      "score": 53.2,
+     "moveset": [
+      "BULLET_SEED",
+      "LEAF_STORM",
+      "SLUDGE_BOMB"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 519,
+     "score": 48.6,
      "moveset": [
       "BULLET_SEED",
       "LEAF_STORM",
@@ -93221,6 +97830,15 @@
       "BODY_SLAM"
      ]
     },
+    "holiday-1500": {
+     "rank": 524,
+     "score": 46.5,
+     "moveset": [
+      "VINE_WHIP",
+      "SEED_BOMB",
+      "BODY_SLAM"
+     ]
+    },
     "little-500": {
      "rank": 380,
      "score": 66.1,
@@ -93530,6 +98148,15 @@
       "STOMP"
      ]
     },
+    "holiday-1500": {
+     "rank": 515,
+     "score": 49.6,
+     "moveset": [
+      "TACKLE",
+      "WILD_CHARGE",
+      "STOMP"
+     ]
+    },
     "little-500": {
      "rank": 496,
      "score": 50.7,
@@ -93683,6 +98310,15 @@
     "mountain-1500": {
      "rank": 302,
      "score": 45.4,
+     "moveset": [
+      "THUNDER_SHOCK",
+      "THUNDERBOLT",
+      "BLIZZARD"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 481,
+     "score": 57,
      "moveset": [
       "THUNDER_SHOCK",
       "THUNDERBOLT",
@@ -94028,6 +98664,15 @@
       "DAZZLING_GLEAM"
      ]
     },
+    "holiday-1500": {
+     "rank": 510,
+     "score": 50.7,
+     "moveset": [
+      "POISON_JAB",
+      "SLUDGE_BOMB",
+      "DAZZLING_GLEAM"
+     ]
+    },
     "catch-1500": {
      "rank": 1136,
      "score": 50.9,
@@ -94085,6 +98730,15 @@
     "mega-1500": {
      "rank": 1150,
      "score": 50.5,
+     "moveset": [
+      "VINE_WHIP",
+      "SEED_BOMB",
+      "BODY_SLAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 533,
+     "score": 44.1,
      "moveset": [
       "VINE_WHIP",
       "SEED_BOMB",
@@ -94268,6 +98922,15 @@
     "mega-10000": {
      "rank": 470,
      "score": 21.7,
+     "moveset": [
+      "AIR_SLASH",
+      "BRAVE_BIRD",
+      "FLY"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 529,
+     "score": 45,
      "moveset": [
       "AIR_SLASH",
       "BRAVE_BIRD",
@@ -94460,6 +99123,15 @@
       "PAYBACK"
      ]
     },
+    "holiday-1500": {
+     "rank": 484,
+     "score": 56.4,
+     "moveset": [
+      "ROLLOUT",
+      "BULLDOZE",
+      "PAYBACK"
+     ]
+    },
     "catch-1500": {
      "rank": 1137,
      "score": 50.7,
@@ -94535,6 +99207,15 @@
       "PETAL_BLIZZARD"
      ]
     },
+    "holiday-1500": {
+     "rank": 530,
+     "score": 44.6,
+     "moveset": [
+      "BULLET_SEED",
+      "AERIAL_ACE",
+      "PETAL_BLIZZARD"
+     ]
+    },
     "catch-1500": {
      "rank": 1140,
      "score": 50.5,
@@ -94604,6 +99285,15 @@
     "mega-2500": {
      "rank": 873,
      "score": 54.3,
+     "moveset": [
+      "AIR_SLASH",
+      "AIR_CUTTER",
+      "HURRICANE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 527,
+     "score": 45.4,
      "moveset": [
       "AIR_SLASH",
       "AIR_CUTTER",
@@ -94763,6 +99453,15 @@
     "mega-2500": {
      "rank": 902,
      "score": 48.2,
+     "moveset": [
+      "TACKLE",
+      "WILD_CHARGE",
+      "STOMP"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 514,
+     "score": 49.9,
      "moveset": [
       "TACKLE",
       "WILD_CHARGE",
@@ -95666,6 +100365,15 @@
       "WATER_PULSE"
      ]
     },
+    "holiday-1500": {
+     "rank": 500,
+     "score": 53.7,
+     "moveset": [
+      "ICE_SHARD",
+      "AVALANCHE",
+      "WATER_PULSE"
+     ]
+    },
     "euic2027-1500": {
      "rank": 279,
      "score": 50.1,
@@ -95762,6 +100470,15 @@
     "mega-10000": {
      "rank": 307,
      "score": 45.1,
+     "moveset": [
+      "MAGICAL_LEAF",
+      "ENERGY_BALL",
+      "GRASS_KNOT"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 539,
+     "score": 38.5,
      "moveset": [
       "MAGICAL_LEAF",
       "ENERGY_BALL",
@@ -95930,6 +100647,15 @@
       "ANCIENT_POWER"
      ]
     },
+    "holiday-1500": {
+     "rank": 526,
+     "score": 45.5,
+     "moveset": [
+      "AIR_SLASH",
+      "AIR_CUTTER",
+      "ANCIENT_POWER"
+     ]
+    },
     "catch-1500": {
      "rank": 1162,
      "score": 48.1,
@@ -96005,6 +100731,15 @@
       "SKY_ATTACK"
      ]
     },
+    "holiday-1500": {
+     "rank": 511,
+     "score": 50.5,
+     "moveset": [
+      "AIR_SLASH",
+      "HEAT_WAVE",
+      "SKY_ATTACK"
+     ]
+    },
     "catch-1500": {
      "rank": 1150,
      "score": 49.5,
@@ -96074,6 +100809,15 @@
     "mega-2500": {
      "rank": 899,
      "score": 48.6,
+     "moveset": [
+      "BULLET_SEED",
+      "DAZZLING_GLEAM",
+      "SOLAR_BEAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 534,
+     "score": 43.3,
      "moveset": [
       "BULLET_SEED",
       "DAZZLING_GLEAM",
@@ -96169,6 +100913,15 @@
      "score": 41,
      "moveset": [
       "ASTONISH",
+      "SHADOW_BALL",
+      "PSYCHIC"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 522,
+     "score": 47.4,
+     "moveset": [
+      "CONFUSION",
       "SHADOW_BALL",
       "PSYCHIC"
      ]
@@ -96713,6 +101466,15 @@
       "SKY_ATTACK"
      ]
     },
+    "holiday-1500": {
+     "rank": 521,
+     "score": 48.1,
+     "moveset": [
+      "AIR_SLASH",
+      "HEAT_WAVE",
+      "SKY_ATTACK"
+     ]
+    },
     "catch-1500": {
      "rank": 1160,
      "score": 48.4,
@@ -97163,6 +101925,15 @@
       "HURRICANE"
      ]
     },
+    "holiday-1500": {
+     "rank": 517,
+     "score": 49,
+     "moveset": [
+      "BITE",
+      "DARK_PULSE",
+      "HURRICANE"
+     ]
+    },
     "catch-1500": {
      "rank": 1175,
      "score": 45.7,
@@ -97502,6 +102273,15 @@
       "RETURN"
      ]
     },
+    "holiday-1500": {
+     "rank": 513,
+     "score": 50,
+     "moveset": [
+      "METAL_CLAW",
+      "IRON_HEAD",
+      "RETURN"
+     ]
+    },
     "little-500": {
      "rank": 269,
      "score": 71.8,
@@ -97562,6 +102342,15 @@
     "mega-1500": {
      "rank": 1190,
      "score": 45.5,
+     "moveset": [
+      "TACKLE",
+      "ENERGY_BALL",
+      "BODY_SLAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 538,
+     "score": 39.7,
      "moveset": [
       "TACKLE",
       "ENERGY_BALL",
@@ -97664,6 +102453,15 @@
     "mega-10000": {
      "rank": 348,
      "score": 41.1,
+     "moveset": [
+      "BITE",
+      "DARK_PULSE",
+      "HURRICANE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 516,
+     "score": 49.5,
      "moveset": [
       "BITE",
       "DARK_PULSE",
@@ -98027,6 +102825,15 @@
       "BLIZZARD"
      ]
     },
+    "holiday-1500": {
+     "rank": 532,
+     "score": 44.4,
+     "moveset": [
+      "LOCK_ON",
+      "TRI_ATTACK",
+      "ZAP_CANNON"
+     ]
+    },
     "catch-1500": {
      "rank": 1181,
      "score": 44.4,
@@ -98198,6 +103005,15 @@
       "PSYCHIC"
      ]
     },
+    "holiday-1500": {
+     "rank": 535,
+     "score": 42.9,
+     "moveset": [
+      "EXTRASENSORY",
+      "SHADOW_BALL",
+      "PSYCHIC"
+     ]
+    },
     "catch-1500": {
      "rank": 1187,
      "score": 42.5,
@@ -98243,6 +103059,15 @@
     "mega-1500": {
      "rank": 1200,
      "score": 42.9,
+     "moveset": [
+      "TACKLE",
+      "ENERGY_BALL",
+      "BODY_SLAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 543,
+     "score": 37.8,
      "moveset": [
       "TACKLE",
       "ENERGY_BALL",
@@ -98349,6 +103174,15 @@
       "LOCK_ON",
       "TRI_ATTACK",
       "BLIZZARD"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 531,
+     "score": 44.5,
+     "moveset": [
+      "LOCK_ON",
+      "TRI_ATTACK",
+      "ZAP_CANNON"
      ]
     },
     "catch-1500": {
@@ -98504,6 +103338,15 @@
       "SIGNAL_BEAM"
      ]
     },
+    "holiday-1500": {
+     "rank": 537,
+     "score": 41,
+     "moveset": [
+      "CONFUSION",
+      "BUG_BUZZ",
+      "SIGNAL_BEAM"
+     ]
+    },
     "catch-1500": {
      "rank": 1188,
      "score": 41.9,
@@ -98579,6 +103422,15 @@
     "mega-2500": {
      "rank": 910,
      "score": 42.5,
+     "moveset": [
+      "CHARM",
+      "PETAL_BLIZZARD",
+      "HYPER_BEAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 536,
+     "score": 41.6,
      "moveset": [
       "CHARM",
       "PETAL_BLIZZARD",
@@ -98831,6 +103683,15 @@
       "GYRO_BALL"
      ]
     },
+    "holiday-1500": {
+     "rank": 528,
+     "score": 45.3,
+     "moveset": [
+      "METAL_CLAW",
+      "IRON_HEAD",
+      "GYRO_BALL"
+     ]
+    },
     "little-500": {
      "rank": 278,
      "score": 71.5,
@@ -99038,6 +103899,15 @@
     "mega-1500": {
      "rank": 1204,
      "score": 40.5,
+     "moveset": [
+      "CONFUSION",
+      "BUG_BUZZ",
+      "SIGNAL_BEAM"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 541,
+     "score": 38.2,
      "moveset": [
       "CONFUSION",
       "BUG_BUZZ",
@@ -99257,6 +104127,15 @@
     "mega-1500": {
      "rank": 1209,
      "score": 38.3,
+     "moveset": [
+      "ROCK_SMASH",
+      "SEED_BOMB",
+      "BRICK_BREAK"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 540,
+     "score": 38.4,
      "moveset": [
       "ROCK_SMASH",
       "SEED_BOMB",
@@ -99779,6 +104658,15 @@
       "THUNDER"
      ]
     },
+    "holiday-1500": {
+     "rank": 542,
+     "score": 37.9,
+     "moveset": [
+      "HIDDEN_POWER_ICE",
+      "CRUSH_GRIP",
+      "THUNDER"
+     ]
+    },
     "catch-1500": {
      "rank": 1197,
      "score": 34.7,
@@ -99956,6 +104844,15 @@
     "mega-10000": {
      "rank": 363,
      "score": 39.8,
+     "moveset": [
+      "HIDDEN_POWER_ICE",
+      "CRUSH_GRIP",
+      "THUNDER"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 544,
+     "score": 36.4,
      "moveset": [
       "HIDDEN_POWER_ICE",
       "CRUSH_GRIP",
@@ -100475,6 +105372,15 @@
       "EARTHQUAKE"
      ]
     },
+    "holiday-1500": {
+     "rank": 545,
+     "score": 10.8,
+     "moveset": [
+      "YAWN",
+      "BODY_SLAM",
+      "EARTHQUAKE"
+     ]
+    },
     "catch-1500": {
      "rank": 1204,
      "score": 11,
@@ -100556,6 +105462,15 @@
     "mega-10000": {
      "rank": 473,
      "score": 14.6,
+     "moveset": [
+      "YAWN",
+      "BODY_SLAM",
+      "EARTHQUAKE"
+     ]
+    },
+    "holiday-1500": {
+     "rank": 546,
+     "score": 8.6,
      "moveset": [
       "YAWN",
       "BODY_SLAM",

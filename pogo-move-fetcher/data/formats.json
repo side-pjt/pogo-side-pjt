@@ -1,5 +1,5 @@
 {
- "count": 10,
+ "count": 11,
  "formats": [
   {
    "key": "great",
@@ -72,6 +72,16 @@
    "count": 326
   },
   {
+   "key": "holiday-1500",
+   "cup": "holiday",
+   "cp": 1500,
+   "title": "Holiday Cup",
+   "ko": "홀리데이컵: 슈퍼리그 버전",
+   "nameSource": "official",
+   "source": "https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/rankings/holiday/overall/rankings-1500.json",
+   "count": 546
+  },
+  {
    "key": "euic2027-1500",
    "cup": "euic2027",
    "cp": 1500,
@@ -113,7 +123,6 @@
   "Custom"
  ],
  "noRanking": [
-  "holiday-1500",
   "fighting-1500",
   "jungle-1500",
   "love-1500",
