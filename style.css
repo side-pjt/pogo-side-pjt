@@ -2174,3 +2174,6 @@ main { gap: 18px; }
 .iv-list small.tag { display: block; min-height: 13px; font-size: 10.5px; opacity: .8; }
 .iv-list { min-width: 0 !important; width: 100%; }
 .iv-list th { white-space: normal; line-height: 1.2; }
+
+/* 탭 이름이 두 줄일 때 */
+#an-tabs .chip, .view-tabs .chip { line-height: 1.15; }
