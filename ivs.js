@@ -46,6 +46,7 @@ function paint() {
   const box = document.getElementById('iv-result');
   const chosen = document.querySelector('.cmp-picker .chosen');
 
+  paintVs();
   if (!mon) {
     chosen.hidden = true;
     document.querySelector('.ivs').hidden = true;
@@ -292,6 +293,60 @@ function pointsBlock(mine, all) {
   </div>`;
 }
 
+/* 상대를 골라 선 보기 — 상위 30종 밖의 상대도 검색해서 그 포켓몬 기준 선을 본다.
+   상대 노말어택은 배우는 것 전부, 스페셜어택은 추천(없으면 전부) */
+let vsMon = null;
+const vsBox = document.getElementById('bp-vs');
+const vsResult = document.getElementById('bp-vs-result');
+
+function vsMoves(rival) {
+  const row = (window.MOVESETS || {})[rival.id];
+  const rec = FORMAT_SETS[rival.id];
+  const fast = row ? row[0] : rival.fast.map(f => f.id);
+  const charged = rec ? rec.slice(1) : row ? (row[3] && row[3].length ? row[3] : row[1]) : [];
+  return { fast, charged };
+}
+
+function paintVs() {
+  if (!vsBox) return;
+  vsBox.hidden = !mon || !window.Breakpoints || !window.MOVES;
+  if (vsBox.hidden) return;
+  if (!vsMon) { vsResult.innerHTML = '<p class="placeholder">상대를 고르면 그 포켓몬 기준 선이 나옵니다.</p>'; return; }
+  const all = ranked(mon);
+  const mine = findBuild(mon, myIvs);
+  const pts = Breakpoints.compute(mon, all, [vsMon], {
+    movesets: FORMAT_SETS,
+    defaultIvs: (FORMAT_DATA[FORMAT.key] || {}).defaultIvs,
+    movesOf: vsMoves,
+  });
+  const rb = pts.rivals[0];
+  const total = pts.def.length + pts.hp.length + pts.atk.length;
+  const opened = [...vsResult.querySelectorAll('details')].map(d => d.open);
+  vsResult.innerHTML = `
+    <div class="bp-vs-head">
+      <img src="images/${encodeURIComponent(vsMon.img)}" alt="" width="40" height="40">
+      <div><strong>${nameHtml(vsMon)}</strong>
+        <span>${rankText(vsMon)} · 대표 개체 ${rb.ivs.join('/')} · 공격 ${rb.atk.toFixed(1)} 방어 ${rb.def.toFixed(1)} HP ${rb.hp}</span></div>
+      <button type="button" class="clear" id="bp-vs-clear" aria-label="상대 선택 해제">✕</button>
+    </div>
+    ${total ? '' : `<p class="iv-grade-note">${esc(mon.ko)}의 개체값으로는 ${esc(vsMon.ko)} 상대로 바뀌는 선이 없습니다.</p>`}
+    ${pts.def.length ? pointList('덜 맞는 선 · 방어', '상대 노말어택이 1 덜 들어오는 선입니다.', pts.def, mine, all[0], pts.uncapped) : ''}
+    ${pts.hp.length ? pointList('더 버티는 선 · 방어와 HP', '가득 찬 HP에서 상대 기술을 한 방 더 버티는 선입니다.', pts.hp, mine, all[0], pts.uncapped) : ''}
+    ${pts.atk.length ? pointList('더 때리는 선 · 공격', `내 노말어택(${esc(pts.myMove.name)})이 1 더 들어가는 선입니다.`, pts.atk, mine, all[0], pts.uncapped) : ''}`;
+  vsResult.querySelectorAll('details').forEach((d, i) => { if (opened[i]) d.open = true; });
+}
+
+if (vsBox) {
+  setupSearch(vsBox.querySelector('.bp-vs-picker'), m => { vsMon = m; urlSet('vs', m && m.id); paintVs(); });
+  vsResult.addEventListener('click', e => {
+    if (e.target.closest('#bp-vs-clear')) { vsMon = null; urlSet('vs', null); paintVs(); return; }
+    const btn = e.target.closest('.bp-pick');
+    if (!btn) return;
+    myIvs = btn.dataset.ivs.split('/').map(Number);
+    paint();
+  });
+}
+
 function card(title, b, best, note, cls) {
   const p = ((b.product / best.product) * 100).toFixed(1);
   return `<div class="iv-card ${cls}">
@@ -388,5 +443,6 @@ const floorEl = document.getElementById('iv-floor');
 floorEl.innerHTML = FLOOR_OPTIONS.map(([v, t]) => `<option value="${v}">${t} · ${v}~15</option>`).join('');
 floorEl.addEventListener('change', () => { floorSel = parseInt(floorEl.value, 10) || 0; paint(); });
 
+vsMon = monFromUrl('vs');
 setMon(monFromUrl('p') || byRank(1));
 paint();
