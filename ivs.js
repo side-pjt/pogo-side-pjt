@@ -92,9 +92,13 @@ function paint() {
 
   const pct = b => ((b.product / best.product) * 100).toFixed(1);
 
+  // 다시 그려도 펼쳐 둔 칸(나머지 선·숫자 자세히)은 그대로 둔다
+  const opened = [...box.querySelectorAll('details')].map(d => d.open);
+
   box.innerHTML = `
     ${gradeBlock(mine, best, all)}
     ${statBars(mine, best, hundo)}
+    ${pointsBlock(mine, all)}
 
     <details class="more">
       <summary>숫자로 자세히 보기</summary>
@@ -121,6 +125,7 @@ function paint() {
 
     ${verdictBlock(mine, best, hundo)}
     </details>`;
+  box.querySelectorAll('details').forEach((d, i) => { if (opened[i]) d.open = true; });
 }
 
 /* 전체 조합 중 순위를 등급으로 바꾼다. 기준은 임의로 정한 것이라 화면에도 적어 둔다. */
@@ -196,6 +201,95 @@ function statBars(mine, best, hundo) {
       </div>
       <p class="iv-grade-note">막대는 차이가 잘 보이도록 최댓값의 70%부터 그렸습니다.</p>
     </div>`;
+}
+
+/* ------------------------------------------------------------------
+   꼭 챙길 선 — 노말어택 데미지가 1 바뀌는 개체값 지점 (계산은 breakpoints.js)
+   순위(스탯곱)와 별개로, 이 선을 넘느냐에 따라 자주 만나는 상대와의 노말어택 싸움이 달라진다.
+------------------------------------------------------------------ */
+const POINT_RIVALS = 30;   // 지금 포맷 상위 몇 종을 상대로 볼지
+const POINT_SHOW = 4;      // 먼저 보여 줄 개수. 나머지는 접어 둔다
+const pointCache = new Map();
+
+function pointsOf(all) {
+  const key = `${mon.id}:${floorSel}:${BattleCore.maxLevel()}`;
+  if (!pointCache.has(key)) pointCache.set(key, Breakpoints.compute(mon, all, DATA.slice(0, POINT_RIVALS), {
+    movesets: FORMAT_SETS,
+    defaultIvs: (FORMAT_DATA[FORMAT.key] || {}).defaultIvs,
+  }));
+  return pointCache.get(key);
+}
+
+const statText = v => (Math.ceil(v * 100) / 100).toFixed(2);   // 선은 올림 — 적힌 값 이상이면 반드시 넘는다
+
+const bestNoteOf = (p, top) => p.top
+  ? '1등 개체도 넘습니다'
+  : `1등 개체는 못 넘습니다 · 넘는 최고 개체 <button type="button" class="bp-pick" data-ivs="${p.best.ivs.join('/')}">${p.best.ivs.join(' / ')}</button> ${p.best.rank}위, 1등의 ${(p.best.product / top.product * 100).toFixed(1)}%`;
+
+/* 버티는 선 — 방어와 HP 가 같이 정해서 스탯 값 대신 내 개체가 몇 방 버티는지를 적는다 */
+function surviveRow(p, mine, top) {
+  const ok = Breakpoints.passes(p, mine);
+  const share = Math.round(p.pass / p.total * 100);
+  return `<li class="bp-row ${ok ? 'ok' : 'no'}">
+    <img src="images/${encodeURIComponent(p.rival.img)}" alt="" width="30" height="30" loading="lazy" decoding="async">
+    <div class="bp-main">
+      <b>${esc(p.rival.ko)} ${esc(p.move.name)} <span class="bp-dmg">${p.from}방 → ${p.to}방</span></b>
+      <span>${p.move.fast ? '노말어택' : '스페셜어택'} · 조합의 ${share}%가 넘음</span>
+      <span>${bestNoteOf(p, top)}</span>
+    </div>
+    <em class="bp-flag">${ok ? '넘음' : '못 넘음'}<small>내 개체 ${p.hitsOf(mine)}방</small></em>
+  </li>`;
+}
+
+function pointRow(p, mine, top, uncapped) {
+  if (p.kind === 'hp') return surviveRow(p, mine, top);
+  const isDef = p.kind === 'def';
+  const word = isDef ? '방어' : '공격';
+  const ok = Breakpoints.passes(p, mine);
+  const share = Math.round(p.pass / p.total * 100);
+  const ivNote = uncapped ? ` (${word} 개체값 ${p.ivMin} 이상)` : '';
+  const bestNote = bestNoteOf(p, top);
+  return `<li class="bp-row ${ok ? 'ok' : 'no'}">
+    <img src="images/${encodeURIComponent(p.rival.img)}" alt="" width="30" height="30" loading="lazy" decoding="async">
+    <div class="bp-main">
+      <b>${esc(p.rival.ko)} ${esc(p.move.name)} <span class="bp-dmg">${p.from} → ${p.to}</span></b>
+      <span>${word} <strong>${statText(p.stat)}</strong> 이상${ivNote} · 조합의 ${share}%가 넘음</span>
+      <span>${bestNote}</span>
+    </div>
+    <em class="bp-flag">${ok ? '넘음' : '못 넘음'}<small>내 ${word} ${(isDef ? mine.def : mine.atk).toFixed(2)}</small></em>
+  </li>`;
+}
+
+function pointList(title, sub, list, mine, top, uncapped) {
+  if (!list.length) return `<div class="bp-group"><h4>${title}</h4><p class="iv-grade-note">${sub} 이 조건에서는 개체값으로 바뀌는 선이 없습니다.</p></div>`;
+  const rows = list.map(p => pointRow(p, mine, top, uncapped));
+  const rest = rows.slice(POINT_SHOW);
+  return `<div class="bp-group">
+    <h4>${title}</h4>
+    <p class="iv-grade-note">${sub}</p>
+    <ul class="bp-list">${rows.slice(0, POINT_SHOW).join('')}</ul>
+    ${rest.length ? `<details class="more bp-more"><summary>나머지 ${rest.length}개 더 보기</summary><ul class="bp-list">${rest.join('')}</ul></details>` : ''}
+  </div>`;
+}
+
+function pointsBlock(mine, all) {
+  if (!window.Breakpoints || !window.MOVES) return '';
+  const pts = pointsOf(all);
+  const top = all[0];
+  const count = list => `${list.filter(p => Breakpoints.passes(p, mine)).length}/${list.length}`;
+  const mySub = pts.myMove
+    ? `내 노말어택(${esc(pts.myMove.name)})이 1 더 들어가는 선입니다. 내 개체는 ${count(pts.atk)}개를 넘습니다.`
+    : '추천 노말어택 정보가 없습니다.';
+  return `<div class="panel inner bp">
+    <h3>꼭 챙길 선</h3>
+    <p class="answer-sub">노말어택 데미지가 1 바뀌거나, 상대 기술을 한 방 더 버티는 선입니다. 순위가 조금 낮아도 이 선을 넘는 개체가 실전에서 나을 때가 있습니다.
+      개체값을 누르면 그 개체로 바꿔 봅니다.</p>
+    ${pointList('덜 맞는 선 · 방어', `상대 노말어택이 1 덜 들어오는 선입니다. 내 개체는 ${count(pts.def)}개를 넘습니다.`, pts.def, mine, top, pts.uncapped)}
+    ${pointList('더 버티는 선 · 방어와 HP', `가득 찬 HP에서 상대 기술을 한 방 더 버티는 선입니다(2방 → 3방은 3방째에 쓰러진다는 뜻). 내 개체는 ${count(pts.hp)}개를 넘습니다.`, pts.hp, mine, top, pts.uncapped)}
+    ${pointList('더 때리는 선 · 공격', mySub, pts.atk, mine, top, pts.uncapped)}
+    <p class="iv-grade-note">상대는 ${esc(FORMAT.ko)} 상위 ${POINT_RIVALS}종의 대표 개체(PvPoke 기본 개체값, 없으면 1등 개체)와 추천 기술 기준입니다. 버티는 선은 방어막·능력치 변화 없이 가득 찬 HP에서 그 기술만 맞는 경우입니다.
+      상대 개체값이 다르면 선이 조금 움직입니다. 데미지 변화가 크고 순위 높은 상대의 선부터 보여 줍니다.</p>
+  </div>`;
 }
 
 function card(title, b, best, note, cls) {
@@ -281,6 +375,14 @@ if (Format.isMaster) {
   document.querySelector('main.wrap').prepend(note);
   document.querySelector('.top .meta span').textContent = 'CP 제한 없음';
 }
+
+// 지점 줄의 개체값을 누르면 그 개체로 바꾼다 (결과 칸은 매번 새로 그려서 바깥에서 받는다)
+document.getElementById('iv-result').addEventListener('click', e => {
+  const btn = e.target.closest('.bp-pick');
+  if (!btn) return;
+  myIvs = btn.dataset.ivs.split('/').map(Number);
+  paint();
+});
 
 const floorEl = document.getElementById('iv-floor');
 floorEl.innerHTML = FLOOR_OPTIONS.map(([v, t]) => `<option value="${v}">${t} · ${v}~15</option>`).join('');
