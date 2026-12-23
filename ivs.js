@@ -128,7 +128,7 @@ function paint() {
   const note = !pts ? '' : vsMon
     ? `<p class="iv-grade-note">${esc(vsMon.ko)}의 대표 개체 기준입니다. 노말어택은 배우는 것 전부, 스페셜어택은 추천 기술을 봅니다. 상대 개체값이 다르면 수치가 조금 움직입니다.</p>`
     : pointNote();
-  const list = kind => pointList(TERMS[kind].title, TERMS[kind].sub(scope), scope[kind], mine, best, scope.uncapped) + note;
+  const list = kind => pointList(TERMS[kind].title, TERMS[kind].sub(scope), scope[kind], mine, best, scope.uncapped) + GLOSSARY + note;
   const pane = {
     sum: () => verdictTwo(mine, best, all) + statBars(mine, best, hundo) + numbers,
     atk: () => list('atk'),
@@ -301,7 +301,7 @@ function pointRow(p, mine, top, uncapped) {
   return `<li class="bp-row ${ok ? 'ok' : 'no'}">
     <img src="images/${encodeURIComponent(p.rival.img)}" alt="" width="30" height="30" loading="lazy" decoding="async">
     <div class="bp-main">
-      <b>${esc(p.rival.ko)} ${esc(p.move.name)} <span class="bp-dmg">${p.from} → ${p.to}</span></b>
+      <b>${esc(p.rival.ko)} ${esc(p.move.name)} <span class="bp-dmg"><small>${isDef ? '받는 딜' : '주는 딜'}</small> ${p.from} → ${p.to}</span></b>
       <span>${word} <strong>${statText(p.stat)}</strong> 이상${ivNote} · 내 ${word} ${my.toFixed(2)}</span>
       <span>조합 ${share}%가 달성 · ${bestNote}</span>
     </div>
@@ -325,12 +325,23 @@ function pointList(title, sub, list, mine, top, uncapped) {
 let tab = 'sum';
 /* 용어는 대전 커뮤니티에서 쓰는 말 그대로 — 브레이크포인트(공격)·벌크포인트(방어)·확정타수(몇 방에 쓰러지나) */
 const TERMS = {
-  atk: { name: '브레이크포인트', title: '브레이크포인트 · 내 평타',
+  atk: { name: '브레이크포인트', plain: '내 평타 딜 +1', title: '브레이크포인트 · 내 평타',
     sub: pts => pts.myMove ? `내 노말어택(${esc(pts.myMove.name)}) 데미지가 1 오르는 공격 수치입니다.` : '추천 노말어택 정보가 없습니다.' },
-  def: { name: '벌크포인트', title: '벌크포인트 · 상대 평타', sub: () => '상대 노말어택 데미지가 1 줄어드는 방어 수치입니다.' },
-  hp: { name: '확정타수', title: '확정타수 · 상대 차징기와 평타', sub: () => '가득 찬 HP에서 상대 기술 몇 방에 쓰러지는지입니다. 확정 2타 → 3타면 한 방 더 버팁니다.' },
+  def: { name: '벌크포인트', plain: '받는 평타 딜 −1', title: '벌크포인트 · 상대 평타', sub: () => '상대 노말어택 데미지가 1 줄어드는 방어 수치입니다.' },
+  hp: { name: '확정타수', plain: '한 방 더 버티기', title: '확정타수 · 상대 차징기와 평타', sub: () => '가득 찬 HP에서 상대 기술 몇 방에 쓰러지는지입니다. 확정 2타 → 3타면 한 방 더 버팁니다.' },
 };
 const KINDS = ['atk', 'def', 'hp'];
+/* 용어 풀이 — 지점 탭마다 접어서 붙인다. 처음 보는 사람도 숫자를 읽을 수 있게 */
+const GLOSSARY = `<details class="more bp-gloss">
+  <summary>용어가 헷갈리면</summary>
+  <dl>
+    <dt>브레이크포인트</dt><dd>내 공격이 이 수치 이상이면 <b>내 평타가 1 더</b> 들어갑니다. 평타는 한 방이 3~8이라 1 차이가 큽니다.</dd>
+    <dt>벌크포인트</dt><dd>내 방어가 이 수치 이상이면 <b>상대 평타를 1 덜</b> 맞습니다.</dd>
+    <dt>확정타수</dt><dd>가득 찬 HP에서 그 기술 몇 방에 쓰러지는지입니다. 확정 2타 → 3타는 <b>한 방 더 버틴다</b>는 뜻이고, 방어와 HP가 함께 정합니다.</dd>
+    <dt>달성 · 미달</dt><dd>지금 넣은 개체값이 그 지점에 닿았는지입니다. 오른쪽 숫자는 얼마나 남거나 모자라는지입니다.</dd>
+    <dt>조합 N%가 달성</dt><dd>이 포켓몬의 개체값 조합 중 그 지점에 닿는 비율입니다. 낮을수록 고르기 까다로운 지점입니다.</dd>
+  </dl>
+</details>`;
 const TABS = [['sum', '요약'], ['atk', TERMS.atk.name], ['def', TERMS.def.name], ['hp', TERMS.hp.name], ['cmp', '개체 비교']];
 const passCount = (list, b) => list.filter(p => Breakpoints.passes(p, b)).length;
 
@@ -352,7 +363,7 @@ function summaryBlock(pts, mine) {
     const n = passCount(list, mine);
     const cls = !list.length ? '' : n === list.length ? 'good' : n >= list.length / 2 ? 'acc' : 'bad';
     return `<button type="button" class="iv-verdict bp-sum" data-tab="${key}"><span class="k">${name}</span>
-      <b class="${cls}">${list.length ? `${n} / ${list.length}` : '없음'}</b><span>달성</span></button>`;
+      <b class="${cls}">${list.length ? `${n} / ${list.length}` : '없음'}</b><span>${TERMS[key].plain}</span></button>`;
   }).join('');
   const miss = missed.length
     ? `<ul class="bp-miss">${missed.slice(0, 2).map(p => `<li><button type="button" data-tab="${p.kind}">미달 · <b>${pointTitle(p)}</b> <span>${pointNeed(p)}</span></button></li>`).join('')}</ul>
