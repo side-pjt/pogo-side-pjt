@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>상성·기술 · GO배틀리그 가이드</title>
+<title>포켓몬 분석 · GO배틀리그 가이드</title>
 <meta name="description" content="포켓몬 GO배틀리그 가이드 — 슈퍼·하이퍼·마스터리그·시즌 컵 대전 도구 모음 — CCT·CMP·개체값·팀 조합·타입 상성·기술표">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=5bab59ce">
+<link rel="stylesheet" href="style.css?v=fa2d15d2">
 <script src="theme.js?v=b16957fd"></script>
 </head>
 <body>
@@ -39,19 +39,20 @@
     <img class="brand-img" src="sidebar-brand.png" alt="" width="408" height="152">
     <span class="brand-sub">포켓몬 GO</span>
     <span class="brand-name">GO배틀리그 가이드</span>
-    <span class="brand-page">상성·기술</span>
+    <span class="brand-page">포켓몬 분석</span>
   </a>
   <nav class="nav">
     <a href="season.html"><span class="nav-ico" aria-hidden="true">시즌</span>시즌 일정</a>
+    <!-- 밸런스 패치 메뉴: 패치 기간이 끝나 가려 둔다 (patch.html 은 그대로 열린다). 다시 열 때 아래 줄을 되살린다
     <a href="patch.html"><span class="nav-ico" aria-hidden="true">밸패</span>밸런스 패치</a>
+    -->
     <span class="nav-sep" aria-hidden="true"></span>
     <a href="index.html"><span class="nav-ico" aria-hidden="true">CCT</span>차징 타이밍</a>
     <a href="cmp.html"><span class="nav-ico" aria-hidden="true">CMP</span>차징 우선권</a>
     <a href="battle.html"><span class="nav-ico" aria-hidden="true">SIM</span>배틀 시뮬</a>
     <span class="nav-sep" aria-hidden="true"></span>
-    <a href="ivs.html"><span class="nav-ico" aria-hidden="true">IV</span>개체값 고르기</a>
     <a href="team.html"><span class="nav-ico" aria-hidden="true">팀</span>팀 조합 유형</a>
-    <a href="types.html"><span class="nav-ico" aria-hidden="true">상성</span>상성·기술</a>
+    <a href="types.html"><span class="nav-ico" aria-hidden="true">분석</span>포켓몬 분석</a>
   </nav>
   <p class="side-note">CP 1500 · 슈퍼리그<br>데이터 PvPoke · PoGoMate</p>
 </aside>
@@ -60,8 +61,8 @@
 
 <header class="top">
   <div class="wrap">
-    <h1>상성·기술</h1>
-    <p class="sub">포켓몬 하나로 타입 상성과 쓸 수 있는 기술을 함께</p>
+    <h1>포켓몬 분석</h1>
+    <p class="sub">포켓몬 하나로 상성 · 기술 · 개체값 · 체급을 한 곳에서</p>
     <div class="meta"><span>포켓몬 GO 기준 (본편과 배수가 다름)</span><span><em class="fmt" data-format="name">슈퍼리그</em> 기준 추천</span></div>
   </div>
 </header>
@@ -69,7 +70,10 @@
 <main class="wrap">
 
   <section class="panel">
-    <h2>포켓몬 고르기</h2>
+    <div class="picker-head">
+      <h2>포켓몬 고르기</h2>
+      <div class="buddy-inline" data-buddy="toggle"></div>
+    </div>
     <div id="src-mon" class="src-mon">
       <div class="combo">
         <input type="search" class="search" placeholder="포켓몬 이름으로 검색 (한글·영문)" autocomplete="off" aria-label="포켓몬 검색">
@@ -90,11 +94,66 @@
       <p class="tpick-hint">1~2개를 고르세요. 3번째를 누르면 먼저 고른 것이 빠집니다.</p>
     </details>
   </section>
-  <nav class="jump" id="jump" aria-label="이 페이지 바로가기">
-    <a href="#dmg-in">받는 피해</a><a href="#dmg-out">주는 피해</a><a href="#mv-result">기술</a><a href="#size-result">체급</a><a href="#chart">상성표</a><a href="#help">보는 법</a>
-  </nav>
+  <div class="an-top" id="an-top">
+    <div id="iv-me" class="iv-me" hidden></div>
+    <div class="iv-tabs an-tabs" id="an-tabs" role="tablist" aria-label="분석 나눠 보기"></div>
+  </div>
+
+  <section class="panel an-foe" id="foe-box" hidden>
+    <div class="picker bp-vs-picker" id="foe-mon">
+      <label class="bp-vs-label" for="foe-search">상대</label>
+      <div class="combo">
+        <input type="search" class="search" id="foe-search" placeholder="상대 포켓몬 검색 · 비우면 상위 30종" autocomplete="off" aria-label="상대 포켓몬 검색">
+        <ul class="results" hidden></ul>
+      </div>
+    </div>
+    <div id="foe-chosen" aria-live="polite"></div>
+    <details class="more tpick-fold" id="foe-fold">
+      <summary>타입으로 고르기</summary>
+      <div class="tpick" id="foe-pick"></div>
+      <p class="tpick-hint">최대 2개. 기술 위력에만 반영됩니다. 개체값 지점은 상대 포켓몬을 골라야 바뀝니다.</p>
+    </details>
+  </section>
+
   <section class="result" id="out-def" aria-live="polite"></section>
   <section class="result" id="mv-result" aria-live="polite" hidden></section>
+  <section class="result" id="iv-result" hidden>
+    <div class="ivs">
+      <div class="preset-row">
+        <button type="button" class="chip iv-quick" data-ivs="15/15/15">15 · 15 · 15</button>
+        <button type="button" class="chip iv-quick" data-ivs="0/15/15">0 · 15 · 15</button>
+        <button type="button" class="chip iv-quick" data-ivs="0/0/0">0 · 0 · 0</button>
+        <button type="button" class="chip iv-quick" id="iv-pv" data-ivs="" hidden></button>
+      </div>
+      <div class="iv-row">
+        <label>공격 <input type="number" class="iv-input" min="0" max="15" step="1" inputmode="numeric"></label>
+        <label>방어 <input type="number" class="iv-input" min="0" max="15" step="1" inputmode="numeric"></label>
+        <label>HP <input type="number" class="iv-input" min="0" max="15" step="1" inputmode="numeric"></label>
+      </div>
+      <label class="iv-rank">얻은 방법 <select id="iv-floor" aria-label="얻은 방법(개체값 하한)"></select></label>
+      <p class="iv-grade-note" id="iv-floor-note"></p>
+      <label class="iv-rank">개체 순위 <input type="number" class="iv-rank-input" min="1" max="4096" step="1" inputmode="numeric" placeholder="1~4096" aria-label="개체 순위"><small>등 (1등이 가장 좋은 개체)</small></label>
+    </div>
+    <div id="iv-out" aria-live="polite"></div>
+    <div id="iv-pane" class="iv-pane" aria-live="polite"></div>
+    <details class="more iv-why">
+      <summary>왜 공격이 낮은 개체를 쓰나요?</summary>
+      <div class="lead-grid">
+        <div class="lead-item"><span class="n">1</span>
+          <p><b><em class="fmt" data-format="cap">CP 1500</em> 제한이 있습니다.</b> 이 선을 넘으면 <em class="fmt" data-format="name">슈퍼리그</em>에 못 나갑니다.</p></div>
+        <div class="lead-item"><span class="n">2</span>
+          <p><b>공격은 CP를 가장 많이 올립니다.</b> 공격이 높으면 낮은 레벨에서 CP 상한에 도달해 버립니다.</p></div>
+        <div class="lead-item"><span class="n">3</span>
+          <p><b>공격이 낮으면 레벨을 더 올릴 수 있습니다.</b> 그만큼 방어와 HP가 커져서 오래 버팁니다.</p></div>
+      </div>
+      <ul class="tips">
+        <li><strong>무조건 0/15/15가 정답은 아닙니다</strong> 포켓몬마다 최적 조합이 다릅니다</li>
+        <li><strong>레벨 상한 <span data-buddy="level"></span> 기준입니다</strong> <span data-buddy="levelnote"></span></li>
+        <li><strong>버티는 힘과 차징 우선권은 반대로 갑니다</strong> 1등 개체는 오래 버티지만 공격이 낮아 CMP에서 집니다.
+          <a href="cmp.html">CMP 계산기</a>에서 확인해 보세요</li>
+      </ul>
+    </details>
+  </section>
   <section class="result" id="size-result" hidden>
     <div class="combo size-find">
       <input type="search" class="search" placeholder="체급 비교할 포켓몬 검색 (한글·영문)" autocomplete="off" aria-label="체급 비교할 포켓몬 검색">
@@ -158,7 +217,9 @@
 <script src="format.js?v=6209904f"></script>
 <script src="data/moves.js?v=f091dc22"></script>
 <script src="common.js?v=e6d5e591"></script>
-<script src="battle-core.js?v=8b8ea836"></script>
-<script src="types.js?v=8d2c7d99"></script>
+<script src="battle-core.js?v=cd52fde5"></script>
+<script src="breakpoints.js?v=f4a25d64"></script>
+<script src="iv-panel.js?v=78e41cbf"></script>
+<script src="types.js?v=324cd1df"></script>
 </body>
 </html>
