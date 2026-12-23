@@ -325,10 +325,10 @@ function pointList(title, sub, list, mine, top, uncapped) {
 let tab = 'sum';
 /* 용어는 대전 커뮤니티에서 쓰는 말 그대로 — 브레이크포인트(공격)·벌크포인트(방어)·확정타수(몇 방에 쓰러지나) */
 const TERMS = {
-  atk: { name: '브레이크포인트', title: '브레이크포인트 · 공격',
+  atk: { name: '브레이크포인트', title: '브레이크포인트 · 내 평타',
     sub: pts => pts.myMove ? `내 노말어택(${esc(pts.myMove.name)}) 데미지가 1 오르는 공격 수치입니다.` : '추천 노말어택 정보가 없습니다.' },
-  def: { name: '벌크포인트', title: '벌크포인트 · 방어', sub: () => '상대 노말어택 데미지가 1 줄어드는 방어 수치입니다.' },
-  hp: { name: '확정타수', title: '확정타수 · 방어와 HP', sub: () => '가득 찬 HP에서 상대 기술 몇 방에 쓰러지는지입니다. 확정 2타 → 3타면 한 방 더 버팁니다.' },
+  def: { name: '벌크포인트', title: '벌크포인트 · 상대 평타', sub: () => '상대 노말어택 데미지가 1 줄어드는 방어 수치입니다.' },
+  hp: { name: '확정타수', title: '확정타수 · 상대 차징기와 평타', sub: () => '가득 찬 HP에서 상대 기술 몇 방에 쓰러지는지입니다. 확정 2타 → 3타면 한 방 더 버팁니다.' },
 };
 const KINDS = ['atk', 'def', 'hp'];
 const TABS = [['sum', '요약'], ['atk', TERMS.atk.name], ['def', TERMS.def.name], ['hp', TERMS.hp.name], ['cmp', '개체 비교']];
