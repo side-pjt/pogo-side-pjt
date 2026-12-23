@@ -126,7 +126,7 @@ function paint() {
   if (!pts && tab !== 'sum') tab = 'sum';
   const note = pts ? pointNote() : '';
   const pane = {
-    sum: () => statBars(mine, best, hundo) + numbers,
+    sum: () => verdictTwo(mine, best, all) + statBars(mine, best, hundo) + numbers,
     def: () => pointList('덜 맞는 선 · 방어', '상대 노말어택이 1 덜 들어오는 선입니다.', pts.def, mine, best, pts.uncapped) + note,
     hp: () => pointList('더 버티는 선 · 방어와 HP', '가득 찬 HP에서 상대 기술을 한 방 더 버티는 선입니다(2방 → 3방은 3방째에 쓰러진다는 뜻).', pts.hp, mine, best, pts.uncapped) + note,
     atk: () => pointList('더 때리는 선 · 공격', pts.myMove ? `내 노말어택(${esc(pts.myMove.name)})이 1 더 들어가는 선입니다.` : '추천 노말어택 정보가 없습니다.', pts.atk, mine, best, pts.uncapped) + note,
@@ -135,6 +135,7 @@ function paint() {
   }[tab]();
 
   box.innerHTML = `
+    ${meBar(mine, all)}
     ${gradeBlock(mine, best, all)}
     ${pts ? summaryBlock(pts, mine) : ''}
     ${pts ? tabBar(pts, mine) : ''}
@@ -158,12 +159,7 @@ function gradeBlock(mine, best, all) {
   const total = all.length;
   const topPct = Math.max(0.1, mine.rank / total * 100);
   const g = gradeOf(mine.rank, total);
-  const hold = mine.product / best.product * 100;
-  const holdLabel = hold >= 99 ? ['매우 좋음', 'good'] : hold >= 97 ? ['좋음', 'good'] : hold >= 94 ? ['보통', 'acc'] : ['약함', 'bad'];
 
-  // 공격 실수치가 전체 조합 중 얼마나 높은지 = 차징 우선권(CMP) 쪽 강도
-  const beaten = all.filter(b => b.atk < mine.atk).length / total * 100;
-  const cmpLabel = beaten >= 70 ? ['강함', 'good'] : beaten >= 30 ? ['보통', 'acc'] : ['약함', 'bad'];
 
   return `
     <div class="iv-grade">
@@ -174,6 +170,17 @@ function gradeBlock(mine, best, all) {
         <div class="iv-pct"><i style="width:${(100 - topPct).toFixed(1)}%"></i></div>
       </div>
     </div>
+`;
+}
+
+/* 오래 버티기·차징 우선권 판정 — 요약 탭 */
+function verdictTwo(mine, best, all) {
+  const total = all.length;
+  const hold = mine.product / best.product * 100;
+  const holdLabel = hold >= 99 ? ['매우 좋음', 'good'] : hold >= 97 ? ['좋음', 'good'] : hold >= 94 ? ['보통', 'acc'] : ['약함', 'bad'];
+  const beaten = all.filter(b => b.atk < mine.atk).length / total * 100;
+  const cmpLabel = beaten >= 70 ? ['강함', 'good'] : beaten >= 30 ? ['보통', 'acc'] : ['약함', 'bad'];
+  return `
     <div class="iv-two">
       <div class="iv-verdict"><span class="k">오래 버티기</span>
         <b class="${holdLabel[1]}">${holdLabel[0]} · 1등의 ${hold.toFixed(1)}%</b>
@@ -239,9 +246,21 @@ function pointsOf(all) {
 
 const statText = v => (Math.ceil(v * 100) / 100).toFixed(2);   // 선은 올림 — 적힌 값 이상이면 반드시 넘는다
 
+/* 스크롤해도 따라오는 내 개체 줄 — 어떤 포켓몬·개체값을 보고 있는지 늘 보인다 */
+function meBar(mine, all) {
+  return `<div class="iv-me">
+    <img src="images/${encodeURIComponent(mon.img)}" alt="" width="34" height="34">
+    <div class="iv-me-name"><b>${esc(mon.ko)}</b><span>${countText(all.length)}조합 중 ${mine.rank}위 · Lv${mine.level} · CP ${mine.cp}</span></div>
+    <div class="iv-me-ivs" aria-label="내 개체값 공격 ${mine.ivs[0]} 방어 ${mine.ivs[1]} HP ${mine.ivs[2]}">
+      <span><small>공</small>${mine.ivs[0]}</span><span><small>방</small>${mine.ivs[1]}</span><span><small>HP</small>${mine.ivs[2]}</span>
+    </div>
+    <button type="button" class="chip" data-edit="1">바꾸기</button>
+  </div>`;
+}
+
 const bestNoteOf = (p, top) => p.top
-  ? '1등 개체도 넘습니다'
-  : `1등 개체는 못 넘습니다 · 넘는 최고 개체 <button type="button" class="bp-pick" data-ivs="${p.best.ivs.join('/')}">${p.best.ivs.join(' / ')}</button> ${p.best.rank}위, 1등의 ${(p.best.product / top.product * 100).toFixed(1)}%`;
+  ? '1등 개체도 넘음'
+  : `1등 개체는 못 넘음 · 넘는 최고 <button type="button" class="bp-pick" data-ivs="${p.best.ivs.join('/')}">${p.best.ivs.join(' / ')}</button> ${p.best.rank}위, 1등의 ${(p.best.product / top.product * 100).toFixed(1)}%`;
 
 /* 버티는 선 — 방어와 HP 가 같이 정해서 스탯 값 대신 내 개체가 몇 방 버티는지를 적는다 */
 function surviveRow(p, mine, top) {
@@ -251,10 +270,10 @@ function surviveRow(p, mine, top) {
     <img src="images/${encodeURIComponent(p.rival.img)}" alt="" width="30" height="30" loading="lazy" decoding="async">
     <div class="bp-main">
       <b>${esc(p.rival.ko)} ${esc(p.move.name)} <span class="bp-dmg">${p.from}방 → ${p.to}방</span></b>
-      <span>${p.move.fast ? '노말어택' : '스페셜어택'} · 조합의 ${share}%가 넘음</span>
-      <span>${bestNoteOf(p, top)}</span>
+      <span>${p.move.fast ? '노말어택' : '스페셜어택'} · 내 개체는 <strong>${p.hitsOf(mine)}방</strong>째에 쓰러짐</span>
+      <span>조합 ${share}%가 넘음 · ${bestNoteOf(p, top)}</span>
     </div>
-    <em class="bp-flag">${ok ? '넘음' : '못 넘음'}<small>내 개체 ${p.hitsOf(mine)}방</small></em>
+    <em class="bp-flag">${ok ? '넘음' : '못 넘음'}</em>
   </li>`;
 }
 
@@ -266,14 +285,17 @@ function pointRow(p, mine, top, uncapped) {
   const share = Math.round(p.pass / p.total * 100);
   const ivNote = uncapped ? ` (${word} 개체값 ${p.ivMin} 이상)` : '';
   const bestNote = bestNoteOf(p, top);
+  const my = isDef ? mine.def : mine.atk;
+  const gap = Math.abs(my - p.stat);
+  const gapText = gap < 0.005 ? '딱 맞음' : `${gap.toFixed(2)} ${ok ? '여유' : '부족'}`;
   return `<li class="bp-row ${ok ? 'ok' : 'no'}">
     <img src="images/${encodeURIComponent(p.rival.img)}" alt="" width="30" height="30" loading="lazy" decoding="async">
     <div class="bp-main">
       <b>${esc(p.rival.ko)} ${esc(p.move.name)} <span class="bp-dmg">${p.from} → ${p.to}</span></b>
-      <span>${word} <strong>${statText(p.stat)}</strong> 이상${ivNote} · 조합의 ${share}%가 넘음</span>
-      <span>${bestNote}</span>
+      <span>${word} <strong>${statText(p.stat)}</strong> 이상${ivNote} · 내 ${word} ${my.toFixed(2)}</span>
+      <span>조합 ${share}%가 넘음 · ${bestNote}</span>
     </div>
-    <em class="bp-flag">${ok ? '넘음' : '못 넘음'}<small>내 ${word} ${(isDef ? mine.def : mine.atk).toFixed(2)}</small></em>
+    <em class="bp-flag">${ok ? '넘음' : '못 넘음'}<small>${gapText}</small></em>
   </li>`;
 }
 
@@ -506,6 +528,12 @@ if (Format.isMaster) {
 // 지점 줄의 개체값을 누르면 그 개체로 바꾼다 (결과 칸은 매번 새로 그려서 바깥에서 받는다)
 const resultEl = document.getElementById('iv-result');
 resultEl.addEventListener('click', e => {
+  if (e.target.closest('[data-edit]')) {   // 개체값 칸으로 올라가 바로 고친다
+    const first = document.querySelector('.iv-input');
+    document.querySelector('.cmp-picker').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (first) first.focus({ preventScroll: true });
+    return;
+  }
   const go = e.target.closest('[data-tab]');
   if (go) { tab = go.dataset.tab; urlSet('tab', tab === 'sum' ? null : tab); paint(); return; }
   const cand = e.target.closest('[data-cand]');
@@ -535,5 +563,16 @@ floorEl.addEventListener('change', () => { floorSel = parseInt(floorEl.value, 10
 
 vsMon = monFromUrl('vs');
 tab = TABS.some(t => t[0] === urlGet('tab')) ? urlGet('tab') : vsMon ? 'vs' : 'sum';
+/* 폰은 위에 붙는 상단 바가 있어서, 내 개체 줄이 그 아래에 붙도록 높이를 잰다 */
+function syncMeTop() {
+  const bar = document.querySelector('.sidebar');
+  const phone = matchMedia('(max-width: 860px)').matches;
+  document.documentElement.style.setProperty('--me-top', (phone && bar ? bar.offsetHeight : 0) + 'px');
+}
+syncMeTop();
+addEventListener('resize', syncMeTop);
+// 상단 바는 리그 선택·열린 리그 표시가 나중에 채워져 높이가 바뀐다
+if (window.ResizeObserver && document.querySelector('.sidebar')) new ResizeObserver(syncMeTop).observe(document.querySelector('.sidebar'));
+
 setMon(monFromUrl('p') || byRank(1));
 paint();
