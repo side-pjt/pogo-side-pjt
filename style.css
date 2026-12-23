@@ -1018,7 +1018,9 @@ main { gap: 18px; }
 .bp-more { margin-top: 8px; }
 /* 내 개체 줄 — 결과를 내려 봐도 위에 붙어 따라온다 */
 .iv-me { position: sticky; top: var(--me-top, 0px); z-index: 20; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto; gap: 10px; align-items: center;
-  margin: -6px -6px 12px; padding: 8px 10px; background: var(--panel-2); border: var(--bw) solid var(--accent); border-radius: calc(12px * var(--rk)); }
+  margin: -6px -6px 12px; padding: 8px 10px;
+ background: var(--panel-2); border: var(--bw) solid var(--accent); border-radius: calc(12px * var(--rk)); }
+.iv-me[hidden] { display: none; }
 .iv-me img { width: 34px; height: 34px; object-fit: contain; }
 .iv-me-name { display: grid; min-width: 0; }
 .iv-me-name b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1056,7 +1058,10 @@ main { gap: 18px; }
 .cmp-lines .tag { display: inline-block; font-size: 11px; border: var(--bw) solid var(--line); border-radius: calc(6px * var(--rk)); padding: 0 5px; margin-right: 6px; }
 .bp-group h4 small { font-weight: 400; color: var(--ink-dim); }
 #bp-vs { margin-top: 12px; }
-.bp-vs-picker { margin-top: 10px; }
+.bp-vs-picker { margin-top: 10px; padding: 10px 12px; }
+.bp-vs-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.bp-vs-label small { font-weight: 400; color: var(--ink-dim); margin-left: 4px; }
+.bp-vs-head .chip { padding: 5px 9px; font-size: 12px; white-space: nowrap; }
 .bp-vs-head { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; margin-top: 12px; }
 .bp-vs-head img { width: 40px; height: 40px; object-fit: contain; }
 .bp-vs-head span { display: block; font-size: 12px; color: var(--ink-dim); }
