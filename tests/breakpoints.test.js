@@ -87,4 +87,18 @@ for (const p of hyd.atk) {
   if (p.ivMin > 0) assert.ok(!B.passes(p, C.bestBuild(species.get('hydreigon_shadow').base, [p.ivMin - 1, 15, 15], 10000)));
 }
 
+/* 상대를 골라 볼 때: 준 기술 전부를 본다 (파비코리의 쪼기 포함) */
+{
+  const data = context.FORMAT_DATA.great;
+  const mon = species.get('cramorant'), alt = species.get('altaria');
+  const builds = C.allBuilds(mon, 'great');
+  const out = B.compute(mon, builds, [alt], { league: 'great', movesets: data.movesets, defaultIvs: data.defaultIvs,
+    movesOf: () => ({ fast: ['DRAGON_BREATH', 'PECK'], charged: ['MOONBLAST'] }) });
+  assert.equal(out.rivals.length, 1);
+  const used = new Set(out.def.concat(out.hp).map(p => p.move.id));
+  assert.ok(used.has('DRAGON_BREATH'), '용의숨결 선');
+  assert.ok([...used].every(id => ['DRAGON_BREATH', 'PECK', 'MOONBLAST'].includes(id)), [...used].join());
+  assert.ok(out.def.concat(out.atk, out.hp).every(p => p.rival.id === 'altaria'));
+}
+
 console.log('breakpoints.test.js 통과');

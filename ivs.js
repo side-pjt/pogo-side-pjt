@@ -43,9 +43,10 @@ let mon = null;
 let myIvs = [0, 15, 15];
 
 function paint() {
-  const box = document.getElementById('iv-result');
+  const box = document.getElementById('iv-out');
   const chosen = document.querySelector('.cmp-picker .chosen');
 
+  paintVs();
   if (!mon) {
     chosen.hidden = true;
     document.querySelector('.ivs').hidden = true;
@@ -95,11 +96,7 @@ function paint() {
   // 다시 그려도 펼쳐 둔 칸(나머지 선·숫자 자세히)은 그대로 둔다
   const opened = [...box.querySelectorAll('details')].map(d => d.open);
 
-  box.innerHTML = `
-    ${gradeBlock(mine, best, all)}
-    ${statBars(mine, best, hundo)}
-    ${pointsBlock(mine, all)}
-
+  const numbers = `
     <details class="more">
       <summary>숫자로 자세히 보기</summary>
       <p class="answer-sub" style="margin-top:8px"><b>${esc(mon.ko)}</b> 의 개체값 ${countText(all.length)}조합을 전부 계산했습니다.
@@ -125,7 +122,27 @@ function paint() {
 
     ${verdictBlock(mine, best, hundo)}
     </details>`;
+  const pts = window.Breakpoints && window.MOVES ? pointsOf(all) : null;
+  if (!pts && tab !== 'sum') tab = 'sum';
+  const note = pts ? pointNote() : '';
+  const pane = {
+    sum: () => statBars(mine, best, hundo) + numbers,
+    def: () => pointList('덜 맞는 선 · 방어', '상대 노말어택이 1 덜 들어오는 선입니다.', pts.def, mine, best, pts.uncapped) + note,
+    hp: () => pointList('더 버티는 선 · 방어와 HP', '가득 찬 HP에서 상대 기술을 한 방 더 버티는 선입니다(2방 → 3방은 3방째에 쓰러진다는 뜻).', pts.hp, mine, best, pts.uncapped) + note,
+    atk: () => pointList('더 때리는 선 · 공격', pts.myMove ? `내 노말어택(${esc(pts.myMove.name)})이 1 더 들어가는 선입니다.` : '추천 노말어택 정보가 없습니다.', pts.atk, mine, best, pts.uncapped) + note,
+    cmp: () => compareBlock(pts, mine, all),
+    vs: () => '',
+  }[tab]();
+
+  box.innerHTML = `
+    ${gradeBlock(mine, best, all)}
+    ${pts ? summaryBlock(pts, mine) : ''}
+    ${pts ? tabBar(pts, mine) : ''}
+    <div class="iv-pane">${pane}</div>`;
   box.querySelectorAll('details').forEach((d, i) => { if (opened[i]) d.open = true; });
+  // 고른 탭이 가로로 밀려 안 보이면 보이는 자리로 (페이지는 움직이지 않게 탭 줄만 민다)
+  const bar = box.querySelector('.iv-tabs'), on = bar && bar.querySelector('[aria-selected="true"]');
+  if (on) bar.scrollLeft = Math.max(0, on.offsetLeft - bar.offsetLeft - 40);
 }
 
 /* 전체 조합 중 순위를 등급으로 바꾼다. 기준은 임의로 정한 것이라 화면에도 적어 둔다. */
@@ -272,24 +289,134 @@ function pointList(title, sub, list, mine, top, uncapped) {
   </div>`;
 }
 
-function pointsBlock(mine, all) {
-  if (!window.Breakpoints || !window.MOVES) return '';
-  const pts = pointsOf(all);
+/* 결과 칸은 탭으로 나눈다 — 한 번에 하나만 보여서 폰에서 길어지지 않는다 */
+let tab = 'sum';
+const TABS = [['sum', '요약'], ['def', '덜 맞는 선'], ['hp', '버티는 선'], ['atk', '더 때리는 선'], ['cmp', '개체 비교'], ['vs', '상대 고르기']];
+const passCount = (list, b) => list.filter(p => Breakpoints.passes(p, b)).length;
+
+function tabBar(pts, mine) {
+  const n = { def: pts.def, hp: pts.hp, atk: pts.atk };
+  return `<div class="iv-tabs" role="tablist" aria-label="결과 나눠 보기">${TABS.map(([key, name]) =>
+    `<button type="button" class="chip" role="tab" data-tab="${key}" aria-selected="${tab === key}" aria-pressed="${tab === key}">${name}${
+      n[key] ? `<span class="turns">${passCount(n[key], mine)}/${n[key].length}</span>` : ''}</button>`).join('')}</div>`;
+}
+
+const pointTitle = p => `${esc(p.rival.ko)} ${esc(p.move.name)} ${p.from}${p.kind === 'hp' ? '방' : ''} → ${p.to}${p.kind === 'hp' ? '방' : ''}`;
+const pointNeed = p => p.kind === 'hp' ? '방어·HP' : `${p.kind === 'def' ? '방어' : '공격'} ${statText(p.stat)} 이상`;
+
+/* 맨 위 종합 — 선을 몇 개 넘는지와, 못 넘는 것 중 가장 중요한 선 */
+function summaryBlock(pts, mine) {
+  const groups = [['def', '덜 맞는 선', pts.def], ['hp', '버티는 선', pts.hp], ['atk', '더 때리는 선', pts.atk]];
+  const missed = pts.def.concat(pts.hp, pts.atk).filter(p => !Breakpoints.passes(p, mine)).sort((a, b) => b.score - a.score);
+  const cells = groups.map(([key, name, list]) => {
+    const n = passCount(list, mine);
+    const cls = !list.length ? '' : n === list.length ? 'good' : n >= list.length / 2 ? 'acc' : 'bad';
+    return `<button type="button" class="iv-verdict bp-sum" data-tab="${key}"><span class="k">${name}</span>
+      <b class="${cls}">${list.length ? `${n} / ${list.length}` : '없음'}</b><span>넘는 선</span></button>`;
+  }).join('');
+  const miss = missed.length
+    ? `<ul class="bp-miss">${missed.slice(0, 2).map(p => `<li><button type="button" data-tab="${p.kind}">못 넘는 선 · <b>${pointTitle(p)}</b> <span>${pointNeed(p)}</span></button></li>`).join('')}</ul>
+       ${missed.length > 2 ? `<p class="iv-grade-note">못 넘는 선이 ${missed.length - 2}개 더 있습니다.</p>` : ''}`
+    : '<p class="iv-grade-note">상위 30종 기준 선을 모두 넘습니다.</p>';
+  return `<div class="bp-three">${cells}</div>${miss}`;
+}
+
+const pointNote = () => `<p class="iv-grade-note">상대는 ${esc(FORMAT.ko)} 상위 ${POINT_RIVALS}종의 대표 개체(PvPoke 기본 개체값, 없으면 1등 개체)와 추천 기술 기준입니다.
+  버티는 선은 방어막·능력치 변화 없이 가득 찬 HP에서 그 기술만 맞는 경우입니다. 상대 개체값이 다르면 선이 조금 움직입니다.
+  데미지 변화가 크고 순위 높은 상대의 선부터 보여 주고, 개체값을 누르면 그 개체로 바꿔 봅니다.</p>`;
+
+/* 개체 비교 — 내 개체와 후보 개체를 나란히 두고, 한쪽만 넘는 선을 보여 준다 */
+let candIvs = null;
+function compareBlock(pts, mine, all) {
   const top = all[0];
-  const count = list => `${list.filter(p => Breakpoints.passes(p, mine)).length}/${list.length}`;
-  const mySub = pts.myMove
-    ? `내 노말어택(${esc(pts.myMove.name)})이 1 더 들어가는 선입니다. 내 개체는 ${count(pts.atk)}개를 넘습니다.`
-    : '추천 노말어택 정보가 없습니다.';
-  return `<div class="panel inner bp">
-    <h3>꼭 챙길 선</h3>
-    <p class="answer-sub">노말어택 데미지가 1 바뀌거나, 상대 기술을 한 방 더 버티는 선입니다. 순위가 조금 낮아도 이 선을 넘는 개체가 실전에서 나을 때가 있습니다.
-      개체값을 누르면 그 개체로 바꿔 봅니다.</p>
-    ${pointList('덜 맞는 선 · 방어', `상대 노말어택이 1 덜 들어오는 선입니다. 내 개체는 ${count(pts.def)}개를 넘습니다.`, pts.def, mine, top, pts.uncapped)}
-    ${pointList('더 버티는 선 · 방어와 HP', `가득 찬 HP에서 상대 기술을 한 방 더 버티는 선입니다(2방 → 3방은 3방째에 쓰러진다는 뜻). 내 개체는 ${count(pts.hp)}개를 넘습니다.`, pts.hp, mine, top, pts.uncapped)}
-    ${pointList('더 때리는 선 · 공격', mySub, pts.atk, mine, top, pts.uncapped)}
-    <p class="iv-grade-note">상대는 ${esc(FORMAT.ko)} 상위 ${POINT_RIVALS}종의 대표 개체(PvPoke 기본 개체값, 없으면 1등 개체)와 추천 기술 기준입니다. 버티는 선은 방어막·능력치 변화 없이 가득 찬 HP에서 그 기술만 맞는 경우입니다.
-      상대 개체값이 다르면 선이 조금 움직입니다. 데미지 변화가 크고 순위 높은 상대의 선부터 보여 줍니다.</p>
-  </div>`;
+  let cand = candIvs && candIvs.every(v => v >= floorSel) ? findBuild(mon, candIvs) : null;
+  if (!cand) cand = mine === top ? findBuild(mon, [15, 15, 15]) || top : top;
+  const lines = pts.def.concat(pts.hp, pts.atk).sort((a, b) => b.score - a.score);
+  const onlyMe = lines.filter(p => Breakpoints.passes(p, mine) && !Breakpoints.passes(p, cand));
+  const onlyCand = lines.filter(p => !Breakpoints.passes(p, mine) && Breakpoints.passes(p, cand));
+  const both = lines.filter(p => Breakpoints.passes(p, mine) && Breakpoints.passes(p, cand)).length;
+  const pct = b => (b.product / top.product * 100).toFixed(1) + '%';
+  const better = (a, b) => a > b ? ' class="win"' : '';
+  const statRow = (name, get, fmt) => `<tr><th>${name}</th><td${better(get(mine), get(cand))}>${fmt(get(mine))}</td><td${better(get(cand), get(mine))}>${fmt(get(cand))}</td></tr>`;
+  const kindName = { def: '덜 맞는 선', hp: '버티는 선', atk: '더 때리는 선' };
+  const list = (title, items) => `<div class="bp-group"><h4>${title} <small>${items.length}개</small></h4>${items.length
+    ? `<ul class="cmp-lines">${items.map(p => `<li><span class="tag">${kindName[p.kind]}</span><b>${pointTitle(p)}</b> <span>${pointNeed(p)}</span></li>`).join('')}</ul>`
+    : '<p class="iv-grade-note">없습니다.</p>'}</div>`;
+  return `
+    <div class="cmp-cand">
+      <span class="k">후보 개체</span>
+      <label>공격 <input type="number" class="cand-input" min="${floorSel}" max="15" value="${cand.ivs[0]}" aria-label="후보 공격 개체값"></label>
+      <label>방어 <input type="number" class="cand-input" min="${floorSel}" max="15" value="${cand.ivs[1]}" aria-label="후보 방어 개체값"></label>
+      <label>HP <input type="number" class="cand-input" min="${floorSel}" max="15" value="${cand.ivs[2]}" aria-label="후보 HP 개체값"></label>
+      <button type="button" class="chip" data-cand="${top.ivs.join('/')}">1등</button>
+      <button type="button" class="chip" data-cand="15/15/15">15 · 15 · 15</button>
+      <button type="button" class="chip" data-swap="1">내 개체와 바꾸기</button>
+    </div>
+    <table class="cmp-table cmp-two">
+      <thead><tr><th></th><th>내 개체 ${mine.ivs.join('/')}</th><th>후보 ${cand.ivs.join('/')}</th></tr></thead>
+      <tbody>
+        <tr><th>순위</th><td${better(-mine.rank, -cand.rank)}>${mine.rank}위</td><td${better(-cand.rank, -mine.rank)}>${cand.rank}위</td></tr>
+        ${statRow('버티는 정도', b => b.product, v => (v / top.product * 100).toFixed(1) + '%')}
+        ${statRow('공격', b => b.atk, v => v.toFixed(2))}
+        ${statRow('방어', b => b.def, v => v.toFixed(2))}
+        ${statRow('HP', b => b.hp, v => String(v))}
+        <tr><th>레벨 · CP</th><td>Lv${mine.level} · ${mine.cp}</td><td>Lv${cand.level} · ${cand.cp}</td></tr>
+        ${statRow('넘는 선', b => passCount(lines, b), v => `${v} / ${lines.length}`)}
+      </tbody>
+    </table>
+    ${list('내 개체만 넘는 선', onlyMe)}
+    ${list('후보만 넘는 선', onlyCand)}
+    <p class="iv-grade-note">둘 다 넘는 선 ${both}개, 둘 다 못 넘는 선 ${lines.length - both - onlyMe.length - onlyCand.length}개는 뺐습니다. 상위 ${POINT_RIVALS}종 기준입니다.</p>`;
+}
+
+/* 상대를 골라 선 보기 — 상위 30종 밖의 상대도 검색해서 그 포켓몬 기준 선을 본다.
+   상대 노말어택은 배우는 것 전부, 스페셜어택은 추천(없으면 전부) */
+let vsMon = null;
+const vsBox = document.getElementById('bp-vs');
+const vsResult = document.getElementById('bp-vs-result');
+
+function vsMoves(rival) {
+  const row = (window.MOVESETS || {})[rival.id];
+  const rec = FORMAT_SETS[rival.id];
+  const fast = row ? row[0] : rival.fast.map(f => f.id);
+  const charged = rec ? rec.slice(1) : row ? (row[3] && row[3].length ? row[3] : row[1]) : [];
+  return { fast, charged };
+}
+
+function paintVs() {
+  if (!vsBox) return;
+  vsBox.hidden = !mon || tab !== 'vs' || !window.Breakpoints || !window.MOVES;
+  if (vsBox.hidden) return;
+  if (!vsMon) { vsResult.innerHTML = '<p class="placeholder">상대를 고르면 그 포켓몬 기준 선이 나옵니다.</p>'; return; }
+  const all = ranked(mon);
+  const mine = findBuild(mon, myIvs);
+  const pts = Breakpoints.compute(mon, all, [vsMon], {
+    movesets: FORMAT_SETS,
+    defaultIvs: (FORMAT_DATA[FORMAT.key] || {}).defaultIvs,
+    movesOf: vsMoves,
+  });
+  const rb = pts.rivals[0];
+  const total = pts.def.length + pts.hp.length + pts.atk.length;
+  const opened = [...vsResult.querySelectorAll('details')].map(d => d.open);
+  vsResult.innerHTML = `
+    <div class="bp-vs-head">
+      <img src="images/${encodeURIComponent(vsMon.img)}" alt="" width="40" height="40">
+      <div><strong>${nameHtml(vsMon)}</strong>
+        <span>${rankText(vsMon)} · 대표 개체 ${rb.ivs.join('/')} · 공격 ${rb.atk.toFixed(1)} 방어 ${rb.def.toFixed(1)} HP ${rb.hp}</span></div>
+      <button type="button" class="clear" id="bp-vs-clear" aria-label="상대 선택 해제">✕</button>
+    </div>
+    ${total ? '' : `<p class="iv-grade-note">${esc(mon.ko)}의 개체값으로는 ${esc(vsMon.ko)} 상대로 바뀌는 선이 없습니다.</p>`}
+    ${pts.def.length ? pointList('덜 맞는 선 · 방어', '상대 노말어택이 1 덜 들어오는 선입니다.', pts.def, mine, all[0], pts.uncapped) : ''}
+    ${pts.hp.length ? pointList('더 버티는 선 · 방어와 HP', '가득 찬 HP에서 상대 기술을 한 방 더 버티는 선입니다.', pts.hp, mine, all[0], pts.uncapped) : ''}
+    ${pts.atk.length ? pointList('더 때리는 선 · 공격', `내 노말어택(${esc(pts.myMove.name)})이 1 더 들어가는 선입니다.`, pts.atk, mine, all[0], pts.uncapped) : ''}`;
+  vsResult.querySelectorAll('details').forEach((d, i) => { if (opened[i]) d.open = true; });
+}
+
+if (vsBox) {
+  setupSearch(vsBox.querySelector('.bp-vs-picker'), m => { vsMon = m; urlSet('vs', m && m.id); paintVs(); });
+  vsResult.addEventListener('click', e => {
+    if (e.target.closest('#bp-vs-clear')) { vsMon = null; urlSet('vs', null); paintVs(); return; }
+  });
 }
 
 function card(title, b, best, note, cls) {
@@ -377,10 +504,28 @@ if (Format.isMaster) {
 }
 
 // 지점 줄의 개체값을 누르면 그 개체로 바꾼다 (결과 칸은 매번 새로 그려서 바깥에서 받는다)
-document.getElementById('iv-result').addEventListener('click', e => {
+const resultEl = document.getElementById('iv-result');
+resultEl.addEventListener('click', e => {
+  const go = e.target.closest('[data-tab]');
+  if (go) { tab = go.dataset.tab; urlSet('tab', tab === 'sum' ? null : tab); paint(); return; }
+  const cand = e.target.closest('[data-cand]');
+  if (cand) { candIvs = cand.dataset.cand.split('/').map(Number); paint(); return; }
+  if (e.target.closest('[data-swap]')) {
+    const mineNow = myIvs.slice();
+    myIvs = [...resultEl.querySelectorAll('.cand-input')].map(inp => parseInt(inp.value, 10) || 0);
+    candIvs = mineNow;
+    paint();
+    return;
+  }
   const btn = e.target.closest('.bp-pick');
   if (!btn) return;
   myIvs = btn.dataset.ivs.split('/').map(Number);
+  paint();
+});
+// 후보 개체값은 칸을 벗어날 때 반영한다 (치는 중에 다시 그리면 칸이 새로 만들어져 입력이 끊긴다)
+resultEl.addEventListener('change', e => {
+  if (!e.target.classList.contains('cand-input')) return;
+  candIvs = [...resultEl.querySelectorAll('.cand-input')].map(inp => Math.max(floorSel, Math.min(15, parseInt(inp.value, 10) || 0)));
   paint();
 });
 
@@ -388,5 +533,7 @@ const floorEl = document.getElementById('iv-floor');
 floorEl.innerHTML = FLOOR_OPTIONS.map(([v, t]) => `<option value="${v}">${t} · ${v}~15</option>`).join('');
 floorEl.addEventListener('change', () => { floorSel = parseInt(floorEl.value, 10) || 0; paint(); });
 
+vsMon = monFromUrl('vs');
+tab = TABS.some(t => t[0] === urlGet('tab')) ? urlGet('tab') : vsMon ? 'vs' : 'sum';
 setMon(monFromUrl('p') || byRank(1));
 paint();

@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=0cb6e747">
+<link rel="stylesheet" href="style.css?v=70c5fdf7">
 <script src="theme.js?v=b16957fd"></script>
 </head>
 <body>
@@ -105,8 +105,18 @@
     </div>
   </section>
 
-  <section class="result" id="iv-result" aria-live="polite">
-    <p class="placeholder">포켓몬을 고르면 개체값별 결과가 나옵니다.</p>
+  <section class="result" id="iv-result">
+    <div id="iv-out" aria-live="polite"><p class="placeholder">포켓몬을 고르면 개체값별 결과가 나옵니다.</p></div>
+    <div id="bp-vs" hidden>
+      <p class="iv-grade-note">순위 상위 30종에 없는 상대도 검색해서 그 포켓몬 기준 선을 봅니다. 상대의 노말어택은 배우는 것 전부를 봅니다.</p>
+      <div class="picker bp-vs-picker">
+        <div class="combo">
+          <input type="search" class="search" placeholder="상대 포켓몬 검색 (한글·영문)" autocomplete="off" aria-label="상대 포켓몬 검색">
+          <ul class="results" hidden></ul>
+        </div>
+      </div>
+      <div id="bp-vs-result" aria-live="polite"></div>
+    </div>
   </section>
   </div>
 
@@ -160,7 +170,7 @@
 <script src="format.js?v=6209904f"></script>
 <script src="common.js?v=e6d5e591"></script>
 <script src="battle-core.js?v=8b8ea836"></script>
-<script src="breakpoints.js?v=9b0242d5"></script>
-<script src="ivs.js?v=26fa4b6a"></script>
+<script src="breakpoints.js?v=f4a25d64"></script>
+<script src="ivs.js?v=7524cf1c"></script>
 </body>
 </html>
