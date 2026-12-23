@@ -1038,6 +1038,20 @@ main { gap: 18px; }
 .bp-row.no { border-color: color-mix(in srgb, var(--t5) 55%, var(--line)); }
 .bp-row.ok .bp-main b { color: var(--ink-dim); }
 
+/* 포켓몬 분석 — 위에 붙는 줄(내 개체 + 탭), 상대 칸 */
+.an-top { position: sticky; top: var(--me-top, 0px); z-index: 30; display: grid; gap: 6px; padding: 6px 0; background: var(--bg); }
+.an-top .iv-me { position: static; margin: 0; }
+.an-top .iv-tabs { margin-top: 0; padding-bottom: 0; }
+.an-foe { padding: 12px 14px; }
+.an-foe .bp-vs-picker { margin-top: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.an-foe .tpick-fold { margin-top: 10px; }
+#iv-result .ivs { margin-top: 0; }
+.iv-why { margin-top: 18px; }
+.iv-why .tips { margin-top: 12px; }
+.iv-master-note { margin-bottom: 12px; padding: 10px 12px; border-radius: calc(10px * var(--rk)); }
+.iv-master-note h3 { margin: 0 0 4px; font-size: 14px; }
+.iv-master-note .note { margin: 0; font-size: 13px; }
+
 /* 결과 탭 · 종합 · 개체 비교 */
 .iv-tabs { display: flex; gap: 6px; overflow-x: auto; margin-top: 14px; padding-bottom: 4px; scrollbar-width: none; }
 .iv-tabs::-webkit-scrollbar { display: none; }

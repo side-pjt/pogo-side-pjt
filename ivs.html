@@ -2,177 +2,22 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>개체값 고르기 · GO배틀리그 가이드</title>
-<meta name="description" content="포켓몬 GO배틀리그 가이드 — 슈퍼·하이퍼·마스터리그·시즌 컵 대전 도구 모음 — CCT·CMP·개체값·팀 조합·타입 상성">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="개체값 고르기 · GO배틀리그 가이드">
-<meta property="og:description" content="포켓몬 GO배틀리그 가이드 — 슈퍼·하이퍼·마스터리그·시즌 컵 대전 도구 모음 — CCT·CMP·개체값·팀 조합·타입 상성">
-<meta property="og:image" content="https://side-pjt.github.io/pogo-side-pjt/og-image.png?v=3">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a0613">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="alternate icon" href="favicon.ico">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="GO배틀리그">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=5bab59ce">
-<script src="theme.js?v=b16957fd"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포켓몬 분석 · GO배틀리그 가이드</title>
+<!-- 개체값 고르기는 포켓몬 분석(types.html)의 개체값 탭으로 합쳐졌다. 예전 주소의 ?p= ?f= ?vs= 를 넘기고 ?tab= 은 ?sub= 로 바꾼다 -->
+<link rel="canonical" href="types.html">
+<meta http-equiv="refresh" content="0; url=types.html?tab=iv">
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var sub = q.get('tab');
+  if (sub) q.set('sub', sub);
+  q.set('tab', 'iv');
+  location.replace('types.html?' + q.toString());
+})();
+</script>
 </head>
 <body>
-
-<div class="shell">
-
-<aside class="sidebar">
-  <a class="brand" href="index.html">
-    <img class="brand-logo" src="favicon.svg" alt="" width="36" height="36">
-    <img class="brand-img" src="sidebar-brand.png" alt="" width="408" height="152">
-    <span class="brand-sub">포켓몬 GO</span>
-    <span class="brand-name">GO배틀리그 가이드</span>
-    <span class="brand-page">개체값 고르기</span>
-  </a>
-  <nav class="nav">
-    <a href="season.html"><span class="nav-ico" aria-hidden="true">시즌</span>시즌 일정</a>
-    <a href="patch.html"><span class="nav-ico" aria-hidden="true">밸패</span>밸런스 패치</a>
-    <span class="nav-sep" aria-hidden="true"></span>
-    <a href="index.html"><span class="nav-ico" aria-hidden="true">CCT</span>차징 타이밍</a>
-    <a href="cmp.html"><span class="nav-ico" aria-hidden="true">CMP</span>차징 우선권</a>
-    <a href="battle.html"><span class="nav-ico" aria-hidden="true">SIM</span>배틀 시뮬</a>
-    <span class="nav-sep" aria-hidden="true"></span>
-    <a href="ivs.html"><span class="nav-ico" aria-hidden="true">IV</span>개체값 고르기</a>
-    <a href="team.html"><span class="nav-ico" aria-hidden="true">팀</span>팀 조합 유형</a>
-    <a href="types.html"><span class="nav-ico" aria-hidden="true">상성</span>상성·기술</a>
-  </nav>
-  <p class="side-note">CP 1500 · 슈퍼리그<br>데이터 PvPoke · PoGoMate</p>
-</aside>
-
-<div class="content">
-
-<header class="top">
-  <div class="wrap">
-    <h1>개체값 고르기</h1>
-    <p class="sub">CP 상한이 있는 리그에서 공격이 낮은 개체가 좋은 이유</p>
-    <div class="meta"><span><em class="fmt" data-format="cap">CP 1500</em> 제한</span><span>개체값 전수 계산</span></div>
-  </div>
-</header>
-
-<main class="wrap">
-
-  <div class="bench">
-  <section class="picker cmp-picker">
-    <div class="picker-head">
-      <label class="picker-label">포켓몬으로 확인하기</label>
-      <div class="buddy-inline" data-buddy="toggle"></div>
-    </div>
-    <div class="combo">
-      <input type="search" class="search" placeholder="이름으로 검색 (한글·영문)" autocomplete="off"
-             aria-label="포켓몬 검색">
-      <ul class="results" hidden></ul>
-    </div>
-    <div class="chosen" hidden>
-      <img class="chosen-img" alt="">
-      <div class="chosen-text">
-        <strong class="chosen-name"></strong>
-        <span class="chosen-rank"></span>
-      </div>
-      <button type="button" class="clear" aria-label="선택 해제">✕</button>
-    </div>
-    <div class="ivs" hidden>
-      <div class="preset-row">
-        <button type="button" class="chip iv-quick" data-ivs="15/15/15">15 · 15 · 15</button>
-        <button type="button" class="chip iv-quick" data-ivs="0/15/15">0 · 15 · 15</button>
-        <button type="button" class="chip iv-quick" data-ivs="0/0/0">0 · 0 · 0</button>
-        <button type="button" class="chip iv-quick" id="iv-pv" data-ivs="" hidden></button>
-      </div>
-      <div class="iv-row">
-        <label>공격 <input type="number" class="iv-input" min="0" max="15" step="1"></label>
-        <label>방어 <input type="number" class="iv-input" min="0" max="15" step="1"></label>
-        <label>HP <input type="number" class="iv-input" min="0" max="15" step="1"></label>
-      </div>
-      <label class="iv-rank">얻은 방법 <select id="iv-floor" aria-label="얻은 방법(개체값 하한)"></select></label>
-      <p class="iv-grade-note" id="iv-floor-note"></p>
-      <label class="iv-rank">개체 순위 <input type="number" class="iv-rank-input" min="1" max="4096" step="1" inputmode="numeric" placeholder="1~4096" aria-label="개체 순위"><small>등 (1등이 가장 좋은 개체)</small></label>
-    </div>
-  </section>
-
-  <section class="result" id="iv-result">
-    <div id="iv-me" class="iv-me" hidden></div>
-    <div id="iv-out" aria-live="polite"><p class="placeholder">포켓몬을 고르면 개체값별 결과가 나옵니다.</p></div>
-    <div id="bp-vs" hidden>
-      <div class="picker bp-vs-picker">
-        <label class="bp-vs-label" for="bp-vs-search">상대 <small>비우면 순위 상위 30종 · 검색하면 그 포켓몬만 (노말어택 전부)</small></label>
-        <div class="combo">
-          <input type="search" class="search" id="bp-vs-search" placeholder="상대 포켓몬 검색 (한글·영문)" autocomplete="off" aria-label="상대 포켓몬 검색">
-          <ul class="results" hidden></ul>
-        </div>
-      </div>
-      <div id="bp-vs-result" aria-live="polite"></div>
-    </div>
-    <div id="iv-pane" class="iv-pane" aria-live="polite"></div>
-  </section>
-  </div>
-
-  <details class="panel lead fold-lead">
-    <summary>왜 공격이 낮은 개체를 쓰나요?</summary>
-    <div class="lead-grid">
-      <div class="lead-item"><span class="n">1</span>
-        <p><b><em class="fmt" data-format="cap">CP 1500</em> 제한이 있습니다.</b> 이 선을 넘으면 <em class="fmt" data-format="name">슈퍼리그</em>에 못 나갑니다.</p></div>
-      <div class="lead-item"><span class="n">2</span>
-        <p><b>공격은 CP를 가장 많이 올립니다.</b> 공격이 높으면 낮은 레벨에서 CP 상한에 도달해 버립니다.</p></div>
-      <div class="lead-item"><span class="n">3</span>
-        <p><b>공격이 낮으면 레벨을 더 올릴 수 있습니다.</b> 그만큼 방어와 HP가 커져서 오래 버팁니다.</p></div>
-    </div>
-    <p class="note">
-      CP = ⌊공격 × √방어 × √HP ÷ 10⌋ — 공격만 제곱근이 없어서 CP를 가장 빨리 밀어 올립니다.
-      그래서 같은 CP 상한 안에서는 보통 공격↓ / 방어↑ / 체력↑ 개체가 더 단단합니다.
-    </p>
-  </details>
-
-  <section class="panel">
-    <h2>꼭 기억하세요</h2>
-    <ul class="tips">
-      <li><strong>무조건 0/15/15가 정답은 아닙니다</strong>
-        포켓몬마다 최적 조합이 다릅니다. 위에서 직접 확인하세요</li>
-      <li><strong>레벨 상한 <span data-buddy="level"></span> 기준입니다</strong>
-        <span data-buddy="levelnote"></span></li>
-      <li><strong>버티는 힘과 차징 우선권은 반대로 갑니다</strong>
-        1등 개체는 오래 버티지만 공격이 낮아 CMP에서 집니다.
-        <a href="cmp.html">CMP 계산기</a>에서 확인해 보세요</li>
-      <li><strong>초보자는 ‘공격 낮고 방어·체력 높은 개체’부터 보면 쉽습니다</strong>
-        세밀한 최적화는 나중에 해도 됩니다</li>
-    </ul>
-  </section>
-
-</main>
-
-<footer class="wrap foot">
-  <p class="made-by">made by <strong>kingchickenmayo</strong></p>
-  <p>종족값 PvPoke · 스프라이트와 한글명 PoGoMate</p>
-  <p>상표 및 게임 이미지의 권리는 각 권리자에게 있습니다.</p>
-</footer>
-
-</div><!-- /content -->
-</div><!-- /shell -->
-
-<script src="data/data.js?v=f5596580"></script>
-<script src="data/moves.js?v=f091dc22"></script>
-<script src="data/formats/index.js?v=3eedc59d"></script>
-<script src="data/seasons.js?v=092717da"></script>
-<script src="season.js?v=e5b1f9d5"></script>
-<script src="format.js?v=6209904f"></script>
-<script src="common.js?v=e6d5e591"></script>
-<script src="battle-core.js?v=8b8ea836"></script>
-<script src="breakpoints.js?v=f4a25d64"></script>
-<script src="ivs.js?v=5f1679f0"></script>
+<p><a href="types.html?tab=iv">포켓몬 분석 페이지로 이동했습니다</a></p>
 </body>
 </html>

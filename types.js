@@ -1,7 +1,8 @@
 'use strict';
 
 /* ------------------------------------------------------------------
-   상성·기술 — 고른 포켓몬(또는 타입)의 상성과, 포켓몬이면 기술표까지
+   포켓몬 분석 — 고른 포켓몬(또는 타입)의 상성, 포켓몬이면 기술·개체값·체급까지 탭으로 나눠 본다
+   개체값 탭은 iv-panel.js (IvPanel) 가 그린다. 포켓몬·상대·탭은 여기서 정해 넘긴다
 
    타입 상성
 
@@ -42,6 +43,7 @@ const SETS = window.MOVESETS || {};
 const f1 = n => String(Number(n.toFixed(2)));
 let mon = null;
 let foe = [];       // 기술표에서 맞는 상대 타입(0~2개)
+let rival = null;   // 상대 포켓몬 — 고르면 foe 는 그 타입이 되고, 개체값 지점도 이 상대 기준
 let basis = null;   // 노말어택 횟수 계산에 쓰는 노말어택 id
 
 function buildPick(host) {
@@ -114,11 +116,10 @@ function render() {
   const ts = picked(defHost);
   defHost.classList.toggle('has-sel', ts.length > 0);
   renderMoves();
-  syncJump();
   const box = document.getElementById('out-def');
-  if (!ts.length) { box.innerHTML = '<p class="placeholder">포켓몬을 검색하거나 타입을 1~2개 고르세요.</p>'; return; }
-  box.innerHTML = `<div class="duo">${defCol(ts)}${atkCol(ts)}</div>`;
-  syncJump();
+  if (!ts.length) box.innerHTML = '<p class="placeholder">포켓몬을 검색하거나 타입을 1~2개 고르세요.</p>';
+  else box.innerHTML = `<div class="duo">${defCol(ts)}${atkCol(ts)}</div>`;
+  applyView();
 }
 
 /* 포켓몬을 골랐으면 ?p=, 타입을 직접 골랐으면 ?t=, 둘 다 없으면 주소를 비운다 */
@@ -141,8 +142,71 @@ function paintMon(m) {
     chosen.querySelector('.chosen-rank').textContent = `${rankText(m)} · ${m.types.map(TKO).join(' / ')}`;
     setPick(defHost, m.types);
   } else setPick(defHost, []);
+  if (window.IvPanel) IvPanel.setMon(m);
   render();
-  sizeInit(m);
+  if (view === 'size') sizeInit(m); else if (!m || SIZE.cmp === m.id) SIZE.cmp = null;
+}
+
+/* ------------------------------------------------------------------
+   탭 — 한 번에 한 칸만 보인다. 타입만 골랐으면 상성·상성표만
+------------------------------------------------------------------ */
+const VIEWS = [['sx', '상성'], ['mv', '기술'], ['iv', '개체값'], ['size', '체급'], ['chart', '상성표']];
+const MON_ONLY = ['mv', 'iv', 'size'];
+let view = 'sx';
+const tabsEl = document.getElementById('an-tabs');
+const PANES = { sx: ['out-def'], mv: ['mv-result'], iv: ['iv-result'], size: ['size-result'], chart: ['chart', 'help'] };
+
+function applyView() {
+  if (!mon && MON_ONLY.includes(view)) view = 'sx';
+  tabsEl.innerHTML = VIEWS.filter(([k]) => mon || !MON_ONLY.includes(k)).map(([k, name]) =>
+    `<button type="button" class="chip" role="tab" data-view="${k}" aria-selected="${view === k}" aria-pressed="${view === k}">${name}</button>`).join('');
+  for (const [k, ids] of Object.entries(PANES)) ids.forEach(id => { document.getElementById(id).hidden = k !== view; });
+  // 상대 칸은 상대에 따라 달라지는 탭(기술·개체값)에서만
+  document.getElementById('foe-box').hidden = !mon || !(view === 'mv' || view === 'iv');
+  if (window.IvPanel) IvPanel.setActive(view === 'iv' && !!mon);
+  if (view === 'size' && mon) sizeInit(mon);
+}
+
+function setView(v, scroll) {
+  view = v;
+  urlSet('tab', v === 'sx' ? null : v);
+  applyView();
+  // 긴 칸을 보다가 탭을 바꾸면 새 칸의 처음부터 보이게 한다
+  if (scroll) {
+    const top = document.getElementById('an-top');
+    const y = top.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--me-top')) || 0);
+    if (scrollY > y) scrollTo({ top: y });
+  }
+}
+tabsEl.addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view, true); });
+// 내 개체 줄의 [개체값] — 개체값 탭으로 가서 입력 칸을 잡는다
+addEventListener('iv-edit', () => {
+  setView('iv', true);
+  const first = document.querySelector('#iv-result .iv-input');
+  if (first) first.focus({ preventScroll: true });
+});
+
+/* ------------------------------------------------------------------
+   상대 — 포켓몬을 고르면 타입이 따라오고, 타입만 따로 고를 수도 있다
+------------------------------------------------------------------ */
+const foeHost = document.getElementById('foe-pick');
+function syncFoe() {
+  setPick(foeHost, foe);
+  foeHost.classList.toggle('has-sel', foe.length > 0);
+  document.getElementById('foe-chosen').innerHTML = rival ? `
+    <div class="bp-vs-head">
+      <img src="images/${encodeURIComponent(rival.img)}" alt="" width="40" height="40">
+      <div><strong>${nameHtml(rival)}</strong><span>${rankText(rival)} · ${rival.types.map(t => badge(t)).join(' ')}</span></div>
+      <button type="button" class="chip" id="foe-clear">상대 지우기</button>
+    </div>` : '';
+}
+function setRival(m) {
+  rival = m || null;
+  if (rival) foe = rival.types.slice(0, 2);
+  urlSet('vs', rival ? rival.id : null);
+  if (window.IvPanel) IvPanel.setRival(rival);
+  syncFoe();
+  renderMoves();
 }
 
 /* ------------------------------------------------------------------
@@ -237,7 +301,6 @@ function specialList(ids, recIds) {
 /* 타입만 직접 골랐으면 기술표는 숨긴다 */
 function renderMoves() {
   const box = document.getElementById('mv-result');
-  box.hidden = !mon;
   if (!mon) { box.innerHTML = ''; return; }
   const set = SETS[mon.id];
   if (!set) { box.innerHTML = '<p class="placeholder">이 포켓몬의 기술 정보가 없습니다.</p>'; return; }
@@ -251,12 +314,7 @@ function renderMoves() {
   const eliteNote = elite.length
     ? `<p class="mv-foot"><em class="mv-tag elite">대단한 기술머신</em> ${elite.map(id => esc(MOVES[id][0])).join(', ')} — 대단한 기술머신이 있어야 배울 수 있습니다</p>` : '';
 
-  const foePick = `<div class="mv-foe">
-      <b>상대 타입</b> <small>안 고르면 보통·반감·이중반감 위력 비교, 고르면 그 상대 기준 (최대 2개)</small>
-      <div class="tpick" id="foe-pick">${T.order.map(t =>
-        `<button type="button" class="ty ty-${t} ${foe.includes(t) ? 'on' : ''}" data-t="${t}" aria-pressed="${foe.includes(t)}">${esc(TKO(t))}</button>`).join('')}</div>
-    </div>`;
-  box.innerHTML = `${foePick}
+  box.innerHTML = `
     <div class="mv-col">
       <h3>노말어택 <small>${fast.length}</small></h3>
       <ul class="mv-list" id="mv-normal">${normalList(fs, recFast)}</ul>
@@ -270,12 +328,20 @@ function renderMoves() {
 }
 
 const mvBox = document.getElementById('mv-result');
-mvBox.addEventListener('click', e => {
-  const b = e.target.closest('#foe-pick button'); if (!b) return;
+foeHost.innerHTML = T.order.map(t => `<button type="button" class="ty ty-${t}" data-t="${t}" aria-pressed="false">${esc(TKO(t))}</button>`).join('');
+foeHost.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
   const t = b.dataset.t;
   if (foe.includes(t)) foe = foe.filter(x => x !== t);
   else foe = [...foe, t].slice(-2);
+  // 타입을 직접 만지면 상대 포켓몬은 풀린다
+  if (rival) { rival = null; urlSet('vs', null); if (window.IvPanel) IvPanel.setRival(null); }
+  syncFoe();
   renderMoves();
+});
+setupSearch(document.getElementById('foe-mon'), m => setRival(m));
+document.getElementById('foe-chosen').addEventListener('click', e => {
+  if (e.target.closest('#foe-clear')) { foe = []; setRival(null); }
 });
 function pickBasis(e) {
   const li = e.target.closest('#mv-normal .mv-item'); if (!li) return false;
@@ -347,69 +413,6 @@ function buildChart() {
 }
 
 /* ------------------------------------------------------------------
-   페이지 안 바로가기 — 위에 붙어 있고, 지금 보고 있는 칸에 불이 들어온다
------------------------------------------------------------------- */
-
-const jump = document.getElementById('jump');
-const jumpLinks = [...jump.querySelectorAll('a')];
-const jumpTarget = a => document.getElementById(a.hash.slice(1));
-let jumpClicked = null;   // 나란히 놓인 칸(받는·주는 피해)은 위치가 같아서 누른 쪽을 고른다
-
-/* 아직 없는 칸(포켓몬을 안 골랐을 때의 기술표 등)은 링크도 숨긴다 */
-function syncJump() {
-  jumpLinks.forEach(a => { const t = jumpTarget(a); a.hidden = !t || t.closest('[hidden]') !== null; });
-  spyJump();
-}
-
-/* 바로가기 바 밑까지 올라온 칸 중 가장 아래 것. 맨 아래까지 내렸으면 마지막 칸 */
-function spyJump() {
-  const shown = jumpLinks.filter(a => !a.hidden);
-  const line = jump.getBoundingClientRect().bottom + 24;
-  const tops = shown.map(a => jumpTarget(a).getBoundingClientRect().top);
-  let cur = null;
-  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = shown[shown.length - 1];
-  else {
-    const passed = shown.filter((a, i) => tops[i] <= line);
-    if (passed.length) {
-      const top = Math.max(...passed.map(a => tops[shown.indexOf(a)]));
-      const same = passed.filter(a => Math.abs(tops[shown.indexOf(a)] - top) < 2);
-      cur = same.includes(jumpClicked) ? jumpClicked : same[0];
-    }
-  }
-  jumpLinks.forEach(a => { if (a === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-}
-
-/* 폰에서는 상단 바가 붙어 있으니 그 밑에 붙인다 */
-function placeJump() {
-  const bar = document.querySelector('.sidebar');
-  const top = getComputedStyle(bar).position === 'sticky' && innerWidth <= 860 ? bar.getBoundingClientRect().height : 0;
-  document.documentElement.style.setProperty('--jump-top', top + 'px');
-  document.documentElement.style.setProperty('--jump-h', jump.offsetHeight + 'px');
-}
-
-jump.addEventListener('click', e => {
-  const a = e.target.closest('a'); if (!a) return;
-  const t = jumpTarget(a); if (!t) return;
-  e.preventDefault();
-  jumpClicked = a;
-  if (t.tagName === 'DETAILS') t.open = true;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  t.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
-  spyJump();   // 이미 그 자리면 스크롤이 안 일어난다
-});
-
-let spyQueued = false;
-addEventListener('scroll', () => {
-  if (spyQueued) return;
-  spyQueued = true;
-  requestAnimationFrame(() => { spyQueued = false; spyJump(); });
-}, { passive: true });
-placeJump();
-addEventListener('resize', placeJump);
-// 리그·컵 선택기가 나중에 상단 바로 옮겨 오면 바 높이가 바뀐다
-if ('ResizeObserver' in window) new ResizeObserver(placeJump).observe(document.querySelector('.sidebar'));
-
-/* ------------------------------------------------------------------
    체급 — 지금 포맷의 CP 상한에서 만들 수 있는 최대 스탯곱(공×방×HP)이 비슷한 포켓몬
    1등 개체 기준. 개체값 4,096조합을 레벨 이분탐색으로 훑어서 전체 순위 목록을 한 번만 계산한다
 ------------------------------------------------------------------ */
@@ -469,7 +472,6 @@ const eDef = (m, x) => x / (m.shadow ? 1.2 : 1);
 const prodText = p => p >= 1e6 ? (p / 1e6).toFixed(2) + 'M' : (p / 1e3).toFixed(0) + 'K';
 
 function renderSize() {
-  sizeBox.hidden = !mon;
   if (!mon) { sizeBody.innerHTML = ''; return; }
   const lg = BattleCore.league();
   const pre = BattleCore.presets(mon);
@@ -574,6 +576,8 @@ buildChart();
 setupSearch(document.getElementById('src-mon'), m => { paintMon(m); syncUrl(); });
 document.querySelector('#src-mon .clear').addEventListener('click', () => { paintMon(null); syncUrl(); });
 
+if (VIEWS.some(([k]) => k === urlGet('tab'))) view = urlGet('tab');
 const urlTypes = (urlGet('t') || '').split(',').filter(t => T.order.includes(t)).slice(0, 2);
 if (!monFromUrl('p') && urlTypes.length) { document.getElementById('def-fold').open = true; setPick(defHost, urlTypes); render(); }
 else paintMon(monFromUrl('p') || byRank(1));
+if (monFromUrl('vs') && mon) setRival(monFromUrl('vs')); else syncFoe();
