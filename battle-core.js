@@ -87,7 +87,9 @@
       for (let def = lo; def < 16; def++)
         for (let hp = lo; hp < 16; hp++)
           out.push(bestBuild(mon.base, [atk, def, hp], lg.cap));
-    out.sort((a, b) => b.product - a.product || b.atk - a.atk);
+    // 스탯곱·공격이 같으면(HP 내림으로 생기는 동률) 개체값 합이 큰 쪽을 앞에 — 마스터리그 1등이 15/15/15 로 나온다
+    const sum = b => b.ivs[0] + b.ivs[1] + b.ivs[2];
+    out.sort((a, b) => b.product - a.product || b.atk - a.atk || sum(b) - sum(a));
     out.forEach((build, index) => { build.rank = index + 1; });
     buildCache.set(cacheKey, out);
     return out;

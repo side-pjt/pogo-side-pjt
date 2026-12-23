@@ -161,9 +161,8 @@ function applyView() {
   tabsEl.innerHTML = VIEWS.filter(([k]) => mon || !MON_ONLY.includes(k)).map(([k, name]) =>
     `<button type="button" class="chip" role="tab" data-view="${k}" aria-selected="${view === k}" aria-pressed="${view === k}">${name}</button>`).join('');
   for (const [k, ids] of Object.entries(PANES)) ids.forEach(id => { document.getElementById(id).hidden = k !== view; });
-  // 상대 칸은 상대에 따라 달라지는 탭(기술·개체값)에서만
-  document.getElementById('foe-box').hidden = !mon || !(view === 'mv' || view === 'iv');
   if (window.IvPanel) IvPanel.setActive(view === 'iv' && !!mon);
+  placeFoe();
   if (view === 'size' && mon) sizeInit(mon);
 }
 
@@ -178,6 +177,23 @@ function setView(v, scroll) {
     if (scrollY > y) scrollTo({ top: y });
   }
 }
+/* 상대 칸은 상대에 따라 달라지는 곳 바로 위에 둔다 — 기술 탭은 기술표 위, 개체값 탭은 지점 목록 위(요약·개체 비교에서는 숨김) */
+let ivSub = 'sum';
+function placeFoe() {
+  const box = document.getElementById('foe-box');
+  const inIv = view === 'iv';
+  const show = !!mon && (view === 'mv' || (inIv && ['atk', 'def', 'hp'].includes(ivSub)));
+  box.hidden = !show;
+  if (!show) return;
+  const host = inIv ? document.getElementById('iv-pane') : document.getElementById('mv-result');
+  if (box.nextElementSibling !== host) host.before(box);
+  box.classList.toggle('inner', inIv);
+}
+// 내 개체(개체값 탭에서 넣은 것) — 체급 표에 같이 보여 준다
+let myBuild = null;
+addEventListener('iv-me', e => { myBuild = e.detail; if (view === 'size' && mon) renderSize(); if (view === 'mv' && mon && rival) renderMoves(); });
+addEventListener('iv-sub', e => { ivSub = e.detail; placeFoe(); });
+
 tabsEl.addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view, true); });
 // 내 개체 줄의 [개체값] — 개체값 탭으로 가서 입력 칸을 잡는다
 addEventListener('iv-edit', () => {
@@ -196,7 +212,7 @@ function syncFoe() {
   document.getElementById('foe-chosen').innerHTML = rival ? `
     <div class="bp-vs-head">
       <img src="images/${encodeURIComponent(rival.img)}" alt="" width="40" height="40">
-      <div><strong>${nameHtml(rival)}</strong><span>${rankText(rival)} · ${rival.types.map(t => badge(t)).join(' ')}</span></div>
+      <div><strong>${nameHtml(rival)}</strong><span>${rankText(rival)} · ${rival.types.map(TKO).join(' / ')}</span></div>
       <button type="button" class="chip" id="foe-clear">상대 지우기</button>
     </div>` : '';
 }
@@ -247,7 +263,24 @@ function tags(id, type, rec) {
 }
 
 /* 상대 타입을 골랐으면: 위력 × 상성 × 자속(1.2) = 실제로 들어가는 위력 */
-function effLine(type, power) {
+/* 상대 포켓몬을 골랐으면 실제 데미지 — 내 개체값과 상대 대표 개체로 계산한다 (방어막·능력치 변화 없음) */
+let rivalBuildCache = null;
+function rivalStats() {
+  if (!rival) return null;
+  if (!rivalBuildCache || rivalBuildCache.id !== rival.id) rivalBuildCache = { id: rival.id, b: BattleCore.buildFor(rival, rival.pvIv ? { ivs: rival.pvIv } : {}) };
+  return rivalBuildCache.b;
+}
+function realLine(id) {
+  const rb = rivalStats();
+  if (!rb || !myBuild || !mon) return '';
+  const mv = BattleCore.moveFromRow(id, MOVES[id]);
+  if (!mv || !(mv.power > 0)) return '';
+  const side = (m, stats) => ({ types: m.types, shadow: !!m.shadow, stats, boosts: { atk: 0, def: 0 } });
+  const dmg = BattleCore.damage(side(mon, myBuild), side(rival, rb), mv);
+  return ` <span class="mv-real" title="내 개체값 ${myBuild.ivs.join('/')} → ${esc(rival.ko)} 대표 개체 ${rb.ivs.join('/')} (HP ${rb.hp})">→ 실제 딜 <b>${dmg}</b> <small>확정 ${Math.ceil(rb.hp / dmg)}타</small></span>`;
+}
+
+function effLine(type, power, id) {
   const stab0 = mon.types.includes(type) ? 1.2 : 1;
   // 상대를 안 골랐으면 보통 / 반감 / 이중 반감일 때 위력을 나란히 보여 준다
   if (!foe.length) {
@@ -257,7 +290,7 @@ function effLine(type, power) {
   const m = mult(type, foe);
   const stab = mon.types.includes(type) ? 1.2 : 1;
   const b = bucket(m);
-  return `<span class="mv-eff ${b.cls}" title="위력 × 상성 × 자속(1.2)">상대에게 <b>${f1(power * m * stab)}</b> <small>${b.x}${stab > 1 ? ' · 자속 ×1.2' : ''}</small></span>`;
+  return `<span class="mv-eff ${b.cls}" title="위력 × 상성 × 자속(1.2)">상대에게 <b>${f1(power * m * stab)}</b> <small>${b.x}${stab > 1 ? ' · 자속 ×1.2' : ''}</small>${realLine(id)}</span>`;
 }
 
 function normalList(ids, recId) {
@@ -267,7 +300,7 @@ function normalList(ids, recId) {
       <i class="mv-dot ty ty-${type}" title="${esc(TKO(type))}"></i>
       <span class="mv-name">${esc(name)}${tags(id, type, id === recId)}</span>
       <span class="mv-stats"><b>${power}</b><small>위력</small><b>${turns}</b><small>턴</small><b class="gain">+${gain}</b><small>에너지</small></span>
-      ${effLine(type, power)}
+      ${effLine(type, power, id)}
     </li>`;
   }).join('');
 }
@@ -292,7 +325,7 @@ function specialList(ids, recIds) {
       <span class="mv-name">${esc(label)}${tags(id, type, recIds.includes(id))}</span>
       ${taps ? `<span class="mv-taps" title="이 기술을 쓰려면 노말어택을 몇 번씩 써야 하는지">노말어택 ${taps}회</span>` : ''}
       <span class="mv-stats"><b>${power}</b><small>위력</small><b class="cost">${energy}</b><small>에너지</small><b>${f1(power / energy)}</b><small>DPE</small></span>
-      ${effLine(type, power)}
+      ${effLine(type, power, id)}
       ${buff || mega ? `<span class="mv-sub">${buffText(buff)}${mega ? `${buff ? '<br>' : ''}${mega}` : ''}</span>` : ''}
     </li>`;
   }).join('');
@@ -475,10 +508,11 @@ function renderSize() {
   if (!mon) { sizeBody.innerHTML = ''; return; }
   const lg = BattleCore.league();
   const pre = BattleCore.presets(mon);
-  const lines = [['rank1', '1등 개체'], ['maxAtk', '공격 최대'], ['hundo', '15·15·15'], ['pvpoke', 'PvPoke 기본']]
+  if (myBuild) pre.mine = myBuild;
+  const lines = [['mine', '내 개체'], ['rank1', '1등 개체'], ['maxAtk', '공격 최대'], ['hundo', '15·15·15'], ['pvpoke', 'PvPoke 기본']]
     .filter(([k]) => pre[k]).map(([k, label]) => {
       const b = pre[k];
-      return `<tr><th>${label}</th><td>${b.ivs.join('/')}</td><td>${b.level}</td><td>${b.cp}</td>
+      return `<tr${k === 'mine' ? ' class="me"' : ''}><th>${label}</th><td>${b.ivs.join('/')}</td><td>${b.level}</td><td>${b.cp}</td>
         <td>${fmtN(eAtk(mon, b.atk))}</td><td>${fmtN(eDef(mon, b.def))}</td><td>${b.hp}</td><td><strong>${prodText(b.atk * b.def * b.hp)}</strong></td></tr>`;
     }).join('');
   const head = `<h3>체급·개체값 <small>${esc(FORMAT.ko)} · CP ${lg.cap >= 10000 ? '제한 없음' : lg.cap}</small></h3>
