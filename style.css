@@ -1016,6 +1016,21 @@ main { gap: 18px; }
   border-radius: calc(6px * var(--rk)); padding: 1px 7px; cursor: pointer; }
 .bp-pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .bp-more { margin-top: 8px; }
+/* 내 개체 줄 — 결과를 내려 봐도 위에 붙어 따라온다 */
+.iv-me { position: sticky; top: var(--me-top, 0px); z-index: 20; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto; gap: 10px; align-items: center;
+  margin: -6px -6px 12px; padding: 8px 10px; background: var(--panel-2); border: var(--bw) solid var(--accent); border-radius: calc(12px * var(--rk)); }
+.iv-me img { width: 34px; height: 34px; object-fit: contain; }
+.iv-me-name { display: grid; min-width: 0; }
+.iv-me-name b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.iv-me-name span { font-size: 11px; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.iv-me-ivs { display: flex; gap: 4px; }
+.iv-me-ivs span { display: grid; justify-items: center; min-width: 30px; padding: 3px 5px; font: 700 16px/1.1 var(--font-num); color: var(--accent);
+  border: var(--bw) solid var(--line); border-radius: calc(8px * var(--rk)); background: var(--panel); }
+.iv-me-ivs small { font: 400 10px/1.2 inherit; font-family: inherit; color: var(--ink-dim); }
+.iv-me .chip { padding: 5px 9px; font-size: 12px; }
+.bp-row.no { border-color: color-mix(in srgb, var(--t5) 55%, var(--line)); }
+.bp-row.ok .bp-main b { color: var(--ink-dim); }
+
 /* 결과 탭 · 종합 · 개체 비교 */
 .iv-tabs { display: flex; gap: 6px; overflow-x: auto; margin-top: 14px; padding-bottom: 4px; scrollbar-width: none; }
 .iv-tabs::-webkit-scrollbar { display: none; }
