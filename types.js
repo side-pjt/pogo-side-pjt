@@ -150,18 +150,18 @@ function paintMon(m) {
 /* ------------------------------------------------------------------
    탭 — 한 번에 한 칸만 보인다. 타입만 골랐으면 상성·상성표만
 ------------------------------------------------------------------ */
-const VIEWS = [['sx', '상성'], ['mv', '기술'], ['iv', '포인트'], ['size', '체급'], ['chart', '상성표']];
-const MON_ONLY = ['mv', 'iv', 'size'];
+const VIEWS = [['sx', '상성'], ['mv', '기술'], ['iv', '개체값'], ['pt', '브레이크<br>벌크'], ['size', '체급'], ['chart', '상성표']];
+const MON_ONLY = ['mv', 'iv', 'pt', 'size'];
 let view = 'sx';
 const tabsEl = document.getElementById('an-tabs');
-const PANES = { sx: ['out-def'], mv: ['mv-result'], iv: ['iv-result'], size: ['size-result'], chart: ['chart', 'help'] };
+const PANES = { sx: ['out-def'], mv: ['mv-result'], iv: ['iv-result'], pt: ['iv-result'], size: ['size-result'], chart: ['chart', 'help'] };
 
 function applyView() {
   if (!mon && MON_ONLY.includes(view)) view = 'sx';
   tabsEl.innerHTML = VIEWS.filter(([k]) => mon || !MON_ONLY.includes(k)).map(([k, name]) =>
     `<button type="button" class="chip" role="tab" data-view="${k}" aria-selected="${view === k}" aria-pressed="${view === k}">${name}</button>`).join('');
-  for (const [k, ids] of Object.entries(PANES)) ids.forEach(id => { document.getElementById(id).hidden = k !== view; });
-  if (window.IvPanel) IvPanel.setActive(view === 'iv' && !!mon);
+  Object.values(PANES).flat().forEach(id => { document.getElementById(id).hidden = !PANES[view].includes(id); });
+  if (window.IvPanel) IvPanel.setActive(mon && (view === 'iv' || view === 'pt') ? view : null);
   placeFoe();
   if (view === 'size' && mon) sizeInit(mon);
 }
@@ -177,27 +177,26 @@ function setView(v, scroll) {
     if (scrollY > y) scrollTo({ top: y });
   }
 }
-/* 상대 칸은 상대에 따라 달라지는 곳 바로 위에 둔다 — 기술 탭은 기술표 위, 개체값 탭은 지점 목록 위(요약·개체 비교에서는 숨김) */
-let ivSub = 'sum';
+/* 상대 칸은 상대에 따라 달라지는 곳 바로 위에 둔다 — 기술 탭은 기술표 위, 브레이크·벌크 탭은 지점 위 */
 function placeFoe() {
   const box = document.getElementById('foe-box');
-  const inIv = view === 'iv';
-  const show = !!mon && (view === 'mv' || (inIv && ['atk', 'def', 'hp'].includes(ivSub)));
-  box.hidden = !show;
-  if (!show) return;
-  const host = inIv ? document.getElementById('iv-pane') : document.getElementById('mv-result');
+  const inPt = view === 'pt';
+  box.hidden = !mon || !(view === 'mv' || inPt);
+  if (box.hidden) return;
+  const host = document.getElementById(inPt ? 'iv-out' : 'mv-result');
   if (box.nextElementSibling !== host) host.before(box);
-  box.classList.toggle('inner', inIv);
+  box.classList.toggle('inner', inPt);
 }
 // 내 개체(개체값 탭에서 넣은 것) — 체급 표에 같이 보여 준다
 let myBuild = null;
 addEventListener('iv-me', e => { myBuild = e.detail; if (view === 'size' && mon) renderSize(); if (view === 'mv' && mon && rival) renderMoves(); });
-addEventListener('iv-sub', e => { ivSub = e.detail; placeFoe(); });
+// 개체값 탭의 지점 요약을 누르면 브레이크·벌크 탭으로 간다
+addEventListener('iv-points', () => setView('pt', true));
 
 tabsEl.addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view, true); });
-// 내 개체 줄의 [개체값] — 개체값 탭으로 가서 입력 칸을 잡는다
+// 내 개체 줄의 [수정] — 입력 칸이 있는 탭(개체값·브레이크·벌크)이면 그 자리에서, 아니면 개체값 탭으로 가서 입력 칸을 잡는다
 addEventListener('iv-edit', () => {
-  setView('iv', true);
+  setView(view === 'pt' ? 'pt' : 'iv', true);
   const first = document.querySelector('#iv-result .iv-input');
   if (first) first.focus({ preventScroll: true });
 });
@@ -611,6 +610,8 @@ setupSearch(document.getElementById('src-mon'), m => { paintMon(m); syncUrl(); }
 document.querySelector('#src-mon .clear').addEventListener('click', () => { paintMon(null); syncUrl(); });
 
 if (VIEWS.some(([k]) => k === urlGet('tab'))) view = urlGet('tab');
+// 지점이 개체값 탭 안에 있던 때의 주소(tab=iv&sub=atk)
+if (view === 'iv' && ['atk', 'def', 'hp'].includes(urlGet('sub'))) { view = 'pt'; urlSet('tab', 'pt'); }
 const urlTypes = (urlGet('t') || '').split(',').filter(t => T.order.includes(t)).slice(0, 2);
 if (!monFromUrl('p') && urlTypes.length) { document.getElementById('def-fold').open = true; setPick(defHost, urlTypes); render(); }
 else paintMon(monFromUrl('p') || byRank(1));
