@@ -124,7 +124,7 @@ function paint() {
     ${verdictBlock(mine, best, hundo)}
     </details>`;
   const pts = window.Breakpoints && window.MOVES ? pointsOf(all) : null;
-  if (!pts && tab !== 'sum') tab = 'sum';
+  if (!pts && tab !== 'sum' && tab !== 'list') tab = 'list';
   // 지점 탭은 상대 범위를 따른다 — 기본은 상위 30종, 상대를 고르면 그 한 마리
   const scope = pts && vsMon ? vsPoints(all) : pts;
   const note = !pts ? '' : vsMon
@@ -132,6 +132,7 @@ function paint() {
     : pointNote();
   const list = kind => pointList(TERMS[kind].title, TERMS[kind].sub(scope), scope[kind], mine, best, scope.uncapped) + GLOSSARY + note;
   const pane = {
+    list: () => listBlock(pts, scope, mine, best, hundo, all),
     sum: () => verdictTwo(mine, best, all) + statBars(mine, best, hundo) + numbers,
     atk: () => list('atk'),
     def: () => list('def'),
@@ -321,7 +322,7 @@ function pointList(title, sub, list, mine, top, uncapped) {
 }
 
 /* 결과 칸은 탭으로 나눈다 — 한 번에 하나만 보여서 폰에서 길어지지 않는다 */
-let tab = 'sum';
+let tab = 'list';
 /* 용어는 대전 커뮤니티에서 쓰는 말 그대로 — 브레이크포인트(공격)·벌크포인트(방어)·확정타수(몇 방에 쓰러지나) */
 const TERMS = {
   atk: { name: '브레이크포인트', plain: '내 평타 딜 +1', title: '브레이크포인트 · 내 평타',
@@ -341,7 +342,7 @@ const GLOSSARY = `<details class="more bp-gloss">
     <dt>조합 N%</dt><dd>이 포켓몬의 개체값 조합 중 그 지점에 닿는 비율입니다. 낮을수록 고르기 까다로운 지점입니다.</dd>
   </dl>
 </details>`;
-const TABS = [['sum', '요약'], ['atk', TERMS.atk.name], ['def', TERMS.def.name], ['hp', TERMS.hp.name], ['cmp', '개체 비교']];
+const TABS = [['list', '개체 목록'], ['sum', '요약'], ['atk', TERMS.atk.name], ['def', TERMS.def.name], ['hp', TERMS.hp.name], ['cmp', '개체 비교']];
 const passCount = (list, b) => list.filter(p => Breakpoints.passes(p, b)).length;
 
 function tabBar(pts, mine) {
@@ -373,6 +374,35 @@ function summaryBlock(pts, mine, who) {
 const pointNote = () => `<p class="iv-grade-note">상대는 ${esc(FORMAT.ko)} 상위 ${POINT_RIVALS}종의 대표 개체(PvPoke 기본 개체값, 없으면 1등 개체)와 추천 기술 기준입니다.
   확정타수는 방어막·능력치 변화 없이 가득 찬 HP에서 그 기술만 맞는 경우입니다. 상대 개체값이 다르면 수치가 조금 움직입니다.
   데미지 변화가 크고 순위 높은 상대부터 보여 주고, 개체값을 누르면 그 개체로 바꿔 봅니다.</p>`;
+
+/* 개체 목록 — 개체값을 넣지 않아도 "어떤 개체가 어떤 지점을 넘는지"를 한눈에 본다.
+   1등·15/15/15·지점마다 닿는 최고 개체를 모아 달성 개수와 함께 보여 주고, 누르면 그 개체로 바꾼다 */
+function listBlock(pts, scope, mine, top, hundo, all) {
+  const map = new Map();
+  const add = (b, tag) => {
+    if (!b) return;
+    const k = b.ivs.join('/');
+    if (!map.has(k)) map.set(k, { b, tags: [] });
+    if (tag && !map.get(k).tags.includes(tag)) map.get(k).tags.push(tag);
+  };
+  add(top, '1등'); add(hundo, '15/15/15'); add(mine, '내 개체');
+  all.slice(1, 6).forEach(b => add(b));
+  const lines = scope ? scope.def.concat(scope.hp, scope.atk) : [];
+  const seen = new Set();
+  lines.slice().sort((a, b) => b.score - a.score).forEach(p => { if (!p.top && p.best && !seen.has(p.best.ivs.join('/'))) { seen.add(p.best.ivs.join('/')); add(p.best, '지점'); } });
+  const rows = [...map.values()].sort((x, y) => x.b.rank - y.b.rank).slice(0, 14);
+  const cnt = (k, b) => scope && scope[k].length ? `${passCount(scope[k], b)}/${scope[k].length}` : '-';
+  const body = rows.map(({ b, tags }) => `<tr class="${b === mine || b.ivs.join() === mine.ivs.join() ? 'me' : ''}">
+    <td><button type="button" class="bp-pick" data-ivs="${b.ivs.join('/')}" title="누르면 이 개체로 바꿉니다">${b.ivs.join('/')}</button><small class="tag">${tags.join(' · ')}</small></td>
+    <td>${b.rank}위<small class="tag">${(b.product / top.product * 100).toFixed(1)}%</small></td>
+    <td>${cnt('atk', b)}</td><td>${cnt('def', b)}</td><td>${cnt('hp', b)}</td></tr>`).join('');
+  return `<div class="bp-group"><h4>볼 만한 개체 <small>${rows.length}개</small></h4>
+    <p class="iv-grade-note">개체값을 넣지 않아도 되는 목록입니다. 1등, 15/15/15, 지점마다 닿는 최고 개체를 모았고, 개체값을 누르면 그 개체로 바뀝니다. 오른쪽 숫자는 달성한 지점 수(브레이크포인트·벌크포인트·확정타수)입니다.</p>
+    <div class="table-scroll" tabindex="0"><table class="cmp-table iv-list">
+      <thead><tr><th>개체값</th><th>순위·버팀</th><th>브레이크</th><th>벌크</th><th>확정</th></tr></thead>
+      <tbody>${body}</tbody></table></div>
+    <p class="iv-grade-note">${scope ? '' : '지점 데이터를 불러오지 못해 달성 수는 표시하지 않습니다. '}지점 계산은 ${vsMon ? esc(vsMon.ko) : `상위 ${POINT_RIVALS}종`} 기준입니다.</p></div>`;
+}
 
 /* 개체 비교 — 내 개체와 후보 개체를 나란히 두고, 한쪽만 넘는 선을 보여 준다 */
 let candIvs = null;
@@ -528,7 +558,7 @@ if (Format.isMaster) {
 const resultEl = document.getElementById('iv-result');
 resultEl.addEventListener('click', e => {
   const go = e.target.closest('[data-tab]');
-  if (go) { tab = go.dataset.tab; urlSet('sub', tab === 'sum' ? null : tab); paint(); return; }
+  if (go) { tab = go.dataset.tab; urlSet('sub', tab === 'list' ? null : tab); paint(); return; }
   const cand = e.target.closest('[data-cand]');
   if (cand) { candIvs = cand.dataset.cand.split('/').map(Number); paint(); return; }
   if (e.target.closest('[data-swap]')) {
@@ -554,7 +584,7 @@ const floorEl = document.getElementById('iv-floor');
 floorEl.innerHTML = FLOOR_OPTIONS.map(([v, t]) => `<option value="${v}">${t} · ${v}~15</option>`).join('');
 floorEl.addEventListener('change', () => { floorSel = parseInt(floorEl.value, 10) || 0; paint(); });
 
-tab = TABS.some(t => t[0] === urlGet('sub')) ? urlGet('sub') : 'sum';
+tab = TABS.some(t => t[0] === urlGet('sub')) ? urlGet('sub') : 'list';
 {
   const iv = (urlGet('iv') || '').split('-').map(Number);
   if (iv.length === 3 && iv.every(v => Number.isInteger(v) && v >= 0 && v <= 15)) { myIvs = iv; ivTouched = true; }
