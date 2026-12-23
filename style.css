@@ -1016,6 +1016,31 @@ main { gap: 18px; }
   border-radius: calc(6px * var(--rk)); padding: 1px 7px; cursor: pointer; }
 .bp-pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .bp-more { margin-top: 8px; }
+/* 결과 탭 · 종합 · 개체 비교 */
+.iv-tabs { display: flex; gap: 6px; overflow-x: auto; margin-top: 14px; padding-bottom: 4px; scrollbar-width: none; }
+.iv-tabs::-webkit-scrollbar { display: none; }
+.iv-tabs .chip { flex: none; white-space: nowrap; }
+.iv-pane { margin-top: 6px; }
+.iv-pane > .bp-group:first-child { margin-top: 12px; }
+.bp-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.bp-sum { font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.bp-sum b { font-family: var(--font-num); }
+.bp-sum:focus-visible, .bp-miss button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bp-miss { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+.bp-miss button { font: inherit; font-size: 13px; color: var(--ink-dim); background: none; border: 0; padding: 2px 0; text-align: left; cursor: pointer; }
+.bp-miss b { color: var(--t5); font-weight: 600; }
+.cmp-cand { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; font-size: 13px; }
+.cmp-cand .k { color: var(--ink-dim); font-size: 12px; width: 100%; }
+.cmp-cand input { width: 52px; font: inherit; font-family: var(--font-num); padding: 5px 6px; color: var(--ink); background: var(--panel-2);
+  border: var(--bw) solid var(--line); border-radius: calc(8px * var(--rk)); }
+.cmp-two { width: 100%; margin-top: 12px; }
+.cmp-two th:first-child { text-align: left; color: var(--ink-dim); font-weight: 400; }
+.cmp-two td.win { color: var(--good); font-weight: 700; }
+.cmp-lines { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; font-size: 13px; color: var(--ink-dim); }
+.cmp-lines b { color: var(--ink); font-weight: 600; }
+.cmp-lines .tag { display: inline-block; font-size: 11px; border: var(--bw) solid var(--line); border-radius: calc(6px * var(--rk)); padding: 0 5px; margin-right: 6px; }
+.bp-group h4 small { font-weight: 400; color: var(--ink-dim); }
+#bp-vs { margin-top: 12px; }
 .bp-vs-picker { margin-top: 10px; }
 .bp-vs-head { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; margin-top: 12px; }
 .bp-vs-head img { width: 40px; height: 40px; object-fit: contain; }
