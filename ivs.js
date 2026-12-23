@@ -92,6 +92,9 @@ function paint() {
 
   const pct = b => ((b.product / best.product) * 100).toFixed(1);
 
+  // 다시 그려도 펼쳐 둔 칸(나머지 선·숫자 자세히)은 그대로 둔다
+  const opened = [...box.querySelectorAll('details')].map(d => d.open);
+
   box.innerHTML = `
     ${gradeBlock(mine, best, all)}
     ${statBars(mine, best, hundo)}
@@ -122,6 +125,7 @@ function paint() {
 
     ${verdictBlock(mine, best, hundo)}
     </details>`;
+  box.querySelectorAll('details').forEach((d, i) => { if (opened[i]) d.open = true; });
 }
 
 /* 전체 조합 중 순위를 등급으로 바꾼다. 기준은 임의로 정한 것이라 화면에도 적어 둔다. */
