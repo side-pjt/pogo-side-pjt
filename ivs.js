@@ -222,15 +222,33 @@ function pointsOf(all) {
 
 const statText = v => (Math.ceil(v * 100) / 100).toFixed(2);   // 선은 올림 — 적힌 값 이상이면 반드시 넘는다
 
+const bestNoteOf = (p, top) => p.top
+  ? '1등 개체도 넘습니다'
+  : `1등 개체는 못 넘습니다 · 넘는 최고 개체 <button type="button" class="bp-pick" data-ivs="${p.best.ivs.join('/')}">${p.best.ivs.join(' / ')}</button> ${p.best.rank}위, 1등의 ${(p.best.product / top.product * 100).toFixed(1)}%`;
+
+/* 버티는 선 — 방어와 HP 가 같이 정해서 스탯 값 대신 내 개체가 몇 방 버티는지를 적는다 */
+function surviveRow(p, mine, top) {
+  const ok = Breakpoints.passes(p, mine);
+  const share = Math.round(p.pass / p.total * 100);
+  return `<li class="bp-row ${ok ? 'ok' : 'no'}">
+    <img src="images/${encodeURIComponent(p.rival.img)}" alt="" width="30" height="30" loading="lazy" decoding="async">
+    <div class="bp-main">
+      <b>${esc(p.rival.ko)} ${esc(p.move.name)} <span class="bp-dmg">${p.from}방 → ${p.to}방</span></b>
+      <span>${p.move.fast ? '노말어택' : '스페셜어택'} · 조합의 ${share}%가 넘음</span>
+      <span>${bestNoteOf(p, top)}</span>
+    </div>
+    <em class="bp-flag">${ok ? '넘음' : '못 넘음'}<small>내 개체 ${p.hitsOf(mine)}방</small></em>
+  </li>`;
+}
+
 function pointRow(p, mine, top, uncapped) {
+  if (p.kind === 'hp') return surviveRow(p, mine, top);
   const isDef = p.kind === 'def';
   const word = isDef ? '방어' : '공격';
   const ok = Breakpoints.passes(p, mine);
   const share = Math.round(p.pass / p.total * 100);
   const ivNote = uncapped ? ` (${word} 개체값 ${p.ivMin} 이상)` : '';
-  const bestNote = p.top
-    ? '1등 개체도 넘습니다'
-    : `1등 개체는 못 넘습니다 · 넘는 최고 개체 <button type="button" class="bp-pick" data-ivs="${p.best.ivs.join('/')}">${p.best.ivs.join(' / ')}</button> ${p.best.rank}위, 1등의 ${(p.best.product / top.product * 100).toFixed(1)}%`;
+  const bestNote = bestNoteOf(p, top);
   return `<li class="bp-row ${ok ? 'ok' : 'no'}">
     <img src="images/${encodeURIComponent(p.rival.img)}" alt="" width="30" height="30" loading="lazy" decoding="async">
     <div class="bp-main">
@@ -264,11 +282,12 @@ function pointsBlock(mine, all) {
     : '추천 노말어택 정보가 없습니다.';
   return `<div class="panel inner bp">
     <h3>꼭 챙길 선</h3>
-    <p class="answer-sub">노말어택 데미지가 1 바뀌는 선입니다. 순위가 조금 낮아도 이 선을 넘는 개체가 실전에서 나을 때가 있습니다.
+    <p class="answer-sub">노말어택 데미지가 1 바뀌거나, 상대 기술을 한 방 더 버티는 선입니다. 순위가 조금 낮아도 이 선을 넘는 개체가 실전에서 나을 때가 있습니다.
       개체값을 누르면 그 개체로 바꿔 봅니다.</p>
     ${pointList('덜 맞는 선 · 방어', `상대 노말어택이 1 덜 들어오는 선입니다. 내 개체는 ${count(pts.def)}개를 넘습니다.`, pts.def, mine, top, pts.uncapped)}
+    ${pointList('더 버티는 선 · 방어와 HP', `가득 찬 HP에서 상대 기술을 한 방 더 버티는 선입니다(2방 → 3방은 3방째에 쓰러진다는 뜻). 내 개체는 ${count(pts.hp)}개를 넘습니다.`, pts.hp, mine, top, pts.uncapped)}
     ${pointList('더 때리는 선 · 공격', mySub, pts.atk, mine, top, pts.uncapped)}
-    <p class="iv-grade-note">상대는 ${esc(FORMAT.ko)} 상위 ${POINT_RIVALS}종의 대표 개체(PvPoke 기본 개체값, 없으면 1등 개체)와 추천 노말어택 기준입니다.
+    <p class="iv-grade-note">상대는 ${esc(FORMAT.ko)} 상위 ${POINT_RIVALS}종의 대표 개체(PvPoke 기본 개체값, 없으면 1등 개체)와 추천 기술 기준입니다. 버티는 선은 방어막·능력치 변화 없이 가득 찬 HP에서 그 기술만 맞는 경우입니다.
       상대 개체값이 다르면 선이 조금 움직입니다. 데미지 변화가 크고 순위 높은 상대의 선부터 보여 줍니다.</p>
   </div>`;
 }

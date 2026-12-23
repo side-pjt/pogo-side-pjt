@@ -44,6 +44,21 @@ function check(id, league) {
     assert.equal(p.best, best, `${label}: 넘는 최고 개체`);
     assert.equal(p.top, B.passes(p, builds[0]), label);
   }
+  /* 버티는 선: ceil(HP ÷ 데미지) 가 한 방 늘어나는 개체만 넘는다 */
+  for (const p of out.hp) {
+    const label = `${id} ${league} hp ${p.rival.id} ${p.move.id} ${p.from}→${p.to}`;
+    const foe = side(p.rival, p.rivalBuild);
+    assert.equal(p.to - p.from, 1, label);
+    assert.ok(p.pass > 0 && p.pass < p.total, `${label}: 가르지 못하는 선`);
+    let passed = 0, best = null;
+    for (const b of builds) {
+      const hits = Math.ceil(b.hp / C.damage(foe, side(mon, b), p.move));
+      assert.equal(B.passes(p, b), hits >= p.to, `${label}: ${b.ivs.join('/')} ${hits}방`);
+      if (hits >= p.to) { passed++; if (!best) best = b; }
+    }
+    assert.equal(passed, p.pass, label);
+    assert.equal(p.best, best, label);
+  }
   return out;
 }
 
@@ -58,6 +73,8 @@ for (const id of ['altaria', 'cramorant', 'hydreigon_shadow', 'azumarill']) {
 /* 윽우지: 파비코리 용의숨결을 덜 맞는 방어 선이 있다 */
 const cram = check('cramorant', 'great');
 assert.ok(cram.def.some(p => p.rival.id === 'altaria' && p.move.id === 'DRAGON_BREATH'), '윽우지 ← 파비코리 용의숨결 선');
+
+assert.ok(cram.hp.some(p => !p.move.fast), '윽우지: 스페셜어택을 버티는 선');
 
 /* 그림자 삼삼드래: 용의숨결이 더 들어가는 공격 선이 있다. 마스터리그는 레벨이 같아 개체값으로 바로 읽힌다 */
 check('hydreigon_shadow', 'great');
