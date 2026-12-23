@@ -59,6 +59,7 @@ jobs:
           node tests/season.test.js
           node tests/formats.test.js
           node tests/battle-engine.test.js
+          node tests/breakpoints.test.js
 
       - name: 커밋·푸시
         run: |
