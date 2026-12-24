@@ -1,5 +1,5 @@
 {
- "count": 358,
+ "count": 363,
  "moves": [
   {
    "moveId": "ACID",
@@ -158,6 +158,19 @@
    "energy": 35
   },
   {
+   "moveId": "ARMOR_CANNON",
+   "name": "Armor Cannon",
+   "nameKo": null,
+   "nameDisplay": "Armor Cannon",
+   "type": "fire",
+   "kind": "charged",
+   "turns": null,
+   "seconds": null,
+   "power": 90,
+   "energyGain": null,
+   "energy": 40
+  },
+  {
    "moveId": "ASTONISH",
    "name": "Astonish",
    "nameKo": "놀래키기",
@@ -286,6 +299,19 @@
    "power": 2,
    "energyGain": 4,
    "energy": null
+  },
+  {
+   "moveId": "BITTER_BLADE",
+   "name": "Bitter Blade",
+   "nameKo": null,
+   "nameDisplay": "Bitter Blade",
+   "type": "fire",
+   "kind": "charged",
+   "turns": null,
+   "seconds": null,
+   "power": 60,
+   "energyGain": null,
+   "energy": 40
   },
   {
    "moveId": "BLAST_BURN",
@@ -832,6 +858,19 @@
    "power": 55,
    "energyGain": null,
    "energy": 40
+  },
+  {
+   "moveId": "DISCHARGE_PLUS",
+   "name": "Discharge+",
+   "nameKo": "방전",
+   "nameDisplay": "방전",
+   "type": "electric",
+   "kind": "charged",
+   "turns": null,
+   "seconds": null,
+   "power": 50,
+   "energyGain": null,
+   "energy": 35
   },
   {
    "moveId": "DIVE",
@@ -2095,6 +2134,19 @@
    "energy": 55
   },
   {
+   "moveId": "ICE_BEAM_PLUS",
+   "name": "Ice Beam+",
+   "nameKo": "냉동빔",
+   "nameDisplay": "냉동빔",
+   "type": "ice",
+   "kind": "charged",
+   "turns": null,
+   "seconds": null,
+   "power": 80,
+   "energyGain": null,
+   "energy": 50
+  },
+  {
    "moveId": "ICE_BURN",
    "name": "Ice Burn",
    "nameKo": "콜드플레어",
@@ -2678,6 +2730,19 @@
    "power": 11,
    "energyGain": 10,
    "energy": null
+  },
+  {
+   "moveId": "MULTI_ATTACK",
+   "name": "Multi-Attack",
+   "nameKo": null,
+   "nameDisplay": "Multi-Attack",
+   "type": "normal",
+   "kind": "charged",
+   "turns": null,
+   "seconds": null,
+   "power": 75,
+   "energyGain": null,
+   "energy": 40
   },
   {
    "moveId": "MYSTICAL_FIRE",
