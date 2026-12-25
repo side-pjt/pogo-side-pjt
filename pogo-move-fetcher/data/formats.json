@@ -62,16 +62,6 @@
    "count": 475
   },
   {
-   "key": "mountain-1500",
-   "cup": "mountain",
-   "cp": 1500,
-   "title": "Mountain Cup",
-   "ko": "마운틴컵: 슈퍼리그 버전",
-   "nameSource": "official",
-   "source": "https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/rankings/mountain/overall/rankings-1500.json",
-   "count": 326
-  },
-  {
    "key": "holiday-1500",
    "cup": "holiday",
    "cp": 1500,
@@ -79,7 +69,7 @@
    "ko": "홀리데이컵: 슈퍼리그 버전",
    "nameSource": "official",
    "source": "https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/rankings/holiday/overall/rankings-1500.json",
-   "count": 546
+   "count": 542
   },
   {
    "key": "euic2027-1500",
@@ -110,6 +100,16 @@
    "nameSource": "override",
    "source": "mega-1500 순위에서 mythical 태그 제외 (PvPoke 에 메가 캐치컵 순위가 없어 직접 만듦)",
    "count": 1206
+  },
+  {
+   "key": "mountain-1500",
+   "cup": "mountain",
+   "cp": 1500,
+   "title": "Mountain Cup",
+   "ko": "마운틴컵: 슈퍼리그 버전",
+   "nameSource": "official",
+   "source": "https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/rankings/mountain/overall/rankings-1500.json",
+   "count": 326
   }
  ],
  "skipped": [
