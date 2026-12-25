@@ -264,7 +264,7 @@ const statText = v => (Math.ceil(v * 100) / 100).toFixed(2);   // 선은 올림 
 function meBar(mine, all) {
   return `
     <img src="images/${encodeURIComponent(mon.img)}" alt="" width="34" height="34">
-    <div class="iv-me-name"><b>${esc(mon.ko)}</b><span>${mine.rank}위 · Lv${mine.level} · CP ${mine.cp}</span></div>
+    <div class="iv-me-name"><b>${esc(mon.ko)}</b><i class="iv-me-types" aria-label="타입">${mon.types.map(t => `<em class="tbadge ty ty-${t}">${esc(TKO(t))}</em>`).join('')}</i><span>${mine.rank}위 · Lv${mine.level} · CP ${mine.cp}</span></div>
     <div class="iv-me-ivs" aria-label="내 개체값 공격 ${mine.ivs[0]} 방어 ${mine.ivs[1]} HP ${mine.ivs[2]}">
       <span><small>공</small>${mine.ivs[0]}</span><span><small>방</small>${mine.ivs[1]}</span><span><small>HP</small>${mine.ivs[2]}</span>
     </div>

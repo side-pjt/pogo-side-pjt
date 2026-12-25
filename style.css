@@ -1030,6 +1030,8 @@ main { gap: 18px; }
 .iv-me-name { display: grid; min-width: 0; }
 .iv-me-name b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .iv-me-name span { font-size: 11px; color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.iv-me-types { display: flex; gap: 4px; margin: 2px 0; font-style: normal; }
+.iv-me-types .tbadge { font-style: normal; font-weight: 700; padding: 0 7px; gap: 4px; font-size: 11px; white-space: nowrap; }
 .iv-me-ivs { display: flex; gap: 4px; }
 .iv-me-ivs span { display: grid; justify-items: center; min-width: 30px; padding: 3px 5px; font: 700 16px/1.1 var(--font-num); color: var(--accent);
   border: var(--bw) solid var(--line); border-radius: calc(8px * var(--rk)); background: var(--panel); }
