@@ -1157,6 +1157,21 @@ main { gap: 18px; }
 .tt-pane[hidden] { display: none; }
 .tt-pane > * { min-width: 0; }
 
+.switch-plan { margin: 10px 0 14px; padding: 10px; border: var(--bw) solid var(--line); border-radius: calc(10px * var(--rk)); background: var(--panel-2); }
+.switch-plan summary { cursor: pointer; font-size: 14px; font-weight: 700; }
+.switch-plan p.note { margin: 8px 0; }
+.switch-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; max-width: 480px; }
+.switch-controls label { display: grid; gap: 4px; font-size: 12px; }
+.switch-controls select { min-width: 0; min-height: 36px; padding: 4px; background: var(--panel); color: var(--ink); border: var(--bw) solid var(--line); border-radius: calc(6px * var(--rk)); font: inherit; }
+.switch-table { width: 100%; margin-top: 10px; border-collapse: collapse; table-layout: fixed; font-size: 12px; }
+.switch-table th, .switch-table td { padding: 6px 2px; border-bottom: 1px solid var(--line); text-align: center; overflow-wrap: anywhere; }
+.switch-table th:first-child { width: 35%; text-align: left; }
+.switch-table small { display: block; color: var(--ink-dim); }
+.switch-table .switch-left { color: var(--good); }
+.switch-table .switch-right, .switch-table .switch-urgent { color: var(--t5); }
+.switch-notes { margin-top: 10px; }
+.switch-notes ul { padding-left: 18px; font-size: 13px; }
+
 .tt-q { display: grid; gap: 8px; margin-top: 12px; }
 .tt-q b { font-size: 14px; }
 .tt-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

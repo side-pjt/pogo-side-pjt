@@ -236,6 +236,17 @@
     const random = seededRandom(config.seed);
     const left = cloneFighter(config.left, 'left');
     const right = cloneFighter(config.right, 'right');
+    // 교체 전에 상대가 사용한 노말어택은 에너지만 남기고, 진행 중인 기술은 이어서 처리한다.
+    if (right.fast && config.rightFastLeadTurns > 0) {
+      const leadTurns = Math.floor(config.rightFastLeadTurns);
+      const duration = right.fast.turns;
+      right.energy = Math.min(Core.ENERGY_CAP, right.energy + Math.floor(leadTurns / duration) * right.fast.energyGain);
+      const elapsed = leadTurns % duration;
+      if (elapsed) {
+        right.pendingFast = right.fast;
+        right.cooldown = duration - elapsed;
+      }
+    }
     const log = [];
     let turn = 0;
 
