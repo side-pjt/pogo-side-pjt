@@ -121,4 +121,17 @@ assert.equal(matrix[2][2].left.shields >= 0, true);
   }
 }
 
+/* A head start carries both earned energy and an unfinished fast move into the matchup. */
+{
+  const left = fighter('melmetal', 'THUNDER_SHOCK', ['DOUBLE_IRON_BASH'], 0);
+  const right = fighter('umbreon', 'SNARL', ['DARK_PULSE'], 0);
+  const firstSnarl = rightFastLeadTurns => E.simulate({ left, right, rightFastLeadTurns }).log
+    .find(event => event.side === 'right' && event.kind === 'fast');
+  assert.equal(firstSnarl(0).turn, 3);
+  assert.equal(firstSnarl(2).turn, 1);
+  assert.equal(firstSnarl(3).turn, 3);
+  assert.equal(firstSnarl(3).energy, right.fast.energyGain * 2);
+  assert.equal(firstSnarl(3).defenderHp, left.build.hp - firstSnarl(3).damage);
+}
+
 console.log('battle-engine tests passed');

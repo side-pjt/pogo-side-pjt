@@ -507,7 +507,94 @@ function trioRow(t, mons, tag) {
     <small>${detail}${t.g.code ? ` · 추정 ${t.g.code}` : ''}</small></li>`;
 }
 
+const switchPlan = document.getElementById('switch-plan');
+const switchFoe = document.getElementById('switch-foe');
+const switchShields = document.getElementById('switch-shields');
+const switchResult = document.getElementById('switch-result');
+
+function switchFighter(mon, shields) {
+  if (!mon) return null;
+  const moves = recommendedMoves(mon).map(m => BattleCore.moveFromRow(m.id, MOVE_DATA[m.id]));
+  const fast = moves.find(m => m.fast);
+  const charged = moves.filter(m => !m.fast);
+  if (!fast || !charged.length) return null;
+  const build = BattleCore.buildFor(mon, { league: FORMAT.key });
+  if (!build || build.cp > FORMAT.cp) return null;
+  return { mon, build, fast, charged, shields, boosts: { atk: 0, def: 0 } };
+}
+
+function paintSwitchPlan() {
+  switchPlan.hidden = tournament;
+  if (tournament || !switchPlan.open) return;
+  if (!diag.slice(0, 3).every(Boolean)) {
+    switchResult.innerHTML = '<p class="note">선봉, 중견, 마무리 세 마리를 골라 주세요.</p>';
+    return;
+  }
+  const shields = Number(switchShields.value);
+  const right = switchFighter(byId(switchFoe.value), shields);
+  if (!right) {
+    switchResult.innerHTML = '<p class="note">비교할 수 있는 상대 교체 포켓몬을 골라 주세요.</p>';
+    return;
+  }
+  const outcomes = { left: '승', right: '패', draw: '무승부' };
+  const rows = diag.slice(0, 3).map((mon, index) => {
+    const name = `<small>${LABELS3[index]}</small>${esc(mon.ko)}`;
+    const left = switchFighter(mon, shields);
+    if (!left) return `<tr><th scope="row">${name}</th><td colspan="3">비교 데이터 없음</td></tr>`;
+    const results = [0, 1, 2].map(rightFastLeadTurns => BattleEngine.simulate({
+      left, right, rightFastLeadTurns, seed: 1,
+    }));
+    const cells = results.map(result => result.timedOut ? '<td>미결</td>' :
+      `<td><b class="switch-${result.winner}">${outcomes[result.winner]}</b><small>실드 ${result.left.shields} : ${result.right.shields}</small></td>`);
+    const [now, afterOne, afterTwo] = results;
+    let warning = '';
+    if (index > 0 && !now.timedOut && now.winner === 'left') {
+      const dropsAtOne = !afterOne.timedOut && afterOne.winner !== 'left';
+      const dropsAtTwo = !afterTwo.timedOut && afterTwo.winner !== 'left';
+      if (dropsAtOne && dropsAtTwo) warning = '즉시 교체';
+      else if (dropsAtOne) warning = '1턴 지연 주의';
+      else if (dropsAtTwo) warning = '2턴 지연 주의';
+    }
+    const badge = warning ? `<small class="switch-urgent">${warning}</small>` : '';
+    return `<tr><th scope="row">${name}${badge}</th>${cells.join('')}</tr>`;
+  });
+  switchResult.innerHTML = `
+    <table class="switch-table">
+      <thead><tr><th scope="col">내 포켓몬</th><th scope="col">즉시</th><th scope="col">1턴 뒤</th><th scope="col">2턴 뒤</th></tr></thead>
+      <tbody>${rows.join('')}</tbody>
+    </table>
+    <p class="note">1턴은 0.5초입니다. 실드 숫자는 대면 뒤 남은 개수입니다(나 : 상대).</p>
+    <p class="note">추천 기술과 리그별 기본 개체값으로 계산하며, 양쪽 모두 최대 HP에서 시작합니다. 선봉을 유지할 때도 같은 시작 조건을 적용합니다. 기다린 턴 동안 상대의 노말어택 진행과 에너지만 반영하며, 실제 선봉의 HP·에너지와 교체에 드는 턴은 계산하지 않습니다.</p>`;
+}
+
+function setupSwitchPlan() {
+  const opponents = DATA.filter(mon => {
+    if (mon.rank > 30) return false;
+    const moves = recommendedMoves(mon);
+    return moves.some(m => m.gain > 0) && moves.some(m => m.gain === 0);
+  });
+  switchFoe.append(new Option('선택', ''), ...opponents.map(mon => new Option(`${mon.rank}위 · ${mon.ko}`, mon.id)));
+  const saved = urlGet('switch');
+  if (opponents.some(mon => mon.id === saved)) {
+    switchFoe.value = saved;
+    switchPlan.open = true;
+  }
+  const shields = urlGet('switchShields');
+  if (['0', '1', '2'].includes(shields)) switchShields.value = shields;
+  switchPlan.addEventListener('toggle', paintSwitchPlan);
+  switchFoe.addEventListener('change', () => {
+    syncDiagUrl();
+    urlSet('switch', switchFoe.value);
+    paintSwitchPlan();
+  });
+  switchShields.addEventListener('change', () => {
+    urlSet('switchShields', switchShields.value);
+    paintSwitchPlan();
+  });
+}
+
 function paintDiag() {
+  paintSwitchPlan();
   const box = document.getElementById('diag-result');
   const n = tournament ? 6 : 3;
   const mons = diag.slice(0, n).filter(Boolean);
@@ -686,6 +773,7 @@ function showTab(name) {
 buildRoles();
 select('ABC', false);
 paintQuiz();
+setupSwitchPlan();
 setupDiag();
 paintMega();
 
