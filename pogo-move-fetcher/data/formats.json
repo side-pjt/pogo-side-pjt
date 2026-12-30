@@ -1,5 +1,5 @@
 {
- "count": 11,
+ "count": 12,
  "formats": [
   {
    "key": "great",
@@ -62,14 +62,14 @@
    "count": 475
   },
   {
-   "key": "holiday-1500",
-   "cup": "holiday",
+   "key": "fighting-1500",
+   "cup": "fighting",
    "cp": 1500,
-   "title": "Holiday Cup",
-   "ko": "홀리데이컵: 슈퍼리그 버전",
+   "title": "Fighting Cup",
+   "ko": "격투컵",
    "nameSource": "official",
-   "source": "https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/rankings/holiday/overall/rankings-1500.json",
-   "count": 542
+   "source": "https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/rankings/fighting/overall/rankings-1500.json",
+   "count": 87
   },
   {
    "key": "euic2027-1500",
@@ -110,6 +110,16 @@
    "nameSource": "official",
    "source": "https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/rankings/mountain/overall/rankings-1500.json",
    "count": 326
+  },
+  {
+   "key": "holiday-1500",
+   "cup": "holiday",
+   "cp": 1500,
+   "title": "Holiday Cup",
+   "ko": "홀리데이컵: 슈퍼리그 버전",
+   "nameSource": "official",
+   "source": "https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/rankings/holiday/overall/rankings-1500.json",
+   "count": 542
   }
  ],
  "skipped": [
@@ -123,7 +133,6 @@
   "Custom"
  ],
  "noRanking": [
-  "fighting-1500",
   "jungle-1500",
   "love-1500",
   "2027goeuic-1500"
